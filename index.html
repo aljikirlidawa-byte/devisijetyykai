@@ -132,22 +132,26 @@ const baca = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; }
 const tulis = (k,v) => { memori[k]=v; try { localStorage.setItem(k,JSON.stringify(v)); } catch { alert('Data tidak bisa disimpan permanen di perangkat ini. Unduh cadangan.'); } };
 let data = [], admin = false, aksi = null;
 
-// GANTI dengan URL database Anda sendiri (Firebase Console > Realtime Database)
+// URL database (Firebase Console > Realtime Database)
 const DB_URL = 'https://jetyy-xfly-default-rtdb.asia-southeast1.firebasedatabase.app';
 const ALAMAT = DB_URL.replace(/\/+$/,'') + '/personel.json';
-const keDaftar = isi => Object.values(isi||{}).filter(x=>x&&x.id&&x.nama);
+const cocok = x => x&&x.id&&x.nama;
+const keDaftar = isi => Object.values(isi||{}).filter(cocok);
 
 async function ambil(){
   const res = await fetch(ALAMAT,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
   if(!res.ok) throw new Error('HTTP '+res.status);
-  return { daftar: keDaftar(await res.json()), etag: res.headers.get('ETag') };
+  const isi = await res.json();
+  // Entri berformat lain disimpan apa adanya agar tidak terhapus
+  const lain = Object.values(isi||{}).filter(x=>x&&!cocok(x));
+  return { daftar: keDaftar(isi), lain, etag: res.headers.get('ETag') };
 }
 // Ambil data terbaru, terapkan perubahan, lalu simpan. Diulang jika perangkat lain menyimpan bersamaan.
 async function ubah(perubahan){
   for(let coba=0; coba<3; coba++){
-    const {daftar,etag} = await ambil();
+    const {daftar,lain,etag} = await ambil();
     const hasil = perubahan(daftar);
-    const res = await fetch(ALAMAT,{method:'PUT',headers:etag?{'if-match':etag}:{},body:JSON.stringify(hasil)});
+    const res = await fetch(ALAMAT,{method:'PUT',headers:etag?{'if-match':etag}:{},body:JSON.stringify([...hasil,...lain])});
     if(res.status===412) continue;
     if(!res.ok) throw new Error('HTTP '+res.status);
     data = hasil; return;
