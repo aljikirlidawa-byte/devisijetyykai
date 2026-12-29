@@ -1,404 +1,327 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PT Kemajuan Aluminium Industry - Divisi Jetty</title>
-  <style>
-    :root {
-      --blue-main: #0b4f8c;
-      --blue-dark: #083a68;
-      --blue-soft: #eef4f9;
-      --orange-main: #f97316;
-      --orange-dark: #ea580c;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #cbd5e1;
-      --card: #ffffff;
-      --ok-bg: #dcfce7;
-      --ok-fg: #166534;
-      --err-bg: #fee2e2;
-      --err-fg: #b91c1c;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--blue-soft); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
-    .hidden { display: none !important; }
-    .header { background: linear-gradient(135deg, var(--blue-main), var(--blue-dark)); color: #fff; position: sticky; top: 0; z-index: 20; }
-    .header-inner { max-width: 1120px; margin: 0 auto; padding: 14px 16px; }
-    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-pt { font-size: 14px; font-weight: 800; color: #dcfce7; }
-    .brand-sub { font-size: 11px; color: #fb923c; font-weight: 700; margin-top: 2px; }
-    .btn { border: 0; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-orange { background: var(--orange-main); color: #fff; }
-    .btn-blue { background: var(--blue-main); color: #fff; }
-    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn-red { background: #dc2626; color: #fff; }
-    .search-input { width: 100%; margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 0; font-size: 14px; }
-    .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
-    .chip { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .chip.active { background: var(--orange-main); border-color: var(--orange-main); }
-    .admin-bar { background: #fff7ed; border-bottom: 1px solid #fed7aa; padding: 10px 16px; }
-    .admin-bar-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
-    .main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 18px 16px 32px; }
-    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #e2e8f0; color: #334155; }
-    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
-    .badge.err { background: var(--err-bg); color: var(--err-fg); }
-    .error-box { background: var(--err-bg); color: var(--err-fg); border: 1px solid #fca5a5; border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-    .card { background: var(--card); border: 1px solid #dbe4ee; border-radius: 14px; padding: 14px; cursor: pointer; }
-    .card-name { font-size: 15px; font-weight: 800; color: var(--blue-dark); }
-    .card-role { font-size: 12px; font-weight: 700; color: var(--orange-dark); margin-top: 2px; }
-    .card-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .card-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .modal { position: fixed; inset: 0; background: rgba(2,6,23,0.7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal.open { display: flex; }
-    .modal-box { width: 100%; max-width: 440px; background: #fff; border-radius: 18px; overflow: hidden; max-height: 90vh; display: flex; flex-direction: column; }
-    .modal-head { background: var(--blue-dark); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-body { padding: 16px; overflow-y: auto; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
-    .row { display: flex; gap: 8px; margin-top: 12px; }
-    .row .btn { flex: 1; }
-    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--blue-dark); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 80; display: none; }
-    .toast.show { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Karyawan</title>
+<style>
+:root{color-scheme:light;--ink:#1b3a66;--mute:#66748c;--line:#d3d9e3;--biru:#1f4a80;--oren:#e87b35}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f9;color:var(--ink);font:14px/1.45 Roboto,system-ui,sans-serif}
+header{background:linear-gradient(135deg,#234f88,#193a65);color:#fff;padding:20px 18px;border-bottom:7px solid var(--oren)}
+.atas{display:flex;align-items:center;gap:14px}
+.logo{width:68px;height:62px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff14;text-align:center;font:italic 800 18px/1 system-ui;padding-top:6px;flex:none}
+.logo b{display:block;color:#8fc8ff;font:normal 22px/1.1 system-ui}
+.judul{flex:1;min-width:0}
+h1{font-size:1.05rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn{color:#f4a261;letter-spacing:3px;font-weight:700}
+.div{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:1px;border:1px solid #ffffff55;border-radius:6px;padding:2px 8px}
+main,.isi{max-width:720px;margin:auto}
+main{padding:16px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+button{cursor:pointer;font-weight:600}
+#tombolAdmin,.chip.aktif{background:var(--oren);border-color:var(--oren);color:#fff}
+#cari{width:100%;margin-top:16px;background:#ffffff1f;border-color:#ffffff55;color:#fff}
+#cari::placeholder{color:#dbe6f5}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px}
+.chip{flex:none;border-radius:30px;background:#ffffff14;border-color:#ffffff55;color:#fff}
+.admin{background:#fff8ee;border-bottom:1px solid #f3d8ae;padding:14px 18px}
+.utama{background:var(--biru);border-color:var(--biru);color:#fff}
+.bahaya{color:#b3261e}
+.hapus{background:#c93a32;border-color:#c93a32;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.kartu{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.profil{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.info{flex:1;min-width:0}
+.info strong{display:block;font-size:1.15rem}
+.jab{color:var(--oren);font-weight:700}
+.nomor{background:#f0f4f9;border-radius:6px;padding:2px 8px;font-weight:700;margin-right:8px}
+.lencana{background:#e1f7e6;color:#22663a;border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.lencana.off{background:#eee;color:#666}
+.kartu .bar button{flex:1}
+.foto{width:72px;height:72px;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#e6ebf2;display:grid;place-items:center;font-size:1.6rem;flex:none}
+dialog{width:min(560px,94vw);max-height:90vh;border:0;border-radius:16px;color:var(--ink)}
+label{display:block;margin-bottom:10px;font-size:.9rem;color:var(--mute)}
+label>*{display:block;width:100%;margin-top:3px}
+h3{border-bottom:1px solid var(--line);margin:18px 0 8px}
+dt{color:var(--mute);font-size:.85rem}dd{margin:0 0 8px;overflow-wrap:anywhere;white-space:pre-wrap}
+#cetak{display:none}
+[hidden]{display:none!important}
+@media print{header,.admin,main,dialog{display:none!important}#cetak{display:block}}
+.kartu .bar .wa{background:#25d366;border-color:#25d366;color:#06361a}
+.kartu .bar .wa:active{background:#5cff95;border-color:#5cff95}
+.logo{padding:2px}
+dialog{padding:0;background:#f8fafc;border-radius:22px}
+dialog form{padding:0 16px 16px}
+dialog::backdrop{background:#0a1730cc}
+.kepala{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:0 -16px 16px;padding:14px 18px;background:linear-gradient(135deg,#234f88,#193a65);color:#fff;border-bottom:4px solid var(--oren)}
+.kepala h2{font-size:1.15rem;margin:0}
+.kepala button{width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:1.3rem}
+.idc{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 20px #0002;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.idc-atas{display:flex;gap:10px;align-items:center;padding:14px;background:linear-gradient(135deg,#234f88,#193a65);color:#fff;border-bottom:6px solid var(--oren)}
+.idc-atas .logo{border:0;background:none;width:56px}
+.idc-atas b{display:block;font-size:.8rem}.idc-atas .cn,.idc-atas small{font-size:.72rem}
+.idc-badan{display:flex;gap:14px;padding:18px 16px}
+.idc-badan .foto{width:92px;height:116px;border:2px solid var(--biru)}
+.idc-badan strong{font-size:1.3rem}
+.dua{display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.dua small,.kotak small{display:block;color:var(--mute);font-size:.7rem;font-weight:700}
+.kode{border-top:2px dashed var(--line);background:#f8fafc;padding:14px 24px;text-align:center}
+.kode svg{width:100%;height:56px}
+.angka{letter-spacing:6px;color:var(--mute);font-size:.85rem}
+.wa{background:#3fae55;border-color:#3fae55;color:#fff}.wa:active{background:#5cff95;color:#06361a}
+.lebar{width:100%;margin-top:16px;padding:14px}
+.kotak{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.hp{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.kotak p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+h1{font-size:.95rem}
+header{padding:16px 14px;border-bottom-width:5px}
+.logo{width:60px;height:56px}
+#cari{margin-top:12px;padding:9px 12px}
+.chips{gap:7px;margin-top:10px}
+button{padding:8px 12px}
+.chip{padding:6px 14px}
+.admin{padding:12px 14px}
+.titik{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4cbb65;margin-right:9px}
+.admin .bar{gap:7px}
+.admin .bar button{padding:8px 11px}
+main{padding:14px;min-height:40vh}
+#jumlah{display:flex;justify-content:space-between;color:var(--mute)}
+.kartu{padding:14px;border-radius:16px;margin-bottom:12px;box-shadow:0 4px 12px #1b3a6612}
+.kartu .bar{border-top:1px solid #eef1f5;padding-top:10px}
+.info strong{font-size:1rem}
+.profil .foto{width:60px;height:60px}
+.foto.inisial{background:var(--biru);color:#b6f0cf;font-size:1.2rem;font-weight:800}
+footer{background:linear-gradient(135deg,#234f88,#193a65);border-top:5px solid var(--oren);color:#dbe6f5;text-align:center;padding:22px 14px}
+footer b{color:#e1fbe9}
+@media print{footer{display:none}}
+</style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-top">
-        <div>
-          <div class="brand-pt">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
-          <div class="brand-sub">DIVISI JETTY &bull; XFLY</div>
-        </div>
-        <button id="loginBtn" class="btn btn-orange" type="button" onclick="openLogin()">Admin</button>
-        <button id="logoutBtn" class="btn btn-light hidden" type="button" onclick="logoutAdmin()">Keluar</button>
-      </div>
-      <input id="searchInput" class="search-input" type="search" placeholder="Cari nama, NIK, jabatan, shift..." oninput="renderList()">
-      <div class="chips" id="shiftChips">
-        <button class="chip active" type="button" data-shift="Semua" onclick="setShift('Semua')">Semua</button>
-        <button class="chip" type="button" data-shift="Shift A" onclick="setShift('Shift A')">Shift A</button>
-        <button class="chip" type="button" data-shift="Shift B" onclick="setShift('Shift B')">Shift B</button>
-        <button class="chip" type="button" data-shift="Shift C" onclick="setShift('Shift C')">Shift C</button>
-        <button class="chip" type="button" data-shift="Non-Shift" onclick="setShift('Non-Shift')">Non-Shift</button>
-      </div>
-    </div>
-  </header>
+<header><div class="isi">
+  <div class="atas"><svg class="logo" viewBox="0 0 68 62" role="img" aria-label="XFLY"><path fill="#4fb0f0" d="M34 4l7 7-7 7-7-7z"/><path fill="#86c95a" d="M26 12l7 7-7 7-7-7z"/><path fill="#4fb0f0" d="M42 12l7 7-7 7-7-7z"/><path fill="#86c95a" d="M18 20l7 7-7 7-7-7z"/><path fill="#86c95a" d="M34 20l7 7-7 7-7-7z"/><path fill="#4fb0f0" d="M50 20l7 7-7 7-7-7z"/><text x="34" y="53" text-anchor="middle" fill="#4fb0f0" font-family="system-ui,sans-serif" font-size="19" font-weight="800">XFLY</text></svg>
+    <div class="judul"><h1>PT KEMAJUAN ALUMINIUM INDUSTRY</h1><div class="cn">聚萬鋁業有限公司</div><span class="div">DIVISI JETTY • XFLY</span></div>
+    <button id="tombolAdmin">🔒 Admin</button></div>
+  <input id="cari" placeholder="🔍 Cari nama, NIK / ID Card, jabatan, atau shift">
+  <div class="chips" id="chips"></div>
+</div></header>
+<section class="admin" hidden><div class="isi"><strong><i class="titik"></i>Mode Admin Aktif (Akses Isi Data)</strong>
+  <div class="bar"><button class="utama" id="tambah">+ Tambah Data</button><button id="gantiSandi">Ganti PIN</button>
+  <button id="ekspor">Export JSON</button><button id="impor">Import JSON</button></div>
+  <input type="file" id="berkas" accept=".json" hidden></div></section>
+<main><p id="jumlah"></p><div id="daftar"></div></main>
+<footer><b>PT KEMAJUAN ALUMINIUM INDUSTRY</b><div class="cn">聚萬鋁業有限公司</div><div>Direktori &amp; ID Card Digital Divisi Jetty</div></footer>
+<div id="cetak"></div>
+<dialog id="dlg"><form id="form"><div class="kepala"><h2 id="judul"></h2><button type="button" id="batal" aria-label="Tutup">×</button></div><div id="isi"></div><p id="pesan" class="bahaya"></p>
+<div class="bar"><button class="utama" id="ok">Simpan</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const KOLOM = [
+ ['id','NIK / ID Card','text',1],['nama','Nama lengkap','text',1],['jabatan','Jabatan','text',1],['dept','Divisi','text'],
+ ['shift','Shift',['Shift A','Shift B','Shift C','Non Shift'],1],['aktif','Keaktifan',['Aktif','Nonaktif'],1],
+ ['status','Status kerja',['Tetap','Kontrak','Magang','Harian']],['masuk','Tanggal masuk','date'],
+ ['wa','No. WhatsApp','tel'],['alamat','Alamat','area'],['darurat','Kontak darurat (nama dan nomor)','text'],
+ ['catatan','Catatan / lisensi / sertifikat','area'],
+ ['foto','Foto','foto']
+];
+const BAGIAN = {id:'Pekerjaan',wa:'Kontak',alamat:'Alamat dan darurat'};
+const gambar = src => { const i=el('img',null,'foto'); i.src=src; i.alt='Foto karyawan'; return i; };
+const aman = f => typeof f==='string' && f.startsWith('data:image/');
+let memori = {};
+const baca = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return memori[k] ?? d; } };
+const tulis = (k,v) => { memori[k]=v; try { localStorage.setItem(k,JSON.stringify(v)); } catch { alert('Data tidak bisa disimpan permanen di perangkat ini. Unduh cadangan.'); } };
+let data = [], admin = false, aksi = null;
 
-  <section id="adminBar" class="admin-bar hidden">
-    <div class="admin-bar-inner">
-      <strong>Mode Admin (Firebase v2)</strong>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn btn-blue" type="button" onclick="openForm()">+ Tambah</button>
-        <button class="btn btn-light" type="button" onclick="loadEmployees(false)">Muat Ulang</button>
-        <button class="btn btn-light" type="button" onclick="exportJson()">Export JSON</button>
-        <label class="btn btn-light" style="cursor:pointer">
-          Import JSON
-          <input type="file" accept=".json,application/json" class="hidden" onchange="importJson(event)">
-        </label>
-      </div>
-    </div>
-  </section>
+// GANTI dengan URL database Anda sendiri (Firebase Console > Realtime Database)
+const DB_URL = 'https://jetyy-xfly-default-rtdb.asia-southeast1.firebasedatabase.app';
+const ALAMAT = DB_URL.replace(/\/+$/,'') + '/personel.json';
+const keDaftar = isi => Object.values(isi||{}).filter(x=>x&&x.id&&x.nama);
 
-  <main class="main">
-    <div class="meta">
-      <div>Menampilkan <strong id="countLabel">0</strong> personel</div>
-      <span id="syncBadge" class="badge">Memuat Firebase...</span>
-    </div>
-    <div id="errorBox" class="error-box hidden"></div>
-    <div id="employeeGrid" class="grid"></div>
-  </main>
+async function ambil(){
+  const res = await fetch(ALAMAT,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return { daftar: keDaftar(await res.json()), etag: res.headers.get('ETag') };
+}
+// Ambil data terbaru, terapkan perubahan, lalu simpan. Diulang jika perangkat lain menyimpan bersamaan.
+async function ubah(perubahan){
+  for(let coba=0; coba<3; coba++){
+    const {daftar,etag} = await ambil();
+    const hasil = perubahan(daftar);
+    const res = await fetch(ALAMAT,{method:'PUT',headers:etag?{'if-match':etag}:{},body:JSON.stringify(hasil)});
+    if(res.status===412) continue;
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    data = hasil; return;
+  }
+  throw new Error('Data sedang diubah perangkat lain');
+}
+const GAGAL = 'Gagal menyimpan ke Firebase. Periksa internet, URL, dan aturan database.';
+async function muat(){
+  $('daftar').replaceChildren(el('p','Memuat data...'));
+  try{ data=(await ambil()).daftar; tampil(); }
+  catch{ tampil(); $('daftar').replaceChildren(el('p','Gagal memuat data dari Firebase. Periksa internet dan URL database, lalu muat ulang halaman.','bahaya')); }
+}
 
-  <div id="detailModal" class="modal" onclick="if(event.target===this)closeModal('detailModal')">
-    <div class="modal-box">
-      <div class="modal-head"><strong>ID Card Digital</strong><button class="btn btn-light" type="button" onclick="closeModal('detailModal')">X</button></div>
-      <div class="modal-body" id="detailBody"></div>
-    </div>
-  </div>
+function acak(s){ let h=2166136261; for(const c of s) h=Math.imul(h^c.charCodeAt(0),16777619); return (h>>>0).toString(16); }
+function el(tag,teks,kelas){ const e=document.createElement(tag); if(teks!=null)e.textContent=teks; if(kelas)e.className=kelas; return e; }
 
-  <div id="loginModal" class="modal" onclick="if(event.target===this)closeModal('loginModal')">
-    <div class="modal-box">
-      <div class="modal-head"><strong>Login Admin</strong><button class="btn btn-light" type="button" onclick="closeModal('loginModal')">X</button></div>
-      <form class="modal-body" onsubmit="submitLogin(event)">
-        <div class="field"><label for="pinInput">PIN Admin (Default: 1234)</label><input id="pinInput" type="password" required></div>
-        <div class="row"><button class="btn btn-orange" type="submit">Masuk</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div id="formModal" class="modal" onclick="if(event.target===this)closeModal('formModal')">
-    <div class="modal-box">
-      <div class="modal-head"><strong id="formTitle">Tambah Karyawan</strong><button class="btn btn-light" type="button" onclick="closeModal('formModal')">X</button></div>
-      <form class="modal-body" onsubmit="saveEmployee(event)">
-        <input id="empId" type="hidden">
-        <div class="field"><label for="fName">Nama Lengkap *</label><input id="fName" required></div>
-        <div class="field"><label for="fNik">NIK / ID Card *</label><input id="fNik" required></div>
-        <div class="field"><label for="fRole">Jabatan *</label><input id="fRole" required></div>
-        <div class="field"><label for="fShift">Shift *</label><select id="fShift"><option>Shift A</option><option>Shift B</option><option>Shift C</option><option>Non-Shift</option></select></div>
-        <div class="field"><label for="fPhone">No. HP / WA *</label><input id="fPhone" required></div>
-        <div class="field"><label for="fStatus">Status</label><select id="fStatus"><option>Aktif</option><option>Cuti</option><option>Off</option></select></div>
-        <div class="field"><label for="fNote">Catatan</label><textarea id="fNote" rows="2"></textarea></div>
-        <div class="row"><button class="btn btn-orange" type="submit">Simpan</button></div>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
-  <script>
-    (function () {
-      // Ganti dengan URL Realtime Database kamu (tanpa / di akhir)
-      const FIREBASE_DB_URL = "https://jetyy-xfly-default-rtdb.asia-southeast1.firebasedatabase.app";
-      const CLEAN_DB_URL = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
-      const PERSONEL_ENDPOINT = CLEAN_DB_URL + "/personel.json";
-      const PIN_KEY = "xfly_jetty_admin_pin_v1";
-      const DEFAULT_DATA = [
-        { id: "emp-1", name: "Ramada", nik: "8260323042", role: "Welder", shift: "Shift A", phone: "081200000001", status: "Aktif", note: "Divisi Jetty Shift A" },
-        { id: "emp-2", name: "Risno Momou", nik: "8261222042", role: "General Worker", shift: "Shift A", phone: "081200000002", status: "Aktif", note: "Divisi Jetty Shift A" }
-      ];
-
-      let employees = [];
-      let isAdmin = false;
-      let activeShift = "Semua";
-      let activeId = null;
-
-      function toast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
-        setTimeout(() => el.classList.remove("show"), 2500);
-      }
-
-      function setBadge(cls, text) {
-        const b = document.getElementById("syncBadge");
-        b.className = "badge " + (cls || "");
-        b.textContent = text;
-      }
-
-      function showError(msg) {
-        const box = document.getElementById("errorBox");
-        if (!msg) {
-          box.textContent = "";
-          box.classList.add("hidden");
-          return;
-        }
-        box.textContent = msg;
-        box.classList.remove("hidden");
-      }
-
-      function normalizeList(payload) {
-        if (!payload) return [];
-        if (Array.isArray(payload)) return payload.filter(Boolean);
-        if (typeof payload === "object") return Object.values(payload).filter(Boolean);
-        return [];
-      }
-
-      async function writePersonel(list) {
-        const res = await fetch(PERSONEL_ENDPOINT, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(list)
-        });
-        if (!res.ok) {
-          const detail = await res.text().catch(() => "");
-          throw new Error("HTTP " + res.status + (detail ? " - " + detail.slice(0, 120) : ""));
-        }
-      }
-
-      window.loadEmployees = async function (seedIfEmpty) {
-        if (!CLEAN_DB_URL.startsWith("https://") || CLEAN_DB_URL === "https://firebasedatabase.app") {
-          setBadge("err", "URL Belum Diisi");
-          showError("Isi FIREBASE_DB_URL dengan URL Realtime Database kamu terlebih dahulu.");
-          return;
-        }
-        setBadge("", "Memuat Firebase...");
-        showError("");
-        try {
-          const res = await fetch(PERSONEL_ENDPOINT, { cache: "no-store" });
-          if (!res.ok) {
-            const detail = await res.text().catch(() => "");
-            throw new Error("HTTP " + res.status + (detail ? " - " + detail.slice(0, 120) : ""));
-          }
-          const data = await res.json();
-          if (data === null && seedIfEmpty) {
-            employees = DEFAULT_DATA.slice();
-            await writePersonel(employees);
-          } else {
-            employees = normalizeList(data);
-          }
-          setBadge("ok", "Firebase Terhubung");
-          renderList();
-        } catch (err) {
-          setBadge("err", "Gagal Muat Firebase");
-          showError("Gagal terhubung ke " + PERSONEL_ENDPOINT + " (" + (err.message || err) + "). Cek URL dan Rules /personel.");
-          toast("Gagal memuat Firebase");
-        }
-      };
-
-      async function commitList(nextList, msg) {
-        setBadge("", "Menyimpan...");
-        showError("");
-        try {
-          await writePersonel(nextList);
-          employees = nextList.slice();
-          setBadge("ok", "Tersimpan ke Firebase");
-          renderList();
-          toast(msg);
-          return true;
-        } catch (err) {
-          setBadge("err", "Gagal Simpan");
-          showError("Gagal menyimpan ke Firebase (" + (err.message || err) + ").");
-          toast("Gagal menyimpan ke Firebase");
-          return false;
-        }
-      }
-
-      window.openModal = (id) => document.getElementById(id).classList.add("open");
-      window.closeModal = (id) => document.getElementById(id).classList.remove("open");
-      window.openLogin = () => { document.getElementById("pinInput").value = ""; openModal("loginModal"); };
-      window.submitLogin = (e) => {
-        e.preventDefault();
-        const savedPin = localStorage.getItem(PIN_KEY) || "1234";
-        if (document.getElementById("pinInput").value.trim() === savedPin) {
-          isAdmin = true;
-          closeModal("loginModal");
-          syncAdminUI();
-          renderList();
-          toast("Mode Admin aktif");
-        } else toast("PIN salah");
-      };
-      window.logoutAdmin = () => { isAdmin = false; syncAdminUI(); renderList(); };
-
-      function syncAdminUI() {
-        document.getElementById("loginBtn").classList.toggle("hidden", isAdmin);
-        document.getElementById("logoutBtn").classList.toggle("hidden", !isAdmin);
-        document.getElementById("adminBar").classList.toggle("hidden", !isAdmin);
-      }
-
-      window.setShift = (shift) => {
-        activeShift = shift;
-        document.querySelectorAll("#shiftChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.shift === shift));
-        renderList();
-      };
-
-      window.renderList = () => {
-        const q = document.getElementById("searchInput").value.trim().toLowerCase();
-        const list = employees.filter((e) => {
-          const okShift = activeShift === "Semua" || e.shift === activeShift;
-          const okQ = !q || [e.name, e.nik, e.role, e.shift].some((v) => String(v || "").toLowerCase().includes(q));
-          return okShift && okQ;
-        });
-        document.getElementById("countLabel").textContent = list.length;
-        document.getElementById("employeeGrid").innerHTML = list.map((e) => `
-          <article class="card" onclick="openDetail('${e.id}')">
-            <div class="card-name">${e.name}</div>
-            <div class="card-role">${e.role} &bull; ${e.shift}</div>
-            <div class="card-meta">NIK: ${e.nik} &bull; ${e.status || "Aktif"}</div>
-            ${isAdmin ? `<div class="card-actions" onclick="event.stopPropagation()">
-              <button class="btn btn-light" type="button" onclick="editById('${e.id}')">Edit</button>
-              <button class="btn btn-red" type="button" onclick="deleteById('${e.id}')">Hapus</button>
-            </div>` : ""}
-          </article>
-        `).join("");
-      };
-
-      window.openDetail = (id) => {
-        const e = employees.find((x) => x.id === id);
-        if (!e) return;
-        activeId = id;
-        document.getElementById("detailBody").innerHTML = `
-          <div style="font-size:18px;font-weight:800">${e.name}</div>
-          <div style="color:#ea580c;font-weight:700;margin:4px 0">${e.role} &bull; ${e.shift}</div>
-          <div>NIK: <strong>${e.nik}</strong></div>
-          <div>HP: <strong>${e.phone || "-"}</strong></div>
-          <div>Status: <strong>${e.status || "Aktif"}</strong></div>
-          <div style="margin-top:8px;color:#475569">${e.note || "-"}</div>
-          ${isAdmin ? `<div class="row"><button class="btn btn-blue" type="button" onclick="editById('${e.id}')">Edit</button><button class="btn btn-red" type="button" onclick="deleteById('${e.id}')">Hapus</button></div>` : ""}
-        `;
-        openModal("detailModal");
-      };
-
-      window.openForm = () => {
-        if (!isAdmin) return;
-        document.getElementById("formTitle").textContent = "Tambah Karyawan";
-        ["empId", "fName", "fNik", "fRole", "fPhone", "fNote"].forEach((id) => (document.getElementById(id).value = ""));
-        document.getElementById("fShift").value = "Shift A";
-        document.getElementById("fStatus").value = "Aktif";
-        openModal("formModal");
-      };
-
-      window.editById = (id) => {
-        if (!isAdmin) return;
-        const e = employees.find((x) => x.id === id);
-        if (!e) return;
-        closeModal("detailModal");
-        document.getElementById("formTitle").textContent = "Edit Karyawan";
-        document.getElementById("empId").value = e.id;
-        document.getElementById("fName").value = e.name;
-        document.getElementById("fNik").value = e.nik;
-        document.getElementById("fRole").value = e.role;
-        document.getElementById("fShift").value = e.shift || "Shift A";
-        document.getElementById("fPhone").value = e.phone || "";
-        document.getElementById("fStatus").value = e.status || "Aktif";
-        document.getElementById("fNote").value = e.note || "";
-        openModal("formModal");
-      };
-
-      window.saveEmployee = async (e) => {
-        e.preventDefault();
-        if (!isAdmin) return;
-        const id = document.getElementById("empId").value;
-        const rec = {
-          id: id || "emp-" + Date.now(),
-          name: document.getElementById("fName").value.trim(),
-          nik: document.getElementById("fNik").value.trim().toUpperCase(),
-          role: document.getElementById("fRole").value.trim(),
-          shift: document.getElementById("fShift").value,
-          phone: document.getElementById("fPhone").value.trim(),
-          status: document.getElementById("fStatus").value,
-          note: document.getElementById("fNote").value.trim()
-        };
-        const next = employees.slice();
-        const idx = next.findIndex((x) => x.id === rec.id);
-        if (idx >= 0) next[idx] = rec; else next.push(rec);
-        if (await commitList(next, "Tersimpan ke Firebase")) closeModal("formModal");
-      };
-
-      window.deleteById = async (id) => {
-        if (!isAdmin) return;
-        const next = employees.filter((x) => x.id !== id);
-        if (await commitList(next, "Dihapus dari Firebase")) {
-          if (activeId === id) closeModal("detailModal");
-        }
-      };
-
-      window.exportJson = () => {
-        const blob = new Blob([JSON.stringify(employees, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "data-jetty-xfly.json";
-        a.click();
-      };
-
-      window.importJson = (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = async (ev) => {
-          try {
-            const list = normalizeList(JSON.parse(ev.target.result));
-            await commitList(list, "Import JSON berhasil");
-          } catch { toast("JSON tidak valid"); }
-        };
-        r.readAsText(file);
-        e.target.value = "";
-      };
-
-      syncAdminUI();
-      loadEmployees(true);
-    })();
-  </script>
+let shift='';
+async function hapus(k,h){
+  if(h.textContent==='Hapus'){h.textContent='Ketuk lagi untuk hapus';return;}
+  h.disabled=true;
+  try{ await ubah(d=>d.filter(x=>x.id!==k.id)); $('dlg').close(); tampil(); }
+  catch{ h.disabled=false; alert(GAGAL); }
+}
+function tampil(){
+  const q=$('cari').value.toLowerCase();
+  $('chips').replaceChildren(...['','Shift A','Shift B','Shift C','Non Shift'].map(x=>{
+    const c=el('button',x?x.replace('Non Shift','Non-Shift'):'Semua Shift','chip'+(x===shift?' aktif':'')); c.onclick=()=>{shift=x;tampil();}; return c;
+  }));
+  const hasil=data.filter(k=>[k.nama,k.id,k.jabatan,k.shift].join(' ').toLowerCase().includes(q) && (!shift||k.shift===shift))
+    .sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
+  $('jumlah').replaceChildren(el('span',`Menampilkan ${hasil.length} personel jetty`),el('span',admin?'Mode Edit Admin':''));
+  $('daftar').replaceChildren(...hasil.map(k=>{
+    const kartu=el('article',null,'kartu'), p=el('div',null,'profil'), info=el('div',null,'info'), baris=el('div');
+    baris.append(el('span',k.id,'nomor'),el('span',k.shift||''));
+    info.append(el('strong',k.nama),el('div',[k.jabatan,k.dept].filter(Boolean).join(' • '),'jab'),baris);
+    const inisial=String(k.nama).trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+    p.append(aman(k.foto)?gambar(k.foto):el('div',inisial,'foto inisial'),info,el('span',k.aktif||'Aktif','lencana'+(k.aktif==='Nonaktif'?' off':'')));
+    p.onclick=()=>detail(k); kartu.append(p);
+    const bar=el('div',null,'bar');
+    const no=String(k.wa||'').replace(/\D/g,'').replace(/^0/,'62');
+    if(no){ const w=el('button','WhatsApp','wa'); w.onclick=()=>window.open('https://wa.me/'+no,'_blank','noopener'); bar.append(w); }
+    if(admin){
+      const u=el('button','Edit'), h=el('button','Hapus','hapus');
+      u.onclick=()=>formKaryawan(k); h.onclick=()=>hapus(k,h); bar.append(u,h);
+    }
+    if(bar.children.length) kartu.append(bar);
+    return kartu;
+  }));
+  if(!hasil.length) $('daftar').append(el('p',data.length?'Tidak ada yang cocok.':'Belum ada data. Masuk sebagai admin untuk menambahkan personel.'));
+  document.querySelector('.admin').hidden=!admin;
+  $('tombolAdmin').textContent=admin?'🚪 Keluar':'🔒 Admin';
+}
+function buka(judul,nodes,simpan){
+  $('judul').textContent=judul; $('isi').replaceChildren(...nodes); $('pesan').textContent='';
+  aksi=simpan; $('ok').hidden=!simpan; $('dlg').showModal();
+}
+function kolom(label,nama,tipe,wajib,nilai){
+  const l=el('label',label); let i;
+  if(Array.isArray(tipe)){ i=el('select'); ['',...tipe].forEach(o=>i.add(new Option(o||'Pilih',o))); }
+  else if(tipe==='area') i=el('textarea');
+  else { i=el('input'); i.type=tipe==='foto'?'file':tipe; }
+  i.name=nama;
+  if(tipe==='foto') i.accept='image/*'; else i.value=nilai||''; i.required=!!wajib; l.append(i); return l;
+}
+const C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','*':'nwnnwnwnn'};
+// Barcode Code 39 (hanya untuk ID berupa angka)
+function barcode(id){
+  let x=10, kotak='';
+  for(const c of '*'+id+'*'){ [...C39[c]].forEach((p,i)=>{ const w=p==='w'?3:1; if(i%2===0) kotak+=`<rect x="${x}" width="${w}" height="40"/>`; x+=w; }); x+=1; }
+  const d=el('div',null,'kode'); d.innerHTML=`<svg viewBox="0 0 ${x+9} 40" preserveAspectRatio="none" fill="#193a65">${kotak}</svg>`;
+  d.append(el('div',id,'angka')); return d;
+}
+function tombol(teks,kelas,klik){ const b=el('button',teks,kelas); b.type='button'; b.onclick=klik; return b; }
+function detail(k){
+  const kartu=el('div',null,'idc'), atas=el('div',null,'idc-atas'), nama=el('div',null,'judul'), badan=el('div',null,'idc-badan'), info=el('div',null,'info');
+  nama.append(el('b','PT KEMAJUAN ALUMINIUM INDUSTRY'),el('div','聚萬鋁業有限公司','cn'),el('small','DIVISI '+String(k.dept||'JETTY').toUpperCase()));
+  atas.append(document.querySelector('header .logo').cloneNode(true),nama,el('span',String(k.aktif||'Aktif').toUpperCase(),'lencana'+(k.aktif==='Nonaktif'?' off':'')));
+  const dua=el('div',null,'dua');
+  [['NO. ID / NIK',k.id],['SHIFT / GROUP',k.shift]].forEach(([l,v])=>{ const d=el('div'); d.append(el('small',l),el('b',v||'-')); dua.append(d); });
+  info.append(el('strong',k.nama),el('div',k.jabatan,'jab'),dua);
+  badan.append(aman(k.foto)?gambar(k.foto):el('div','👤','foto'),info);
+  kartu.append(atas,badan);
+  if(/^\d{1,16}$/.test(k.id)) kartu.append(barcode(k.id));
+  const isi=[kartu], kotak=el('div',null,'kotak');
+  const no=String(k.wa||'').replace(/\D/g,'').replace(/^0/,'62');
+  if(no){
+    isi.push(tombol('Hubungi via WhatsApp','wa lebar',()=>window.open('https://wa.me/'+no,'_blank','noopener')));
+    const salin=tombol('Salin','',async()=>{ try{ await navigator.clipboard.writeText(k.wa); salin.textContent='Tersalin'; }catch{ salin.textContent='Gagal'; } });
+    const baris=el('div',null,'hp'), teks=el('div'); teks.append(el('small','NO. HP / WHATSAPP'),el('b',k.wa)); baris.append(teks,salin); kotak.append(baris);
+  }
+  kotak.append(el('small','CATATAN / LISENSI / SERTIFIKAT'),el('p',k.catatan||'-'));
+  isi.push(kotak);
+  if(admin){
+    const dl=el('dl');
+    ['status','masuk','alamat','darurat'].forEach(n=>dl.append(el('dt',KOLOM.find(x=>x[0]===n)[1]),el('dd',k[n]||'-')));
+    const bar=el('div',null,'bar'), h=tombol('Hapus','hapus',()=>hapus(k,h));
+    bar.append(tombol('Edit','',()=>{ $('dlg').close(); formKaryawan(k); }),
+      tombol('Cetak','',()=>{ $('cetak').replaceChildren(kartu.cloneNode(true)); $('dlg').close(); print(); }),h);
+    isi.push(dl,bar);
+  }
+  buka('ID Card Digital',isi,null);
+}
+const UTAMA=['foto','id','nama','dept','jabatan','wa'];
+function isiForm(k){
+  const buat=([n,l,t,w])=>kolom(l,n,t,w,k?.[n]);
+  return [el('h3','Data utama'), ...UTAMA.map(u=>buat(KOLOM.find(x=>x[0]===u))), el('h3','Pekerjaan'),
+    ...KOLOM.filter(x=>!UTAMA.includes(x[0])).flatMap(x=>[...(BAGIAN[x[0]]?[el('h3',BAGIAN[x[0]])]:[]),buat(x)])];
+}
+function formKaryawan(k){
+  buka(k?'Ubah data':'Tambah karyawan', isiForm(k), async f=>{
+    if(!admin) return;
+    const baru=Object.fromEntries(f);
+    const berkas=f.get('foto'); baru.foto=k?.foto||'';
+    if(berkas.size){
+      try{
+        const g=await createImageBitmap(berkas), sk=Math.min(1,320/Math.max(g.width,g.height));
+        const cv=el('canvas'); cv.width=g.width*sk; cv.height=g.height*sk;
+        cv.getContext('2d').drawImage(g,0,0,cv.width,cv.height); baru.foto=cv.toDataURL('image/jpeg',.8);
+      }catch{ return 'Foto tidak bisa dibaca. Pilih file JPG atau PNG.'; }
+    }
+    let ganda=false;
+    $('ok').disabled=true;
+    try{
+      await ubah(d=>{
+        if(d.some(x=>x.id===baru.id && x.id!==k?.id)){ ganda=true; throw new Error('ganda'); }
+        const i=k?d.findIndex(x=>x.id===k.id):-1;
+        if(i<0) d.push(baru); else d[i]=baru;
+        return d;
+      });
+    }catch{ return ganda?'ID karyawan sudah dipakai.':GAGAL; }
+    finally{ $('ok').disabled=false; }
+  });
+}
+function formSandi(){
+  buka('Buat PIN admin',[kolom('PIN baru (minimal 6 angka)','s','password',1),kolom('Ulangi PIN','u','password',1)], f=>{
+    if(!/^\d{6,}$/.test(f.get('s'))) return 'PIN harus minimal 6 angka.';
+    if(f.get('s')!==f.get('u')) return 'PIN tidak sama.';
+    tulis('sandi',acak(f.get('s'))); admin=true;
+  });
+}
+$('tombolAdmin').onclick=()=>{
+  if(admin){ admin=false; return tampil(); }
+  if(!baca('sandi',null)) return formSandi();
+  buka('Masuk admin',[kolom('PIN admin','s','password',1)], f=>{
+    if(acak(f.get('s'))!==baca('sandi')) return 'PIN salah. Coba lagi.';
+    admin=true;
+  });
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault(); if(!aksi) return;
+  const galat=await aksi(new FormData(e.target));
+  if(galat) $('pesan').textContent=galat; else { $('dlg').close(); tampil(); }
+};
+$('batal').onclick=()=>$('dlg').close();
+$('tambah').onclick=()=>formKaryawan();
+$('gantiSandi').onclick=formSandi;
+$('cari').oninput=tampil;
+$('ekspor').onclick=()=>{
+  const a=el('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  a.download='cadangan-karyawan.json'; a.click();
+};
+$('impor').onclick=()=>$('berkas').click();
+$('berkas').onchange=async e=>{
+  try{
+    const isi=JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(isi)||!isi.every(x=>x&&x.id&&x.nama)) throw 0;
+    try{
+      await ubah(d=>{ const peta=new Map(d.map(x=>[x.id,x])); isi.forEach(x=>peta.set(x.id,x)); return [...peta.values()]; });
+      tampil();
+    }catch{ alert(GAGAL); }
+  }catch{ alert('File cadangan tidak valid.'); }
+  e.target.value='';
+};
+muat();
+</script>
 </body>
 </html>
