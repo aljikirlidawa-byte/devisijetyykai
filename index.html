@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,680 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PT Kemajuan Aluminium Industry - Divisi Jetty</title>
   <style>
-    /* ==================== DESIGN TOKENS & RESET ==================== */
     :root {
       --blue-main: #0b4f8c;
       --blue-dark: #083a68;
       --blue-soft: #eef4f9;
       --orange-main: #f97316;
       --orange-dark: #ea580c;
-      --mint: #34d399;
       --ink: #0f172a;
       --muted: #64748b;
       --line: #cbd5e1;
       --card: #ffffff;
       --ok-bg: #dcfce7;
       --ok-fg: #166534;
-      --warn-bg: #fef3c7;
-      --warn-fg: #92400e;
       --err-bg: #fee2e2;
       --err-fg: #b91c1c;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      min-height: 100%;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--blue-soft);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      line-height: 1.45;
-      overflow-x: hidden;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--blue-soft); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
     .hidden { display: none !important; }
-
-    /* ==================== HEADER ==================== */
-    .header {
-      background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-dark) 100%);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 8px 24px rgba(8, 58, 104, 0.25);
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .xfly-badge {
-      width: 60px;
-      height: 54px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 3px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .xfly-badge svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .brand-text { min-width: 0; }
-    .brand-pt {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #dcfce7;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-cn {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      color: #fb923c;
-      margin-top: 1px;
-    }
-    .brand-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 0;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-      text-decoration: none;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-    }
+    .header { background: linear-gradient(135deg, var(--blue-main), var(--blue-dark)); color: #fff; position: sticky; top: 0; z-index: 20; }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 14px 16px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-pt { font-size: 14px; font-weight: 800; color: #dcfce7; }
+    .brand-sub { font-size: 11px; color: #fb923c; font-weight: 700; margin-top: 2px; }
+    .btn { border: 0; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-orange { background: var(--orange-main); color: #fff; }
-    .btn-orange:hover { background: var(--orange-dark); }
     .btn-blue { background: var(--blue-main); color: #fff; }
-    .btn-blue:hover { background: var(--blue-dark); }
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; }
     .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
-
-    /* Search & Filter */
-    .search-wrap {
-      position: relative;
-      margin-top: 14px;
-    }
-    .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #bae6fd;
-      pointer-events: none;
-      display: flex;
-    }
-    .search-input {
-      width: 100%;
-      padding: 12px 42px 12px 42px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-    .search-input::placeholder { color: #dbeafe; }
-    .search-input:focus {
-      background: #fff;
-      color: var(--ink);
-      border-color: var(--orange-main);
-    }
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: 0;
-      color: #e2e8f0;
-      cursor: pointer;
-      padding: 4px;
-      display: flex;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12);
-      color: #e0f2fe;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--orange-main);
-      border-color: var(--orange-main);
-      color: #fff;
-    }
-
-    .orange-stripe {
-      height: 6px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--orange-dark), var(--orange-main), #fb923c);
-    }
-
-    /* ==================== ADMIN TOOLBAR ==================== */
-    .admin-bar {
-      background: #fff7ed;
-      border-bottom: 1px solid #fed7aa;
-    }
-    .admin-bar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .admin-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--blue-dark);
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: #22c55e;
-    }
-    .admin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* ==================== MAIN GRID ==================== */
-    .main {
-      flex: 1;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 16px 32px;
-    }
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .meta-row strong { color: var(--blue-dark); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 960px) {
-      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .emp-card {
-      background: var(--card);
-      border: 1px solid #dbe4ee;
-      border-radius: 16px;
-      padding: 14px;
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(8, 58, 104, 0.06);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .emp-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--blue-main);
-      box-shadow: 0 8px 20px rgba(8, 58, 104, 0.12);
-    }
-    .emp-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .avatar-img {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid #cbd5e1;
-      flex-shrink: 0;
-    }
-    .avatar-init {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      background: var(--blue-main);
-      color: #a7f3d0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-    .emp-info { flex: 1; min-width: 0; }
-    .emp-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .emp-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--blue-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .emp-role {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--orange-dark);
-      margin-top: 2px;
-    }
-    .emp-sub {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .nik-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      color: var(--ink);
-      background: #f1f5f9;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .status-pill {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .st-aktif { background: var(--ok-bg); color: var(--ok-fg); }
-    .st-cuti { background: var(--warn-bg); color: var(--warn-fg); }
-    .st-off { background: #e2e8f0; color: #475569; }
-
-    .card-admin-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .card-admin-row .btn { flex: 1; }
-
-    .empty-box {
-      background: #fff;
-      border: 2px dashed var(--line);
-      border-radius: 18px;
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-    }
-    .empty-box h3 { color: var(--ink); margin-bottom: 6px; }
-
-    /* ==================== FOOTER ==================== */
-    .footer {
-      background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-dark) 100%);
-      color: #dbeafe;
-      text-align: center;
-      padding: 20px 16px;
-      border-top: 4px solid var(--orange-main);
-      font-size: 12px;
-    }
-    .footer .pt { font-weight: 800; color: #dcfce7; }
-    .footer .cn { color: #fb923c; letter-spacing: 2.5px; font-weight: 700; margin-top: 2px; }
-
-    /* ==================== MODALS ==================== */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
-      overflow-y: auto;
-    }
+    .btn-red { background: #dc2626; color: #fff; }
+    .search-input { width: 100%; margin-top: 12px; padding: 10px 12px; border-radius: 10px; border: 0; font-size: 14px; }
+    .chips { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; }
+    .chip { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.14); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .chip.active { background: var(--orange-main); border-color: var(--orange-main); }
+    .admin-bar { background: #fff7ed; border-bottom: 1px solid #fed7aa; padding: 10px 16px; }
+    .admin-bar-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+    .main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 18px 16px 32px; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #e2e8f0; color: #334155; }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.err { background: var(--err-bg); color: var(--err-fg); }
+    .error-box { background: var(--err-bg); color: var(--err-fg); border: 1px solid #fca5a5; border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid #dbe4ee; border-radius: 14px; padding: 14px; cursor: pointer; }
+    .card-name { font-size: 15px; font-weight: 800; color: var(--blue-dark); }
+    .card-role { font-size: 12px; font-weight: 700; color: var(--orange-dark); margin-top: 2px; }
+    .card-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .card-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .modal { position: fixed; inset: 0; background: rgba(2,6,23,0.7); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal.open { display: flex; }
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: #f8fafc;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .modal-box.narrow { max-width: 360px; background: #fff; }
-    .modal-head {
-      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
-      color: #fff;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 3px solid var(--orange-main);
-    }
-    .modal-head h3 { font-size: 15px; font-weight: 800; }
-    .close-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: 700;
-    }
-    .modal-body {
-      padding: 16px 18px 20px;
-      overflow-y: auto;
-    }
-
-    /* Digital ID Card */
-    .id-card {
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid #cbd5e1;
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(8, 58, 104, 0.12);
-    }
-    .id-card-top {
-      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
-      color: #fff;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .id-card-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .id-card-mini-logo { width: 46px; height: 40px; flex-shrink: 0; }
-    .id-card-body {
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .id-photo-box {
-      width: 78px;
-      height: 94px;
-      border-radius: 12px;
-      border: 2px solid var(--blue-main);
-      overflow: hidden;
-      flex-shrink: 0;
-      background: var(--blue-main);
-      color: #a7f3d0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 900;
-    }
-    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; }
-    .id-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .id-label { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .id-val { font-size: 12px; font-weight: 800; color: var(--ink); }
-    .barcode-box {
-      background: #f8fafc;
-      border-top: 1px dashed #cbd5e1;
-      padding: 10px 14px;
-      text-align: center;
-    }
-    .barcode-box svg { width: 100%; height: 34px; color: var(--blue-dark); }
-    .barcode-text { font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-top: 3px; }
-
-    .detail-panel {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-    .detail-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .detail-note { padding-top: 10px; color: #334155; }
-
-    /* Form Controls */
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue-main); }
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 520px) { .form-grid { grid-template-columns: 1fr 1fr; } }
-
-    .photo-uploader {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-    .photo-preview {
-      width: 60px;
-      height: 60px;
-      border-radius: 12px;
-      background: #e2e8f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
-
-    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
-    .btn-row .btn { flex: 1; }
-    .msg-err { color: var(--err-fg); font-size: 12px; font-weight: 700; margin-top: 6px; text-align: center; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--blue-dark);
-      color: #fff;
-      border: 1px solid var(--orange-main);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 90;
-      opacity: 0;
-      transition: all 0.22s ease;
-      max-width: 92vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .modal-box { width: 100%; max-width: 440px; background: #fff; border-radius: 18px; overflow: hidden; max-height: 90vh; display: flex; flex-direction: column; }
+    .modal-head { background: var(--blue-dark); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-body { padding: 16px; overflow-y: auto; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    .row .btn { flex: 1; }
+    .toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--blue-dark); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; z-index: 80; display: none; }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <!-- ==================== HEADER ==================== -->
   <header class="header">
     <div class="header-inner">
       <div class="header-top">
-        <div class="brand">
-          <div class="xfly-badge" aria-hidden="true">
-            <svg viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M40 4 L48 12 L40 20 L32 12 Z" fill="#93c5fd"/>
-              <path d="M29 15 L37 23 L29 31 L21 23 Z" fill="#6ee7b7"/>
-              <path d="M51 15 L59 23 L51 31 L43 23 Z" fill="#7dd3fc"/>
-              <path d="M40 26 L48 34 L40 42 L32 34 Z" fill="#34d399"/>
-              <text x="40" y="55" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="900" font-style="italic" font-size="18" letter-spacing="1.2">XFLY</text>
-              <text x="40" y="64" text-anchor="middle" fill="#bae6fd" font-family="system-ui,sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.45">ALUMINIUM SOLUTIONS</text>
-            </svg>
-          </div>
-          <div class="brand-text">
-            <div class="brand-pt">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
-            <div class="brand-cn">聚萬鋁業有限公司</div>
-            <div class="brand-sub">DIVISI JETTY &bull; XFLY</div>
-          </div>
+        <div>
+          <div class="brand-pt">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
+          <div class="brand-sub">DIVISI JETTY &bull; XFLY</div>
         </div>
-
-        <button id="loginBtn" type="button" class="btn btn-ghost" onclick="openLoginModal()">
-          <span>&#128274;</span>
-          <span>Admin</span>
-        </button>
-        <button id="logoutBtn" type="button" class="btn btn-orange hidden" onclick="logoutAdmin()">
-          <span>&#128682;</span>
-          <span>Keluar</span>
-        </button>
+        <button id="loginBtn" class="btn btn-orange" type="button" onclick="openLogin()">Admin</button>
+        <button id="logoutBtn" class="btn btn-light hidden" type="button" onclick="logoutAdmin()">Keluar</button>
       </div>
-
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">&#128269;</span>
-        <input id="searchInput" class="search-input" type="text" placeholder="Cari nama, NIK / ID Card, jabatan, atau shift..." oninput="renderList()">
-        <button id="clearSearchBtn" class="search-clear hidden" type="button" onclick="clearSearch()" aria-label="Hapus pencarian">&times;</button>
-      </div>
-
+      <input id="searchInput" class="search-input" type="search" placeholder="Cari nama, NIK, jabatan, shift..." oninput="renderList()">
       <div class="chips" id="shiftChips">
-        <button class="chip active" type="button" data-shift="Semua" onclick="setShift('Semua')">Semua Shift</button>
+        <button class="chip active" type="button" data-shift="Semua" onclick="setShift('Semua')">Semua</button>
         <button class="chip" type="button" data-shift="Shift A" onclick="setShift('Shift A')">Shift A</button>
         <button class="chip" type="button" data-shift="Shift B" onclick="setShift('Shift B')">Shift B</button>
         <button class="chip" type="button" data-shift="Shift C" onclick="setShift('Shift C')">Shift C</button>
         <button class="chip" type="button" data-shift="Non-Shift" onclick="setShift('Non-Shift')">Non-Shift</button>
       </div>
     </div>
-    <div class="orange-stripe"></div>
   </header>
 
-  <!-- ==================== ADMIN TOOLBAR ==================== -->
   <section id="adminBar" class="admin-bar hidden">
     <div class="admin-bar-inner">
-      <div class="admin-status">
-        <span class="dot"></span>
-        <span>Mode Admin Aktif (Akses Isi Data)</span>
-      </div>
-      <div class="admin-actions">
-        <button type="button" class="btn btn-blue btn-sm" onclick="openFormModal()">+ Tambah Data</button>
-        <button type="button" class="btn btn-light btn-sm" onclick="openPinModal()">Ganti PIN</button>
-        <button type="button" class="btn btn-light btn-sm" onclick="exportJson()">Export JSON</button>
-        <label class="btn btn-light btn-sm" style="cursor:pointer">
+      <strong>Mode Admin (Firebase v2)</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-blue" type="button" onclick="openForm()">+ Tambah</button>
+        <button class="btn btn-light" type="button" onclick="loadEmployees(false)">Muat Ulang</button>
+        <button class="btn btn-light" type="button" onclick="exportJson()">Export JSON</button>
+        <label class="btn btn-light" style="cursor:pointer">
           Import JSON
           <input type="file" accept=".json,application/json" class="hidden" onchange="importJson(event)">
         </label>
@@ -687,666 +102,255 @@
     </div>
   </section>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
   <main class="main">
-    <div class="meta-row">
-      <div>Menampilkan <strong id="countLabel">0</strong> personel jetty <span id="filterTag"></span></div>
-      <div id="modeLabel">Mode Lihat Saja</div>
+    <div class="meta">
+      <div>Menampilkan <strong id="countLabel">0</strong> personel</div>
+      <span id="syncBadge" class="badge">Memuat Firebase...</span>
     </div>
-
+    <div id="errorBox" class="error-box hidden"></div>
     <div id="employeeGrid" class="grid"></div>
-
-    <div id="emptyBox" class="empty-box hidden">
-      <h3>Data tidak ditemukan</h3>
-      <p>Coba ubah kata kunci pencarian atau pilih filter Shift lain.</p>
-      <button type="button" class="btn btn-blue btn-sm" style="margin-top:12px" onclick="resetFilter()">Reset Filter</button>
-    </div>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="pt">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
-    <div class="cn">聚萬鋁業有限公司</div>
-    <div style="margin-top:6px">Direktori &amp; ID Card Digital Divisi Jetty</div>
-  </footer>
-
-  <!-- ==================== DETAIL & ID CARD MODAL ==================== -->
-  <div id="detailModal" class="modal" onclick="if(event.target===this)closeDetailModal()">
+  <div id="detailModal" class="modal" onclick="if(event.target===this)closeModal('detailModal')">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>ID Card Digital</h3>
-        <button type="button" class="close-btn" onclick="closeDetailModal()">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="id-card">
-          <div class="id-card-top">
-            <div class="id-card-brand">
-              <svg class="id-card-mini-logo" viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M40 4 L48 12 L40 20 L32 12 Z" fill="#93c5fd"/>
-                <path d="M29 15 L37 23 L29 31 L21 23 Z" fill="#6ee7b7"/>
-                <path d="M51 15 L59 23 L51 31 L43 23 Z" fill="#7dd3fc"/>
-                <path d="M40 26 L48 34 L40 42 L32 34 Z" fill="#34d399"/>
-                <text x="40" y="55" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="900" font-style="italic" font-size="18" letter-spacing="1.2">XFLY</text>
-                <text x="40" y="64" text-anchor="middle" fill="#bae6fd" font-family="system-ui,sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.45">ALUMINIUM SOLUTIONS</text>
-              </svg>
-              <div>
-                <div style="font-size:10px;font-weight:800;color:#dcfce7">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
-                <div style="font-size:10px;font-weight:700;color:#fb923c;letter-spacing:2px">聚萬鋁業有限公司</div>
-                <div style="font-size:9px;font-weight:700;color:#bae6fd">DIVISI JETTY</div>
-              </div>
-            </div>
-            <span id="idStatusBadge" class="status-pill st-aktif">AKTIF</span>
-          </div>
-          <div class="orange-stripe"></div>
-
-          <div class="id-card-body">
-            <div id="idPhotoBox" class="id-photo-box"></div>
-            <div style="flex:1;min-width:0">
-              <div id="dName" style="font-size:17px;font-weight:900;color:var(--blue-dark)"></div>
-              <div id="dRole" style="font-size:12px;font-weight:700;color:var(--orange-dark);margin-top:2px"></div>
-              <div class="id-meta-grid">
-                <div>
-                  <div class="id-label">No. ID / NIK</div>
-                  <div id="dNik" class="id-val" style="font-family:ui-monospace,monospace"></div>
-                </div>
-                <div>
-                  <div class="id-label">Shift / Group</div>
-                  <div id="dShift" class="id-val"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="barcode-box">
-            <svg id="barcodeSvg" viewBox="0 0 220 34" fill="currentColor"></svg>
-            <div id="barcodeText" class="barcode-text"></div>
-          </div>
-        </div>
-
-        <a id="waLink" class="btn btn-green" style="width:100%;margin-top:12px" target="_blank" rel="noopener noreferrer">
-          Hubungi via WhatsApp
-        </a>
-
-        <div class="detail-panel">
-          <div class="detail-row">
-            <div>
-              <div class="id-label">No. HP / WhatsApp</div>
-              <div id="dPhone" class="id-val"></div>
-            </div>
-            <button type="button" class="btn btn-light btn-sm" onclick="copyPhone()">Salin</button>
-          </div>
-          <div class="detail-note">
-            <div class="id-label">Catatan / Lisensi / Sertifikat</div>
-            <div id="dNote" style="margin-top:4px"></div>
-          </div>
-        </div>
-
-        <div id="detailAdminBtns" class="btn-row hidden">
-          <button type="button" class="btn btn-blue" onclick="editActive()">Edit Data</button>
-          <button type="button" class="btn btn-red" onclick="deleteActive()">Hapus Data</button>
-        </div>
-      </div>
+      <div class="modal-head"><strong>ID Card Digital</strong><button class="btn btn-light" type="button" onclick="closeModal('detailModal')">X</button></div>
+      <div class="modal-body" id="detailBody"></div>
     </div>
   </div>
 
-  <!-- ==================== LOGIN ADMIN MODAL ==================== -->
-  <div id="loginModal" class="modal" onclick="if(event.target===this)closeLoginModal()">
-    <div class="modal-box narrow">
-      <div class="modal-head">
-        <h3>Login Admin</h3>
-        <button type="button" class="close-btn" onclick="closeLoginModal()">&times;</button>
-      </div>
+  <div id="loginModal" class="modal" onclick="if(event.target===this)closeModal('loginModal')">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Login Admin</strong><button class="btn btn-light" type="button" onclick="closeModal('loginModal')">X</button></div>
       <form class="modal-body" onsubmit="submitLogin(event)">
-        <div class="field">
-          <label for="pinInput">PIN Admin (Default: 1234)</label>
-          <input id="pinInput" type="password" inputmode="numeric" required placeholder="Masukkan PIN...">
-        </div>
-        <div id="loginErr" class="msg-err hidden">PIN salah! Silakan coba lagi.</div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-light" onclick="closeLoginModal()">Batal</button>
-          <button type="submit" class="btn btn-orange">Masuk</button>
-        </div>
+        <div class="field"><label for="pinInput">PIN Admin (Default: 1234)</label><input id="pinInput" type="password" required></div>
+        <div class="row"><button class="btn btn-orange" type="submit">Masuk</button></div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== CHANGE PIN MODAL ==================== -->
-  <div id="pinModal" class="modal" onclick="if(event.target===this)closePinModal()">
-    <div class="modal-box narrow">
-      <div class="modal-head">
-        <h3>Ganti PIN Admin</h3>
-        <button type="button" class="close-btn" onclick="closePinModal()">&times;</button>
-      </div>
-      <form class="modal-body" onsubmit="submitChangePin(event)">
-        <div class="field">
-          <label for="oldPinInput">PIN Lama</label>
-          <input id="oldPinInput" type="password" inputmode="numeric" required>
-        </div>
-        <div class="field">
-          <label for="newPinInput">PIN Baru (minimal 4 karakter)</label>
-          <input id="newPinInput" type="password" inputmode="numeric" minlength="4" required>
-        </div>
-        <div id="pinErr" class="msg-err hidden"></div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-light" onclick="closePinModal()">Batal</button>
-          <button type="submit" class="btn btn-blue">Simpan PIN</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== FORM TAMBAH / EDIT MODAL ==================== -->
-  <div id="formModal" class="modal" onclick="if(event.target===this)closeFormModal()">
+  <div id="formModal" class="modal" onclick="if(event.target===this)closeModal('formModal')">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="formTitle">Tambah Karyawan</h3>
-        <button type="button" class="close-btn" onclick="closeFormModal()">&times;</button>
-      </div>
+      <div class="modal-head"><strong id="formTitle">Tambah Karyawan</strong><button class="btn btn-light" type="button" onclick="closeModal('formModal')">X</button></div>
       <form class="modal-body" onsubmit="saveEmployee(event)">
         <input id="empId" type="hidden">
-
-        <div class="photo-uploader">
-          <div id="formPhotoPreview" class="photo-preview">Foto</div>
-          <div style="flex:1">
-            <div style="font-size:12px;font-weight:800">Foto ID Card (Opsional)</div>
-            <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Otomatis dikompres agar ringan.</div>
-            <div style="display:flex;gap:8px;align-items:center">
-              <label class="btn btn-blue btn-sm" style="cursor:pointer">
-                Pilih Foto
-                <input type="file" accept="image/*" class="hidden" onchange="handlePhoto(event)">
-              </label>
-              <button id="removePhotoBtn" type="button" class="btn btn-light btn-sm hidden" onclick="clearPhoto()">Hapus</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="fName">Nama Lengkap *</label>
-            <input id="fName" type="text" required placeholder="Contoh: Ramada">
-          </div>
-          <div class="field">
-            <label for="fNik">No. ID / NIK *</label>
-            <input id="fNik" type="text" required placeholder="Contoh: 8260323042">
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="fRole">Jabatan / Posisi *</label>
-            <input id="fRole" type="text" required list="roleList" placeholder="Welder / Foreman">
-            <datalist id="roleList">
-              <option value="Welder">
-              <option value="General Worker">
-              <option value="Foreman">
-              <option value="Operator Crane">
-              <option value="Tallyman">
-              <option value="Safety Officer">
-            </datalist>
-          </div>
-          <div class="field">
-            <label for="fShift">Shift / Group *</label>
-            <select id="fShift" required>
-              <option value="Shift A">Shift A</option>
-              <option value="Shift B">Shift B</option>
-              <option value="Shift C">Shift C</option>
-              <option value="Non-Shift">Non-Shift</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="field">
-            <label for="fPhone">No. HP / WhatsApp *</label>
-            <input id="fPhone" type="tel" required placeholder="081234567890">
-          </div>
-          <div class="field">
-            <label for="fStatus">Status *</label>
-            <select id="fStatus" required>
-              <option value="Aktif">Aktif</option>
-              <option value="Cuti">Cuti</option>
-              <option value="Off">Off</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="fNote">Catatan / Sertifikat</label>
-          <textarea id="fNote" rows="3" placeholder="Lisensi, pengalaman, atau catatan tambahan..."></textarea>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn btn-light" onclick="closeFormModal()">Batal</button>
-          <button type="submit" class="btn btn-orange">Simpan Data</button>
-        </div>
+        <div class="field"><label for="fName">Nama Lengkap *</label><input id="fName" required></div>
+        <div class="field"><label for="fNik">NIK / ID Card *</label><input id="fNik" required></div>
+        <div class="field"><label for="fRole">Jabatan *</label><input id="fRole" required></div>
+        <div class="field"><label for="fShift">Shift *</label><select id="fShift"><option>Shift A</option><option>Shift B</option><option>Shift C</option><option>Non-Shift</option></select></div>
+        <div class="field"><label for="fPhone">No. HP / WA *</label><input id="fPhone" required></div>
+        <div class="field"><label for="fStatus">Status</label><select id="fStatus"><option>Aktif</option><option>Cuti</option><option>Off</option></select></div>
+        <div class="field"><label for="fNote">Catatan</label><textarea id="fNote" rows="2"></textarea></div>
+        <div class="row"><button class="btn btn-orange" type="submit">Simpan</button></div>
       </form>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
     (function () {
-      const DATA_KEY = "xfly_jetty_employees_v1";
+      // Ganti dengan URL Realtime Database kamu (tanpa / di akhir)
+      const FIREBASE_DB_URL = "https://jetyy-default-rtdb.asia-southeast1.firebasedatabase.app";
+      const CLEAN_DB_URL = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
+      const PERSONEL_ENDPOINT = CLEAN_DB_URL + "/personel.json";
       const PIN_KEY = "xfly_jetty_admin_pin_v1";
-      const DEFAULT_PIN = "1234";
-
       const DEFAULT_DATA = [
-        {
-          id: "emp-ramada",
-          name: "Ramada",
-          nik: "8260323042",
-          role: "Welder",
-          shift: "Shift A",
-          phone: "081200000001",
-          status: "Aktif",
-          photo: "",
-          note: "Personel pengelasan konstruksi & perbaikan area Divisi Jetty Shift A."
-        },
-        {
-          id: "emp-risno",
-          name: "Risno Momou",
-          nik: "8261222042",
-          role: "General Worker",
-          shift: "Shift A",
-          phone: "081200000002",
-          status: "Aktif",
-          photo: "",
-          note: "Personel operasional umum Divisi Jetty Shift A."
-        }
+        { id: "emp-1", name: "Ramada", nik: "8260323042", role: "Welder", shift: "Shift A", phone: "081200000001", status: "Aktif", note: "Divisi Jetty Shift A" },
+        { id: "emp-2", name: "Risno Momou", nik: "8261222042", role: "General Worker", shift: "Shift A", phone: "081200000002", status: "Aktif", note: "Divisi Jetty Shift A" }
       ];
 
       let employees = [];
       let isAdmin = false;
       let activeShift = "Semua";
       let activeId = null;
-      let tempPhoto = "";
-      let toastTimer = null;
-
-      function loadEmployees() {
-        try {
-          const raw = localStorage.getItem(DATA_KEY);
-          if (!raw) {
-            employees = DEFAULT_DATA.slice();
-            saveEmployees();
-            return;
-          }
-          const parsed = JSON.parse(raw);
-          employees = Array.isArray(parsed) ? parsed : DEFAULT_DATA.slice();
-        } catch (err) {
-          employees = DEFAULT_DATA.slice();
-        }
-      }
-
-      function saveEmployees() {
-        try {
-          localStorage.setItem(DATA_KEY, JSON.stringify(employees));
-        } catch (err) {
-          toast("Penyimpanan penuh, kurangi ukuran foto.");
-        }
-      }
-
-      function getPin() {
-        try {
-          return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
-        } catch (err) {
-          return DEFAULT_PIN;
-        }
-      }
 
       function toast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
         el.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+        setTimeout(() => el.classList.remove("show"), 2500);
       }
 
-      function esc(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+      function setBadge(cls, text) {
+        const b = document.getElementById("syncBadge");
+        b.className = "badge " + (cls || "");
+        b.textContent = text;
       }
 
-      function initials(name) {
-        const parts = String(name || "?").trim().split(/\s+/);
-        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-        return (parts[0][0] + parts[1][0]).toUpperCase();
-      }
-
-      function statusClass(status) {
-        if (status === "Cuti") return "st-cuti";
-        if (status === "Off") return "st-off";
-        return "st-aktif";
-      }
-
-      function formatWa(phone) {
-        let digits = String(phone || "").replace(/\D/g, "");
-        if (!digits) return "";
-        if (digits.startsWith("0")) digits = "62" + digits.slice(1);
-        else if (digits.startsWith("8")) digits = "62" + digits;
-        return digits;
-      }
-
-      function drawBarcode(code) {
-        const svg = document.getElementById("barcodeSvg");
-        const seed = String(code || "XFLY001");
-        let bars = "";
-        let x = 4;
-        let i = 0;
-        while (x < 214) {
-          const c = seed.charCodeAt(i % seed.length);
-          const w = ((c + i) % 3) + 1.5;
-          const gap = ((c + i * 2) % 3) + 1.5;
-          bars += '<rect x="' + x + '" y="0" width="' + w + '" height="34" rx="0.5"/>';
-          x += w + gap;
-          i++;
+      function showError(msg) {
+        const box = document.getElementById("errorBox");
+        if (!msg) {
+          box.textContent = "";
+          box.classList.add("hidden");
+          return;
         }
-        svg.innerHTML = bars;
-        document.getElementById("barcodeText").textContent = seed;
+        box.textContent = msg;
+        box.classList.remove("hidden");
       }
+
+      function normalizeList(payload) {
+        if (!payload) return [];
+        if (Array.isArray(payload)) return payload.filter(Boolean);
+        if (typeof payload === "object") return Object.values(payload).filter(Boolean);
+        return [];
+      }
+
+      async function writePersonel(list) {
+        const res = await fetch(PERSONEL_ENDPOINT, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(list)
+        });
+        if (!res.ok) {
+          const detail = await res.text().catch(() => "");
+          throw new Error("HTTP " + res.status + (detail ? " - " + detail.slice(0, 120) : ""));
+        }
+      }
+
+      window.loadEmployees = async function (seedIfEmpty) {
+        if (!CLEAN_DB_URL.startsWith("https://") || CLEAN_DB_URL === "https://firebasedatabase.app") {
+          setBadge("err", "URL Belum Diisi");
+          showError("Isi FIREBASE_DB_URL dengan URL Realtime Database kamu terlebih dahulu.");
+          return;
+        }
+        setBadge("", "Memuat Firebase...");
+        showError("");
+        try {
+          const res = await fetch(PERSONEL_ENDPOINT, { cache: "no-store" });
+          if (!res.ok) {
+            const detail = await res.text().catch(() => "");
+            throw new Error("HTTP " + res.status + (detail ? " - " + detail.slice(0, 120) : ""));
+          }
+          const data = await res.json();
+          if (data === null && seedIfEmpty) {
+            employees = DEFAULT_DATA.slice();
+            await writePersonel(employees);
+          } else {
+            employees = normalizeList(data);
+          }
+          setBadge("ok", "Firebase Terhubung");
+          renderList();
+        } catch (err) {
+          setBadge("err", "Gagal Muat Firebase");
+          showError("Gagal terhubung ke " + PERSONEL_ENDPOINT + " (" + (err.message || err) + "). Cek URL dan Rules /personel.");
+          toast("Gagal memuat Firebase");
+        }
+      };
+
+      async function commitList(nextList, msg) {
+        setBadge("", "Menyimpan...");
+        showError("");
+        try {
+          await writePersonel(nextList);
+          employees = nextList.slice();
+          setBadge("ok", "Tersimpan ke Firebase");
+          renderList();
+          toast(msg);
+          return true;
+        } catch (err) {
+          setBadge("err", "Gagal Simpan");
+          showError("Gagal menyimpan ke Firebase (" + (err.message || err) + ").");
+          toast("Gagal menyimpan ke Firebase");
+          return false;
+        }
+      }
+
+      window.openModal = (id) => document.getElementById(id).classList.add("open");
+      window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+      window.openLogin = () => { document.getElementById("pinInput").value = ""; openModal("loginModal"); };
+      window.submitLogin = (e) => {
+        e.preventDefault();
+        const savedPin = localStorage.getItem(PIN_KEY) || "1234";
+        if (document.getElementById("pinInput").value.trim() === savedPin) {
+          isAdmin = true;
+          closeModal("loginModal");
+          syncAdminUI();
+          renderList();
+          toast("Mode Admin aktif");
+        } else toast("PIN salah");
+      };
+      window.logoutAdmin = () => { isAdmin = false; syncAdminUI(); renderList(); };
 
       function syncAdminUI() {
         document.getElementById("loginBtn").classList.toggle("hidden", isAdmin);
         document.getElementById("logoutBtn").classList.toggle("hidden", !isAdmin);
         document.getElementById("adminBar").classList.toggle("hidden", !isAdmin);
-        document.getElementById("modeLabel").textContent = isAdmin ? "Mode Edit Admin" : "Mode Lihat Saja";
-        if (activeId) {
-          document.getElementById("detailAdminBtns").classList.toggle("hidden", !isAdmin);
-        }
       }
 
-      window.openLoginModal = function () {
-        document.getElementById("pinInput").value = "";
-        document.getElementById("loginErr").classList.add("hidden");
-        document.getElementById("loginModal").classList.add("open");
-        setTimeout(() => document.getElementById("pinInput").focus(), 80);
-      };
-
-      window.closeLoginModal = function () {
-        document.getElementById("loginModal").classList.remove("open");
-      };
-
-      window.submitLogin = function (e) {
-        e.preventDefault();
-        const pin = document.getElementById("pinInput").value.trim();
-        if (pin === getPin()) {
-          isAdmin = true;
-          closeLoginModal();
-          syncAdminUI();
-          renderList();
-          toast("Mode Admin aktif");
-        } else {
-          document.getElementById("loginErr").classList.remove("hidden");
-        }
-      };
-
-      window.logoutAdmin = function () {
-        isAdmin = false;
-        syncAdminUI();
-        renderList();
-        toast("Keluar dari Mode Admin");
-      };
-
-      window.openPinModal = function () {
-        if (!isAdmin) return;
-        document.getElementById("oldPinInput").value = "";
-        document.getElementById("newPinInput").value = "";
-        document.getElementById("pinErr").classList.add("hidden");
-        document.getElementById("pinModal").classList.add("open");
-      };
-
-      window.closePinModal = function () {
-        document.getElementById("pinModal").classList.remove("open");
-      };
-
-      window.submitChangePin = function (e) {
-        e.preventDefault();
-        if (!isAdmin) return;
-        const oldPin = document.getElementById("oldPinInput").value.trim();
-        const newPin = document.getElementById("newPinInput").value.trim();
-        const errEl = document.getElementById("pinErr");
-        if (oldPin !== getPin()) {
-          errEl.textContent = "PIN lama tidak sesuai.";
-          errEl.classList.remove("hidden");
-          return;
-        }
-        if (newPin.length < 4) {
-          errEl.textContent = "PIN baru minimal 4 karakter.";
-          errEl.classList.remove("hidden");
-          return;
-        }
-        try { localStorage.setItem(PIN_KEY, newPin); } catch (err) {}
-        closePinModal();
-        toast("PIN Admin berhasil diganti");
-      };
-
-      window.setShift = function (shift) {
+      window.setShift = (shift) => {
         activeShift = shift;
-        document.querySelectorAll("#shiftChips .chip").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.shift === shift);
-        });
+        document.querySelectorAll("#shiftChips .chip").forEach((c) => c.classList.toggle("active", c.dataset.shift === shift));
         renderList();
       };
 
-      window.clearSearch = function () {
-        document.getElementById("searchInput").value = "";
-        renderList();
-      };
-
-      window.resetFilter = function () {
-        document.getElementById("searchInput").value = "";
-        setShift("Semua");
-      };
-
-      window.renderList = function () {
+      window.renderList = () => {
         const q = document.getElementById("searchInput").value.trim().toLowerCase();
-        document.getElementById("clearSearchBtn").classList.toggle("hidden", !q);
-        document.getElementById("filterTag").textContent = activeShift === "Semua" ? "" : "(" + activeShift + ")";
-
-        const filtered = employees
-          .filter((emp) => {
-            const matchShift = activeShift === "Semua" || emp.shift === activeShift;
-            const matchQuery =
-              !q ||
-              String(emp.name || "").toLowerCase().includes(q) ||
-              String(emp.nik || "").toLowerCase().includes(q) ||
-              String(emp.role || "").toLowerCase().includes(q) ||
-              String(emp.shift || "").toLowerCase().includes(q);
-            return matchShift && matchQuery;
-          })
-          .sort((a, b) => String(a.name).localeCompare(String(b.name)));
-
-        document.getElementById("countLabel").textContent = filtered.length;
-        const grid = document.getElementById("employeeGrid");
-        const empty = document.getElementById("emptyBox");
-
-        if (!filtered.length) {
-          grid.innerHTML = "";
-          empty.classList.remove("hidden");
-          return;
-        }
-        empty.classList.add("hidden");
-
-        grid.innerHTML = filtered
-          .map((emp) => {
-            const avatar = emp.photo
-              ? '<img class="avatar-img" src="' + emp.photo + '" alt="' + esc(emp.name) + '">'
-              : '<div class="avatar-init">' + esc(initials(emp.name)) + "</div>";
-            const adminBtns = isAdmin
-              ? '<div class="card-admin-row" onclick="event.stopPropagation()">' +
-                  '<button type="button" class="btn btn-light btn-sm" onclick="editById(\'' + esc(emp.id) + "')\">Edit</button>" +
-                  '<button type="button" class="btn btn-red btn-sm" onclick="deleteById(\'' + esc(emp.id) + "')\">Hapus</button>" +
-                "</div>"
-              : "";
-
-            return (
-              '<article class="emp-card" onclick="openDetail(\'' + esc(emp.id) + "')\">" +
-                '<div class="emp-top">' +
-                  avatar +
-                  '<div class="emp-info">' +
-                    '<div class="emp-head">' +
-                      '<div class="emp-name">' + esc(emp.name) + "</div>" +
-                      '<span class="status-pill ' + statusClass(emp.status) + '">' + esc(emp.status || "Aktif") + "</span>" +
-                    "</div>" +
-                    '<div class="emp-role">' + esc(emp.role) + "</div>" +
-                    '<div class="emp-sub">' +
-                      '<span class="nik-pill">' + esc(emp.nik) + "</span>" +
-                      "<span>&bull; " + esc(emp.shift) + "</span>" +
-                    "</div>" +
-                  "</div>" +
-                "</div>" +
-                adminBtns +
-              "</article>"
-            );
-          })
-          .join("");
+        const list = employees.filter((e) => {
+          const okShift = activeShift === "Semua" || e.shift === activeShift;
+          const okQ = !q || [e.name, e.nik, e.role, e.shift].some((v) => String(v || "").toLowerCase().includes(q));
+          return okShift && okQ;
+        });
+        document.getElementById("countLabel").textContent = list.length;
+        document.getElementById("employeeGrid").innerHTML = list.map((e) => `
+          <article class="card" onclick="openDetail('${e.id}')">
+            <div class="card-name">${e.name}</div>
+            <div class="card-role">${e.role} &bull; ${e.shift}</div>
+            <div class="card-meta">NIK: ${e.nik} &bull; ${e.status || "Aktif"}</div>
+            ${isAdmin ? `<div class="card-actions" onclick="event.stopPropagation()">
+              <button class="btn btn-light" type="button" onclick="editById('${e.id}')">Edit</button>
+              <button class="btn btn-red" type="button" onclick="deleteById('${e.id}')">Hapus</button>
+            </div>` : ""}
+          </article>
+        `).join("");
       };
 
-      window.openDetail = function (id) {
-        const emp = employees.find((e) => e.id === id);
-        if (!emp) return;
+      window.openDetail = (id) => {
+        const e = employees.find((x) => x.id === id);
+        if (!e) return;
         activeId = id;
-
-        const photoBox = document.getElementById("idPhotoBox");
-        photoBox.innerHTML = emp.photo
-          ? '<img src="' + emp.photo + '" alt="' + esc(emp.name) + '">'
-          : esc(initials(emp.name));
-
-        document.getElementById("dName").textContent = emp.name;
-        document.getElementById("dRole").textContent = emp.role;
-        document.getElementById("dNik").textContent = emp.nik;
-        document.getElementById("dShift").textContent = emp.shift;
-        document.getElementById("dPhone").textContent = emp.phone || "-";
-        document.getElementById("dNote").textContent = emp.note || "Tidak ada catatan.";
-
-        const badge = document.getElementById("idStatusBadge");
-        badge.textContent = String(emp.status || "Aktif").toUpperCase();
-        badge.className = "status-pill " + statusClass(emp.status);
-
-        drawBarcode(emp.nik);
-
-        const waNum = formatWa(emp.phone);
-        const waLink = document.getElementById("waLink");
-        if (waNum) {
-          waLink.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Halo " + emp.name + " (Divisi Jetty)");
-          waLink.classList.remove("hidden");
-        } else {
-          waLink.classList.add("hidden");
-        }
-
-        document.getElementById("detailAdminBtns").classList.toggle("hidden", !isAdmin);
-        document.getElementById("detailModal").classList.add("open");
+        document.getElementById("detailBody").innerHTML = `
+          <div style="font-size:18px;font-weight:800">${e.name}</div>
+          <div style="color:#ea580c;font-weight:700;margin:4px 0">${e.role} &bull; ${e.shift}</div>
+          <div>NIK: <strong>${e.nik}</strong></div>
+          <div>HP: <strong>${e.phone || "-"}</strong></div>
+          <div>Status: <strong>${e.status || "Aktif"}</strong></div>
+          <div style="margin-top:8px;color:#475569">${e.note || "-"}</div>
+          ${isAdmin ? `<div class="row"><button class="btn btn-blue" type="button" onclick="editById('${e.id}')">Edit</button><button class="btn btn-red" type="button" onclick="deleteById('${e.id}')">Hapus</button></div>` : ""}
+        `;
+        openModal("detailModal");
       };
 
-      window.closeDetailModal = function () {
-        document.getElementById("detailModal").classList.remove("open");
-      };
-
-      window.copyPhone = function () {
-        const text = document.getElementById("dPhone").textContent;
-        if (!text || text === "-") return;
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (err) {}
-        document.body.removeChild(ta);
-        toast("Nomor HP disalin");
-      };
-
-      function syncPhotoPreview() {
-        const box = document.getElementById("formPhotoPreview");
-        const rem = document.getElementById("removePhotoBtn");
-        if (tempPhoto) {
-          box.innerHTML = '<img src="' + tempPhoto + '" alt="Preview">';
-          rem.classList.remove("hidden");
-        } else {
-          box.textContent = "Foto";
-          rem.classList.add("hidden");
-        }
-      }
-
-      window.handlePhoto = function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const img = new Image();
-          img.onload = function () {
-            const max = 280;
-            let w = img.width;
-            let h = img.height;
-            if (w > h && w > max) { h = Math.round((h * max) / w); w = max; }
-            else if (h > max) { w = Math.round((w * max) / h); h = max; }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-            tempPhoto = canvas.toDataURL("image/jpeg", 0.72);
-            syncPhotoPreview();
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      };
-
-      window.clearPhoto = function () {
-        tempPhoto = "";
-        syncPhotoPreview();
-      };
-
-      window.openFormModal = function () {
+      window.openForm = () => {
         if (!isAdmin) return;
         document.getElementById("formTitle").textContent = "Tambah Karyawan";
-        document.getElementById("empId").value = "";
-        document.getElementById("fName").value = "";
-        document.getElementById("fNik").value = "";
-        document.getElementById("fRole").value = "";
+        ["empId", "fName", "fNik", "fRole", "fPhone", "fNote"].forEach((id) => (document.getElementById(id).value = ""));
         document.getElementById("fShift").value = "Shift A";
-        document.getElementById("fPhone").value = "";
         document.getElementById("fStatus").value = "Aktif";
-        document.getElementById("fNote").value = "";
-        tempPhoto = "";
-        syncPhotoPreview();
-        document.getElementById("formModal").classList.add("open");
+        openModal("formModal");
       };
 
-      window.closeFormModal = function () {
-        document.getElementById("formModal").classList.remove("open");
-      };
-
-      window.editById = function (id) {
+      window.editById = (id) => {
         if (!isAdmin) return;
-        const emp = employees.find((e) => e.id === id);
-        if (!emp) return;
-        closeDetailModal();
-        document.getElementById("formTitle").textContent = "Edit Data Karyawan";
-        document.getElementById("empId").value = emp.id;
-        document.getElementById("fName").value = emp.name;
-        document.getElementById("fNik").value = emp.nik;
-        document.getElementById("fRole").value = emp.role;
-        document.getElementById("fShift").value = emp.shift;
-        document.getElementById("fPhone").value = emp.phone;
-        document.getElementById("fStatus").value = emp.status || "Aktif";
-        document.getElementById("fNote").value = emp.note || "";
-        tempPhoto = emp.photo || "";
-        syncPhotoPreview();
-        document.getElementById("formModal").classList.add("open");
+        const e = employees.find((x) => x.id === id);
+        if (!e) return;
+        closeModal("detailModal");
+        document.getElementById("formTitle").textContent = "Edit Karyawan";
+        document.getElementById("empId").value = e.id;
+        document.getElementById("fName").value = e.name;
+        document.getElementById("fNik").value = e.nik;
+        document.getElementById("fRole").value = e.role;
+        document.getElementById("fShift").value = e.shift || "Shift A";
+        document.getElementById("fPhone").value = e.phone || "";
+        document.getElementById("fStatus").value = e.status || "Aktif";
+        document.getElementById("fNote").value = e.note || "";
+        openModal("formModal");
       };
 
-      window.editActive = function () {
-        if (activeId) editById(activeId);
-      };
-
-      window.saveEmployee = function (e) {
+      window.saveEmployee = async (e) => {
         e.preventDefault();
         if (!isAdmin) return;
         const id = document.getElementById("empId").value;
-        const record = {
+        const rec = {
           id: id || "emp-" + Date.now(),
           name: document.getElementById("fName").value.trim(),
           nik: document.getElementById("fNik").value.trim().toUpperCase(),
@@ -1354,75 +358,47 @@
           shift: document.getElementById("fShift").value,
           phone: document.getElementById("fPhone").value.trim(),
           status: document.getElementById("fStatus").value,
-          note: document.getElementById("fNote").value.trim(),
-          photo: tempPhoto
+          note: document.getElementById("fNote").value.trim()
         };
-        if (id) {
-          const idx = employees.findIndex((x) => x.id === id);
-          if (idx !== -1) employees[idx] = record;
-          toast("Data diperbarui");
-        } else {
-          employees.push(record);
-          toast("Data ditambahkan");
+        const next = employees.slice();
+        const idx = next.findIndex((x) => x.id === rec.id);
+        if (idx >= 0) next[idx] = rec; else next.push(rec);
+        if (await commitList(next, "Tersimpan ke Firebase")) closeModal("formModal");
+      };
+
+      window.deleteById = async (id) => {
+        if (!isAdmin) return;
+        const next = employees.filter((x) => x.id !== id);
+        if (await commitList(next, "Dihapus dari Firebase")) {
+          if (activeId === id) closeModal("detailModal");
         }
-        saveEmployees();
-        closeFormModal();
-        renderList();
       };
 
-      window.deleteById = function (id) {
-        if (!isAdmin) return;
-        employees = employees.filter((e) => e.id !== id);
-        saveEmployees();
-        if (activeId === id) closeDetailModal();
-        renderList();
-        toast("Data dihapus");
-      };
-
-      window.deleteActive = function () {
-        if (activeId) deleteById(activeId);
-      };
-
-      window.exportJson = function () {
-        if (!isAdmin) return;
+      window.exportJson = () => {
         const blob = new Blob([JSON.stringify(employees, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url;
+        a.href = URL.createObjectURL(blob);
         a.download = "data-jetty-xfly.json";
-        document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        toast("JSON diekspor");
       };
 
-      window.importJson = function (e) {
-        if (!isAdmin) return;
+      window.importJson = (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (ev) {
+        const r = new FileReader();
+        r.onload = async (ev) => {
           try {
-            const parsed = JSON.parse(ev.target.result);
-            if (!Array.isArray(parsed)) throw new Error("Invalid");
-            employees = parsed;
-            saveEmployees();
-            renderList();
-            toast("Import " + parsed.length + " data berhasil");
-          } catch (err) {
-            toast("File JSON tidak valid");
-          }
+            const list = normalizeList(JSON.parse(ev.target.result));
+            await commitList(list, "Import JSON berhasil");
+          } catch { toast("JSON tidak valid"); }
         };
-        reader.readAsText(file);
+        r.readAsText(file);
         e.target.value = "";
       };
 
-      loadEmployees();
       syncAdminUI();
-      renderList();
+      loadEmployees(true);
     })();
   </script>
 </body>
 </html>
-```
