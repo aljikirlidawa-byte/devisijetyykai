@@ -131,6 +131,7 @@ const KOLOM = [
   ["alamat", "Alamat", "area"],
   ["darurat", "Kontak darurat (nama dan nomor)", "text"],
   ["catatan", "Catatan / lisensi / sertifikat", "area"],
+  ["maps", "Link Google Maps (lokasi kerja)", "text"],
   ["foto", "Foto", "foto"]
 ];
 const BAGIAN = { id: "Pekerjaan", wa: "Kontak", alamat: "Alamat dan darurat" };
@@ -263,6 +264,7 @@ function tampil() {
       w.onclick = () => window.open("https://wa.me/" + no, "_blank", "noopener");
       bar.append(w);
     }
+    if (linkMaps(k.maps)) bar.append(tombolLokasi(k));
     if (admin) {
       const u = el("button", "Edit"), h = el("button", "Hapus", "hapus");
       u.onclick = () => formKaryawan(k);
@@ -340,6 +342,11 @@ function detail(k) {
   kartu.append(atas, badan);
   if (/^\d{1,16}$/.test(k.id)) kartu.append(barcode(k.id));
   const isi = [kartu], kotak = el("div", null, "kotak");
+  if (linkMaps(k.maps)) {
+    const lok = tombolLokasi(k);
+    lok.className = "lebar";
+    isi.push(lok);
+  }
   const no = String(k.wa || "").replace(/\D/g, "").replace(/^0/, "62");
   if (no) {
     isi.push(tombol("Hubungi via WhatsApp", "wa lebar", () => window.open("https://wa.me/" + no, "_blank", "noopener")));
@@ -378,6 +385,20 @@ function detail(k) {
   }
   buka("ID Card Digital", isi, null);
 }
+// Ambil link Google Maps (atau koordinat "lat, lng") dari teks yang ditempel
+function linkMaps(teks) {
+  const t = String(teks || "").trim();
+  const m = t.match(/https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.|maps\.)?google\.(com|co\.id)(\/maps)?)[\/?]\S*/);
+  if (m) return m[0];
+  const k = t.match(/^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/);
+  return k ? "https://www.google.com/maps?q=" + k[1] + "," + k[2] : "";
+}
+function tombolLokasi(k) {
+  const b = el("button", "📍 Lokasi");
+  b.type = "button";
+  b.onclick = () => window.open(linkMaps(k.maps), "_blank", "noopener");
+  return b;
+}
 const UTAMA = ["foto", "id", "nama", "dept", "jabatan", "wa"];
 function isiForm(k) {
   const buat = ([n, l, t, w]) => kolom(l, n, t, w, k == null ? void 0 : k[n]);
@@ -392,6 +413,8 @@ function formKaryawan(k) {
   buka(k ? "Ubah data" : "Tambah karyawan", isiForm(k), async (f) => {
     if (!admin) return;
     const baru = Object.fromEntries(f);
+    if (baru.maps.trim() && !linkMaps(baru.maps)) return "Link Maps tidak dikenali. Tempel link dari tombol Bagikan di Google Maps.";
+    baru.maps = linkMaps(baru.maps);
     const berkas = f.get("foto");
     baru.foto = (k == null ? void 0 : k.foto) || "";
     if (berkas.size) {
