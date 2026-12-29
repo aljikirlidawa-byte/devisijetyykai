@@ -2,739 +2,1427 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DIVISI JETTY KAI</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-  body{background:linear-gradient(180deg,#0b5ed7,#084fb8,#063a8a);min-height:100vh;padding:0 0 32px;color:#1e293b}
-  .header{background:linear-gradient(180deg,#0b5ed7,#084fb8);padding:28px 20px 22px;text-align:center;border-bottom:5px solid #ff6a00;box-shadow:0 4px 16px rgba(0,0,0,.2)}
-  .logo{display:flex;justify-content:center;align-items:center;gap:12px}
-  .logo svg{width:75px;height:55px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
-  .pt{color:#39d353;font-weight:900;font-size:17px;text-align:left;line-height:1.2}
-  h1{color:white;font-size:32px;font-weight:900;letter-spacing:2px;margin-top:10px}
-  h1 span{color:#39d353}
-  .sub{color:#dbeafe;font-size:13px;letter-spacing:3px;margin-top:2px}
-  .box{max-width:450px;margin:auto;padding:20px}
-  .counter{text-align:center;color:white;margin-bottom:15px;font-weight:bold;font-size:15px}
-  .card{background:white;padding:20px;border-radius:20px;margin-bottom:15px;border-top:5px solid #39d353;box-shadow:0 8px 24px rgba(0,0,0,.15)}
-  .cardTitle{font-size:15px;font-weight:900;color:#0b5ed7;margin-bottom:12px;display:flex;align-items:center;gap:6px}
-  label{font-size:13px;color:#64748b;font-weight:bold;display:block}
-  input,select{width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;margin:5px 0 12px;font-size:16px;background:white;outline:none;transition:border-color .2s}
-  input:focus,select:focus{border-color:#0b5ed7}
-  button{width:100%;padding:13px;border:none;border-radius:12px;background:#0b5ed7;color:white;font-weight:bold;font-size:15px;cursor:pointer;transition:transform .1s,opacity .2s}
-  button:active{transform:scale(.98)}
-  .adminBtn{background:#1e293b;margin-bottom:15px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-  .btnRow{display:flex;gap:8px;margin-top:4px}
-  .btnSave{background:#16a34a}
-  .btnCancel{background:#64748b}
-  .backupBox{margin-top:16px;padding-top:14px;border-top:2px dashed #e2e8f0}
-  .backupLabel{font-size:12px;color:#64748b;font-weight:bold;margin-bottom:8px;text-align:center}
-  .btnExport{background:#0284c7;font-size:13px;padding:10px}
-  .btnImport{background:#d97706;font-size:13px;padding:10px}
-  #preview{width:110px;height:110px;border-radius:50%;object-fit:cover;display:none;margin:10px auto;border:4px solid #39d353;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Kemajuan Aluminium Industry - Divisi Jetty</title>
+  <style>
+    /* ==================== DESIGN TOKENS & RESET ==================== */
+    :root {
+      --blue-main: #0b4f8c;
+      --blue-dark: #083a68;
+      --blue-soft: #eef4f9;
+      --orange-main: #f97316;
+      --orange-dark: #ea580c;
+      --mint: #34d399;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #cbd5e1;
+      --card: #ffffff;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --err-bg: #fee2e2;
+      --err-fg: #b91c1c;
+    }
 
-  /* Filter chips */
-  .filterWrap{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
-  .filterWrap::-webkit-scrollbar{display:none}
-  .chip{width:auto;flex-shrink:0;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.18);color:white;font-size:13px;font-weight:bold;border:1.5px solid rgba(255,255,255,.3);white-space:nowrap}
-  .chip.active{background:#39d353;color:#063a8a;border-color:#39d353}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-  /* List anggota */
-  .teman{display:flex;align-items:center;gap:12px;background:white;padding:12px 15px;border-radius:15px;margin-bottom:10px;cursor:pointer;border-left:6px solid #39d353;box-shadow:0 4px 12px rgba(0,0,0,.12)}
-  .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#e2e8f0;flex-shrink:0;border:2px solid #e2e8f0}
-  .avatarKosong{width:52px;height:52px;border-radius:50%;background:#0b5ed7;color:white;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;flex-shrink:0}
-  .info{flex:1;min-width:0}
-  .nama{font-weight:bold;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .jabatan{font-size:13px;color:#64748b;margin-top:2px}
-  .aksi{display:flex;gap:6px;flex-shrink:0}
-  .btnEdit{background:#e0f2fe;color:#0369a1;width:auto;padding:8px 10px;font-size:12px;border-radius:10px}
-  .hapus{background:#fee2e2;color:#dc2626;width:auto;padding:8px 10px;font-size:12px;border-radius:10px}
-  .kosong{text-align:center;color:white;padding:30px;font-weight:bold;background:rgba(255,255,255,.1);border-radius:15px}
+    html, body {
+      min-height: 100%;
+    }
 
-  /* Modal Detail & Dialog */
-  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);justify-content:center;align-items:center;padding:20px;z-index:99;backdrop-filter:blur(2px)}
-  .isi{background:white;width:100%;max-width:390px;border-radius:20px;padding:24px;border-top:6px solid #0b5ed7;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
-  .dFotoWrap{width:140px;height:140px;margin:0 auto 14px;border-radius:50%;border:5px solid #39d353;overflow:hidden;background:#0b5ed7;display:flex;align-items:center;justify-content:center}
-  #dFoto{width:100%;height:100%;object-fit:cover;display:none}
-  #dAvatarKosong{font-size:56px;font-weight:900;color:white;display:none}
-  .isi h2{margin-bottom:14px;color:#0f172a;font-size:21px}
-  .baris{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f1f5f9;text-align:left;font-size:14px}
-  .baris span{color:#64748b;flex-shrink:0}
-  .baris b{color:#1e293b;text-align:right;word-break:break-word}
-  .waBtn{display:block;width:100%;margin-top:16px;padding:13px;border-radius:12px;background:#22c55e;color:white;font-weight:bold;font-size:15px;text-decoration:none;box-shadow:0 4px 12px rgba(34,197,94,.3)}
-  .waBtn.hidden{display:none}
-  .tutup{margin-top:10px;background:#1e293b}
-  #areaMerah{display:none}
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--blue-soft);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
 
-  /* Toast notification */
-  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:white;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:bold;z-index:200;opacity:0;transition:all .25s ease;box-shadow:0 8px 20px rgba(0,0,0,.3);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  #toast.ok{background:#15803d}
-  #toast.err{background:#b91c1c}
+    .hidden { display: none !important; }
 
-  /* Face Scan Modal & Animation */
-  .scanBox{position:relative;width:210px;height:250px;margin:10px auto 14px;border-radius:50%;overflow:hidden;border:4px solid #39d353;background:#0f172a;box-shadow:0 0 24px rgba(57,211,83,.35)}
-  #faceVideo{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-  .scanOverlay{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(57,211,83,.35);pointer-events:none}
-  .scanLine{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#39d353,transparent);box-shadow:0 0 12px #39d353;animation:scanMove 2s linear infinite;pointer-events:none}
-  @keyframes scanMove{0%{top:8%}50%{top:90%}100%{top:8%}}
-  .scanStatus{font-size:13px;font-weight:bold;color:#0f172a;margin-bottom:8px;min-height:18px}
-  .progressWrap{width:100%;height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px}
-  .progressBar{height:100%;width:0%;background:linear-gradient(90deg,#0b5ed7,#39d353);border-radius:999px;transition:width .2s ease}
-  .faceHint{font-size:12px;color:#64748b;margin-bottom:12px;line-height:1.4}
-  .btnFaceReset{background:#7c3aed;font-size:13px;padding:10px;margin-top:8px}
-  .btnFallback{background:#475569;font-size:13px;padding:10px;margin-top:8px}
-  #faceThumb{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #39d353;display:none;margin:0 auto 8px}
-</style>
+    /* ==================== HEADER ==================== */
+    .header {
+      background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 8px 24px rgba(8, 58, 104, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .xfly-badge {
+      width: 60px;
+      height: 54px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .xfly-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-pt {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #dcfce7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-cn {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #fb923c;
+      margin-top: 1px;
+    }
+    .brand-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .btn-orange { background: var(--orange-main); color: #fff; }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-blue { background: var(--blue-main); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Search & Filter */
+    .search-wrap {
+      position: relative;
+      margin-top: 14px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #bae6fd;
+      pointer-events: none;
+      display: flex;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input::placeholder { color: #dbeafe; }
+    .search-input:focus {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--orange-main);
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--orange-main);
+      border-color: var(--orange-main);
+      color: #fff;
+    }
+
+    .orange-stripe {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--orange-dark), var(--orange-main), #fb923c);
+    }
+
+    /* ==================== ADMIN TOOLBAR ==================== */
+    .admin-bar {
+      background: #fff7ed;
+      border-bottom: 1px solid #fed7aa;
+    }
+    .admin-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .admin-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==================== MAIN GRID ==================== */
+    .main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .meta-row strong { color: var(--blue-dark); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .emp-card {
+      background: var(--card);
+      border: 1px solid #dbe4ee;
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(8, 58, 104, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .emp-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-main);
+      box-shadow: 0 8px 20px rgba(8, 58, 104, 0.12);
+    }
+    .emp-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+    .avatar-init {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--blue-main);
+      color: #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .emp-info { flex: 1; min-width: 0; }
+    .emp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .emp-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .emp-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-dark);
+      margin-top: 2px;
+    }
+    .emp-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .nik-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .st-aktif { background: var(--ok-bg); color: var(--ok-fg); }
+    .st-cuti { background: var(--warn-bg); color: var(--warn-fg); }
+    .st-off { background: #e2e8f0; color: #475569; }
+
+    .card-admin-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .card-admin-row .btn { flex: 1; }
+
+    .empty-box {
+      background: #fff;
+      border: 2px dashed var(--line);
+      border-radius: 18px;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+    .empty-box h3 { color: var(--ink); margin-bottom: 6px; }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-dark) 100%);
+      color: #dbeafe;
+      text-align: center;
+      padding: 20px 16px;
+      border-top: 4px solid var(--orange-main);
+      font-size: 12px;
+    }
+    .footer .pt { font-weight: 800; color: #dcfce7; }
+    .footer .cn { color: #fb923c; letter-spacing: 2.5px; font-weight: 700; margin-top: 2px; }
+
+    /* ==================== MODALS ==================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+      overflow-y: auto;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #f8fafc;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-box.narrow { max-width: 360px; background: #fff; }
+    .modal-head {
+      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--orange-main);
+    }
+    .modal-head h3 { font-size: 15px; font-weight: 800; }
+    .close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-body {
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+    }
+
+    /* Digital ID Card */
+    .id-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(8, 58, 104, 0.12);
+    }
+    .id-card-top {
+      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .id-card-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .id-card-mini-logo { width: 46px; height: 40px; flex-shrink: 0; }
+    .id-card-body {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .id-photo-box {
+      width: 78px;
+      height: 94px;
+      border-radius: 12px;
+      border: 2px solid var(--blue-main);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--blue-main);
+      color: #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+    }
+    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .id-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .id-label { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .id-val { font-size: 12px; font-weight: 800; color: var(--ink); }
+    .barcode-box {
+      background: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .barcode-box svg { width: 100%; height: 34px; color: var(--blue-dark); }
+    .barcode-text { font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-top: 3px; }
+
+    .detail-panel {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .detail-note { padding-top: 10px; color: #334155; }
+
+    /* Form Controls */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue-main); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 520px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+
+    .photo-uploader {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .photo-preview {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-row .btn { flex: 1; }
+    .msg-err { color: var(--err-fg); font-size: 12px; font-weight: 700; margin-top: 6px; text-align: center; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--blue-dark);
+      color: #fff;
+      border: 1px solid var(--orange-main);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      transition: all 0.22s ease;
+      max-width: 92vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
-
-<!-- Header Utama -->
-<div class="header">
-  <div class="logo">
-    <svg viewBox="0 0 100 70"><path d="M5 65 L35 5 L55 5 L35 38 L75 10 L95 10 L55 42 L85 65 L60 65 L35 45 L25 65 Z" fill="#39d353"/></svg>
-    <div class="pt">PT KEMAJUAN<br>ALUMINIUM INDUSTRY</div>
-  </div>
-  <h1>DIVISI <span>JETTY</span></h1>
-  <div class="sub">K A I</div>
-</div>
-
-<div class="box">
-  <p class="counter" id="jumlah">0 orang terdaftar</p>
-  <button class="adminBtn" id="btnAdmin" onclick="loginAdmin()">🔐 Admin</button>
-
-  <!-- Panel Khusus Admin -->
-  <div id="areaMerah">
-    <div class="card">
-      <div class="cardTitle" id="formTitle">➕ Tambah Anggota Baru</div>
-      <label>Foto</label>
-      <input id="foto" type="file" accept="image/*" onchange="lihatFoto(event)">
-      <img id="preview" alt="Preview foto">
-
-      <label>Nama</label>
-      <input id="nama" placeholder="Nama teman kerja">
-
-      <label>Posisi / Jabatan</label>
-      <select id="jabatan">
-        <option value="Welder">Welder</option>
-        <option value="Foreman">Foreman</option>
-        <option value="General Worker">General Worker</option>
-      </select>
-
-      <label>No ID Card</label>
-      <input id="idcard" placeholder="Contoh: 12345">
-
-      <label>Tanggal Lahir</label>
-      <input id="tgl" type="date">
-
-      <label>No WA</label>
-      <input id="wa" type="tel" placeholder="08xxxxxxxxxx">
-
-      <button id="btnSubmit" onclick="simpanAnggota()">+ Tambah Nama</button>
-      <div class="btnRow" id="rowBatal" style="display:none">
-        <button class="btnCancel" onclick="batalEdit()">✖ Batal Edit</button>
-      </div>
-
-      <!-- Export & Import Backup JSON -->
-      <div class="backupBox">
-        <div class="backupLabel">💾 Cadangan Data & Keamanan</div>
-        <div class="btnRow">
-          <button class="btnExport" onclick="exportBackup()">⬇️ Export Backup</button>
-          <button class="btnImport" onclick="document.getElementById('importFile').click()">⬆️ Import Backup</button>
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="xfly-badge" aria-hidden="true">
+            <svg viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 4 L48 12 L40 20 L32 12 Z" fill="#93c5fd"/>
+              <path d="M29 15 L37 23 L29 31 L21 23 Z" fill="#6ee7b7"/>
+              <path d="M51 15 L59 23 L51 31 L43 23 Z" fill="#7dd3fc"/>
+              <path d="M40 26 L48 34 L40 42 L32 34 Z" fill="#34d399"/>
+              <text x="40" y="55" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="900" font-style="italic" font-size="18" letter-spacing="1.2">XFLY</text>
+              <text x="40" y="64" text-anchor="middle" fill="#bae6fd" font-family="system-ui,sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.45">ALUMINIUM SOLUTIONS</text>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-pt">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
+            <div class="brand-cn">聚萬鋁業有限公司</div>
+            <div class="brand-sub">DIVISI JETTY &bull; XFLY</div>
+          </div>
         </div>
-        <button class="btnFaceReset" onclick="mulaiDaftarUlangWajah()">🧑‍💼 Daftar Ulang Wajah Admin</button>
-        <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+
+        <button id="loginBtn" type="button" class="btn btn-ghost" onclick="openLoginModal()">
+          <span>&#128274;</span>
+          <span>Admin</span>
+        </button>
+        <button id="logoutBtn" type="button" class="btn btn-orange hidden" onclick="logoutAdmin()">
+          <span>&#128682;</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="Cari nama, NIK / ID Card, jabatan, atau shift..." oninput="renderList()">
+        <button id="clearSearchBtn" class="search-clear hidden" type="button" onclick="clearSearch()" aria-label="Hapus pencarian">&times;</button>
+      </div>
+
+      <div class="chips" id="shiftChips">
+        <button class="chip active" type="button" data-shift="Semua" onclick="setShift('Semua')">Semua Shift</button>
+        <button class="chip" type="button" data-shift="Shift A" onclick="setShift('Shift A')">Shift A</button>
+        <button class="chip" type="button" data-shift="Shift B" onclick="setShift('Shift B')">Shift B</button>
+        <button class="chip" type="button" data-shift="Shift C" onclick="setShift('Shift C')">Shift C</button>
+        <button class="chip" type="button" data-shift="Non-Shift" onclick="setShift('Non-Shift')">Non-Shift</button>
+      </div>
+    </div>
+    <div class="orange-stripe"></div>
+  </header>
+
+  <!-- ==================== ADMIN TOOLBAR ==================== -->
+  <section id="adminBar" class="admin-bar hidden">
+    <div class="admin-bar-inner">
+      <div class="admin-status">
+        <span class="dot"></span>
+        <span>Mode Admin Aktif (Akses Isi Data)</span>
+      </div>
+      <div class="admin-actions">
+        <button type="button" class="btn btn-blue btn-sm" onclick="openFormModal()">+ Tambah Data</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="openPinModal()">Ganti PIN</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="exportJson()">Export JSON</button>
+        <label class="btn btn-light btn-sm" style="cursor:pointer">
+          Import JSON
+          <input type="file" accept=".json,application/json" class="hidden" onchange="importJson(event)">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main">
+    <div class="meta-row">
+      <div>Menampilkan <strong id="countLabel">0</strong> personel jetty <span id="filterTag"></span></div>
+      <div id="modeLabel">Mode Lihat Saja</div>
+    </div>
+
+    <div id="employeeGrid" class="grid"></div>
+
+    <div id="emptyBox" class="empty-box hidden">
+      <h3>Data tidak ditemukan</h3>
+      <p>Coba ubah kata kunci pencarian atau pilih filter Shift lain.</p>
+      <button type="button" class="btn btn-blue btn-sm" style="margin-top:12px" onclick="resetFilter()">Reset Filter</button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="pt">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
+    <div class="cn">聚萬鋁業有限公司</div>
+    <div style="margin-top:6px">Direktori &amp; ID Card Digital Divisi Jetty</div>
+  </footer>
+
+  <!-- ==================== DETAIL & ID CARD MODAL ==================== -->
+  <div id="detailModal" class="modal" onclick="if(event.target===this)closeDetailModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>ID Card Digital</h3>
+        <button type="button" class="close-btn" onclick="closeDetailModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="id-card">
+          <div class="id-card-top">
+            <div class="id-card-brand">
+              <svg class="id-card-mini-logo" viewBox="0 0 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 4 L48 12 L40 20 L32 12 Z" fill="#93c5fd"/>
+                <path d="M29 15 L37 23 L29 31 L21 23 Z" fill="#6ee7b7"/>
+                <path d="M51 15 L59 23 L51 31 L43 23 Z" fill="#7dd3fc"/>
+                <path d="M40 26 L48 34 L40 42 L32 34 Z" fill="#34d399"/>
+                <text x="40" y="55" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-weight="900" font-style="italic" font-size="18" letter-spacing="1.2">XFLY</text>
+                <text x="40" y="64" text-anchor="middle" fill="#bae6fd" font-family="system-ui,sans-serif" font-weight="700" font-size="4.6" letter-spacing="0.45">ALUMINIUM SOLUTIONS</text>
+              </svg>
+              <div>
+                <div style="font-size:10px;font-weight:800;color:#dcfce7">PT KEMAJUAN ALUMINIUM INDUSTRY</div>
+                <div style="font-size:10px;font-weight:700;color:#fb923c;letter-spacing:2px">聚萬鋁業有限公司</div>
+                <div style="font-size:9px;font-weight:700;color:#bae6fd">DIVISI JETTY</div>
+              </div>
+            </div>
+            <span id="idStatusBadge" class="status-pill st-aktif">AKTIF</span>
+          </div>
+          <div class="orange-stripe"></div>
+
+          <div class="id-card-body">
+            <div id="idPhotoBox" class="id-photo-box"></div>
+            <div style="flex:1;min-width:0">
+              <div id="dName" style="font-size:17px;font-weight:900;color:var(--blue-dark)"></div>
+              <div id="dRole" style="font-size:12px;font-weight:700;color:var(--orange-dark);margin-top:2px"></div>
+              <div class="id-meta-grid">
+                <div>
+                  <div class="id-label">No. ID / NIK</div>
+                  <div id="dNik" class="id-val" style="font-family:ui-monospace,monospace"></div>
+                </div>
+                <div>
+                  <div class="id-label">Shift / Group</div>
+                  <div id="dShift" class="id-val"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="barcode-box">
+            <svg id="barcodeSvg" viewBox="0 0 220 34" fill="currentColor"></svg>
+            <div id="barcodeText" class="barcode-text"></div>
+          </div>
+        </div>
+
+        <a id="waLink" class="btn btn-green" style="width:100%;margin-top:12px" target="_blank" rel="noopener noreferrer">
+          Hubungi via WhatsApp
+        </a>
+
+        <div class="detail-panel">
+          <div class="detail-row">
+            <div>
+              <div class="id-label">No. HP / WhatsApp</div>
+              <div id="dPhone" class="id-val"></div>
+            </div>
+            <button type="button" class="btn btn-light btn-sm" onclick="copyPhone()">Salin</button>
+          </div>
+          <div class="detail-note">
+            <div class="id-label">Catatan / Lisensi / Sertifikat</div>
+            <div id="dNote" style="margin-top:4px"></div>
+          </div>
+        </div>
+
+        <div id="detailAdminBtns" class="btn-row hidden">
+          <button type="button" class="btn btn-blue" onclick="editActive()">Edit Data</button>
+          <button type="button" class="btn btn-red" onclick="deleteActive()">Hapus Data</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Pencarian & Filter Posisi -->
-  <input id="cari" placeholder="🔍 Cari nama atau ID..." oninput="tampil()">
-  <div class="filterWrap" id="filterWrap">
-    <button class="chip active" onclick="setFilter('Semua', this)">Semua</button>
-    <button class="chip" onclick="setFilter('Welder', this)">Welder</button>
-    <button class="chip" onclick="setFilter('Foreman', this)">Foreman</button>
-    <button class="chip" onclick="setFilter('General Worker', this)">General Worker</button>
-  </div>
-
-  <div id="list"></div>
-<!-- Modal Face Scan Admin -->
-<div class="modal" id="faceModal" onclick="if(event.target==this)tutupFaceModal()">
-  <div class="isi" style="border-top-color:#39d353">
-    <h2 id="faceTitle">📷 Face Scan Admin</h2>
-    <img id="faceThumb" alt="Referensi wajah admin">
-    <div class="scanBox">
-      <video id="faceVideo" autoplay playsinline muted></video>
-      <div class="scanOverlay"></div>
-      <div class="scanLine" id="scanLine"></div>
-    </div>
-    <div class="scanStatus" id="scanStatus">Menyiapkan kamera...</div>
-    <div class="progressWrap"><div class="progressBar" id="scanProgress"></div></div>
-    <div class="faceHint" id="faceHint">Posisikan wajah Anda di dalam bingkai oval.</div>
-    <button id="btnEnrollFace" style="display:none;background:#16a34a" onclick="simpanWajahAdmin()">📸 Daftarkan Wajah Ini</button>
-    <button class="btnFallback" onclick="bukaPinCadangan()">🔑 Gunakan PIN Cadangan (1234)</button>
-    <button class="tutup" onclick="tutupFaceModal()">Batal</button>
-  </div>
-</div>
-
-<!-- Modal Input PIN Cadangan Admin -->
-<div class="modal" id="pinModal" onclick="if(event.target==this)tutupPinModal()">
-  <div class="isi" style="border-top-color:#1e293b">
-    <h2>🔐 PIN Cadangan Admin</h2>
-    <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN Cadangan" onkeydown="if(event.key==='Enter')cekPin()">
-    <div class="btnRow">
-      <button onclick="cekPin()">Masuk</button>
-      <button class="btnCancel" onclick="tutupPinModal()">Batal</button>
+  <!-- ==================== LOGIN ADMIN MODAL ==================== -->
+  <div id="loginModal" class="modal" onclick="if(event.target===this)closeLoginModal()">
+    <div class="modal-box narrow">
+      <div class="modal-head">
+        <h3>Login Admin</h3>
+        <button type="button" class="close-btn" onclick="closeLoginModal()">&times;</button>
+      </div>
+      <form class="modal-body" onsubmit="submitLogin(event)">
+        <div class="field">
+          <label for="pinInput">PIN Admin (Default: 1234)</label>
+          <input id="pinInput" type="password" inputmode="numeric" required placeholder="Masukkan PIN...">
+        </div>
+        <div id="loginErr" class="msg-err hidden">PIN salah! Silakan coba lagi.</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-light" onclick="closeLoginModal()">Batal</button>
+          <button type="submit" class="btn btn-orange">Masuk</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<!-- Modal Konfirmasi Hapus -->
-<div class="modal" id="hapusModal" onclick="if(event.target==this)tutupHapusModal()">
-  <div class="isi" style="border-top-color:#dc2626">
-    <h2>Hapus Anggota?</h2>
-    <p id="hapusText" style="color:#475569;margin-bottom:16px;font-size:15px"></p>
-    <div class="btnRow">
-      <button style="background:#dc2626" onclick="konfirmasiHapus()">Ya, Hapus</button>
-      <button class="btnCancel" onclick="tutupHapusModal()">Batal</button>
+  <!-- ==================== CHANGE PIN MODAL ==================== -->
+  <div id="pinModal" class="modal" onclick="if(event.target===this)closePinModal()">
+    <div class="modal-box narrow">
+      <div class="modal-head">
+        <h3>Ganti PIN Admin</h3>
+        <button type="button" class="close-btn" onclick="closePinModal()">&times;</button>
+      </div>
+      <form class="modal-body" onsubmit="submitChangePin(event)">
+        <div class="field">
+          <label for="oldPinInput">PIN Lama</label>
+          <input id="oldPinInput" type="password" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="newPinInput">PIN Baru (minimal 4 karakter)</label>
+          <input id="newPinInput" type="password" inputmode="numeric" minlength="4" required>
+        </div>
+        <div id="pinErr" class="msg-err hidden"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-light" onclick="closePinModal()">Batal</button>
+          <button type="submit" class="btn btn-blue">Simpan PIN</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
 
-<div id="toast"></div>
+  <!-- ==================== FORM TAMBAH / EDIT MODAL ==================== -->
+  <div id="formModal" class="modal" onclick="if(event.target===this)closeFormModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="formTitle">Tambah Karyawan</h3>
+        <button type="button" class="close-btn" onclick="closeFormModal()">&times;</button>
+      </div>
+      <form class="modal-body" onsubmit="saveEmployee(event)">
+        <input id="empId" type="hidden">
 
-<script>
-const PIN = "1234";
-const FACE_KEY = "adminFaceData";
-let isAdmin = false;
-let fotoData = "";
-let editIndex = -1;
-let hapusIndex = -1;
-let filterPosisi = "Semua";
-let toastTimer = null;
-let faceStream = null;
-let scanTimer = null;
-let modeEnroll = false;
-let data = JSON.parse(localStorage.getItem("temanKerja") || "[]");
-// Login / Logout Admin (Face Scan)
-function loginAdmin() {
-  if (isAdmin) {
-    isAdmin = false;
-    batalEdit();
-    document.getElementById("areaMerah").style.display = "none";
-    document.getElementById("btnAdmin").innerText = "🔐 Admin";
-    tampil();
-    showToast("Keluar dari mode Admin");
-    return;
-  }
-  const savedFace = getAdminFace();
-  modeEnroll = !savedFace;
-  bukaFaceModal(modeEnroll);
-}
+        <div class="photo-uploader">
+          <div id="formPhotoPreview" class="photo-preview">Foto</div>
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:800">Foto ID Card (Opsional)</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Otomatis dikompres agar ringan.</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <label class="btn btn-blue btn-sm" style="cursor:pointer">
+                Pilih Foto
+                <input type="file" accept="image/*" class="hidden" onchange="handlePhoto(event)">
+              </label>
+              <button id="removePhotoBtn" type="button" class="btn btn-light btn-sm hidden" onclick="clearPhoto()">Hapus</button>
+            </div>
+          </div>
+        </div>
 
-function mulaiDaftarUlangWajah() {
-  modeEnroll = true;
-  bukaFaceModal(true);
-}
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Nama Lengkap *</label>
+            <input id="fName" type="text" required placeholder="Contoh: Ramada">
+          </div>
+          <div class="field">
+            <label for="fNik">No. ID / NIK *</label>
+            <input id="fNik" type="text" required placeholder="Contoh: 8260323042">
+          </div>
+        </div>
 
-function getAdminFace() {
-  try {
-    return JSON.parse(localStorage.getItem(FACE_KEY) || "null");
-  } catch (e) {
-    return null;
-  }
-}
+        <div class="form-grid">
+          <div class="field">
+            <label for="fRole">Jabatan / Posisi *</label>
+            <input id="fRole" type="text" required list="roleList" placeholder="Welder / Foreman">
+            <datalist id="roleList">
+              <option value="Welder">
+              <option value="General Worker">
+              <option value="Foreman">
+              <option value="Operator Crane">
+              <option value="Tallyman">
+              <option value="Safety Officer">
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="fShift">Shift / Group *</label>
+            <select id="fShift" required>
+              <option value="Shift A">Shift A</option>
+              <option value="Shift B">Shift B</option>
+              <option value="Shift C">Shift C</option>
+              <option value="Non-Shift">Non-Shift</option>
+            </select>
+          </div>
+        </div>
 
-function masukSebagaiAdmin(pesan) {
-  isAdmin = true;
-  tutupFaceModal();
-  tutupPinModal();
-  document.getElementById("areaMerah").style.display = "block";
-  document.getElementById("btnAdmin").innerText = "🚪 Keluar Admin";
-  tampil();
-  showToast(pesan, "ok");
-}
+        <div class="form-grid">
+          <div class="field">
+            <label for="fPhone">No. HP / WhatsApp *</label>
+            <input id="fPhone" type="tel" required placeholder="081234567890">
+          </div>
+          <div class="field">
+            <label for="fStatus">Status *</label>
+            <select id="fStatus" required>
+              <option value="Aktif">Aktif</option>
+              <option value="Cuti">Cuti</option>
+              <option value="Off">Off</option>
+            </select>
+          </div>
+        </div>
 
-// Hentikan stream kamera dan timer scan dengan bersih
-function hentikanKamera() {
-  if (scanTimer) {
-    clearInterval(scanTimer);
-    scanTimer = null;
-  }
-  if (faceStream) {
-    faceStream.getTracks().forEach(track => track.stop());
-    faceStream = null;
-  }
-  const video = document.getElementById("faceVideo");
-  if (video) video.srcObject = null;
-}
+        <div class="field">
+          <label for="fNote">Catatan / Sertifikat</label>
+          <textarea id="fNote" rows="3" placeholder="Lisensi, pengalaman, atau catatan tambahan..."></textarea>
+        </div>
 
-function tutupFaceModal() {
-  hentikanKamera();
-  document.getElementById("faceModal").style.display = "none";
-}
+        <div class="btn-row">
+          <button type="button" class="btn btn-light" onclick="closeFormModal()">Batal</button>
+          <button type="submit" class="btn btn-orange">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-function bukaPinCadangan() {
-  tutupFaceModal();
-  document.getElementById("pinInput").value = "";
-  document.getElementById("pinModal").style.display = "flex";
-  setTimeout(() => document.getElementById("pinInput").focus(), 100);
-}
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-async function bukaFaceModal(isEnroll) {
-  const modal = document.getElementById("faceModal");
-  const title = document.getElementById("faceTitle");
-  const status = document.getElementById("scanStatus");
-  const hint = document.getElementById("faceHint");
-  const btnEnroll = document.getElementById("btnEnrollFace");
-  const progress = document.getElementById("scanProgress");
-  const thumb = document.getElementById("faceThumb");
-  const scanLine = document.getElementById("scanLine");
+  <script>
+    (function () {
+      const DATA_KEY = "xfly_jetty_employees_v1";
+      const PIN_KEY = "xfly_jetty_admin_pin_v1";
+      const DEFAULT_PIN = "1234";
 
-  progress.style.width = "0%";
-  modal.style.display = "flex";
+      const DEFAULT_DATA = [
+        {
+          id: "emp-ramada",
+          name: "Ramada",
+          nik: "8260323042",
+          role: "Welder",
+          shift: "Shift A",
+          phone: "081200000001",
+          status: "Aktif",
+          photo: "",
+          note: "Personel pengelasan konstruksi & perbaikan area Divisi Jetty Shift A."
+        },
+        {
+          id: "emp-risno",
+          name: "Risno Momou",
+          nik: "8261222042",
+          role: "General Worker",
+          shift: "Shift A",
+          phone: "081200000002",
+          status: "Aktif",
+          photo: "",
+          note: "Personel operasional umum Divisi Jetty Shift A."
+        }
+      ];
 
-  if (isEnroll) {
-    title.innerText = "🧑‍💼 Daftar Wajah Admin";
-    status.innerText = "Membuka kamera untuk pendaftaran...";
-    hint.innerText = "Arahkan wajah ke tengah bingkai oval dengan cahaya cukup, lalu tekan tombol daftar.";
-    btnEnroll.style.display = "block";
-    thumb.style.display = "none";
-    scanLine.style.display = "block";
-  } else {
-    const saved = getAdminFace();
-    title.innerText = "📷 Verifikasi Face Scan";
-    status.innerText = "Membuka kamera untuk pemindaian...";
-    hint.innerText = "Tatap kamera hingga progres pemindaian mencapai 100%.";
-    btnEnroll.style.display = "none";
-    scanLine.style.display = "block";
-    if (saved && saved.snapshot) {
-      thumb.src = saved.snapshot;
-      thumb.style.display = "block";
-    } else {
-      thumb.style.display = "none";
-    }
-  }
+      let employees = [];
+      let isAdmin = false;
+      let activeShift = "Semua";
+      let activeId = null;
+      let tempPhoto = "";
+      let toastTimer = null;
 
-  try {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      throw new Error("Kamera tidak didukung di browser ini");
-    }
-    faceStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user", width: { ideal: 480 }, height: { ideal: 480 } },
-      audio: false
-    });
-    const video = document.getElementById("faceVideo");
-    video.srcObject = faceStream;
-    await video.play();
-
-    if (isEnroll) {
-      status.innerText = "Kamera siap. Silakan daftarkan wajah Anda.";
-    } else {
-      status.innerText = "Memindai wajah...";
-      mulaiVerifikasiWajah();
-    }
-  } catch (err) {
-    status.innerText = "Kamera tidak dapat diakses.";
-    hint.innerText = "Izinkan akses kamera atau gunakan tombol PIN Cadangan (1234).";
-    scanLine.style.display = "none";
-    btnEnroll.style.display = "none";
-    showToast("Izin kamera ditolak / tidak tersedia", "err");
-  }
-}
-
-// Ekstraksi vektor fitur warna & luminansi grid 8x8 yang dinormalisasi
-function ekstrakFiturWajah(videoEl) {
-  const c = document.createElement("canvas");
-  c.width = 8;
-  c.height = 8;
-  const ctx = c.getContext("2d");
-  const vw = videoEl.videoWidth || 320;
-  const vh = videoEl.videoHeight || 240;
-  const s = Math.min(vw, vh) * 0.7;
-  const sx = (vw - s) / 2;
-  const sy = (vh - s) / 2;
-
-  ctx.save();
-  ctx.translate(8, 0);
-  ctx.scale(-1, 1);
-  ctx.drawImage(videoEl, sx, sy, s, s, 0, 0, 8, 8);
-  ctx.restore();
-
-  const img = ctx.getImageData(0, 0, 8, 8).data;
-  const vec = [];
-  for (let i = 0; i < img.length; i += 4) {
-    const r = img[i] / 255;
-    const g = img[i + 1] / 255;
-    const b = img[i + 2] / 255;
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    vec.push(r, g, b, lum);
-  }
-  const norm = Math.sqrt(vec.reduce((acc, v) => acc + v * v, 0)) || 1;
-  return vec.map(v => v / norm);
-}
-
-// Ambil snapshot kecil untuk pratinjau referensi admin
-function ambilSnapshot(videoEl) {
-  const c = document.createElement("canvas");
-  c.width = 160;
-  c.height = 160;
-  const ctx = c.getContext("2d");
-  const vw = videoEl.videoWidth || 320;
-  const vh = videoEl.videoHeight || 240;
-  const s = Math.min(vw, vh);
-  ctx.save();
-  ctx.translate(160, 0);
-  ctx.scale(-1, 1);
-  ctx.drawImage(videoEl, (vw - s) / 2, (vh - s) / 2, s, s, 0, 0, 160, 160);
-  ctx.restore();
-  return c.toDataURL("image/jpeg", 0.65);
-}
-
-function cosineSimilarity(a, b) {
-  if (!a || !b || a.length !== b.length) return 0;
-  let dot = 0, na = 0, nb = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    na += a[i] * a[i];
-    nb += b[i] * b[i];
-  }
-  const denom = Math.sqrt(na) * Math.sqrt(nb);
-  return denom ? dot / denom : 0;
-}
-
-function simpanWajahAdmin() {
-  const video = document.getElementById("faceVideo");
-  if (!video.videoWidth) {
-    showToast("Kamera belum siap, tunggu sebentar!", "err");
-    return;
-  }
-  const vector = ekstrakFiturWajah(video);
-  const snapshot = ambilSnapshot(video);
-  try {
-    localStorage.setItem(FACE_KEY, JSON.stringify({ vector, snapshot, savedAt: Date.now() }));
-    document.getElementById("scanProgress").style.width = "100%";
-    masukSebagaiAdmin("Wajah Admin berhasil didaftarkan!");
-  } catch (e) {
-    showToast("Gagal menyimpan data wajah (memori penuh)", "err");
-  }
-}
-
-function mulaiVerifikasiWajah() {
-  const saved = getAdminFace();
-  if (!saved || !saved.vector) return;
-
-  const video = document.getElementById("faceVideo");
-  const status = document.getElementById("scanStatus");
-  const progress = document.getElementById("scanProgress");
-  let skorAkumulasi = 0;
-  let percobaan = 0;
-
-  if (scanTimer) clearInterval(scanTimer);
-  scanTimer = setInterval(() => {
-    if (!faceStream || !video.videoWidth) return;
-    percobaan++;
-    const current = ekstrakFiturWajah(video);
-    const sim = cosineSimilarity(current, saved.vector);
-
-    if (sim >= 0.88) {
-      skorAkumulasi = Math.min(100, skorAkumulasi + 25);
-      status.innerText = "Wajah cocok (" + Math.round(sim * 100) + "%) • Memverifikasi...";
-    } else {
-      skorAkumulasi = Math.max(0, skorAkumulasi - 10);
-      status.innerText = "Memindai... kemiripan " + Math.round(sim * 100) + "%";
-    }
-
-    progress.style.width = skorAkumulasi + "%";
-
-    if (skorAkumulasi >= 100) {
-      clearInterval(scanTimer);
-      scanTimer = null;
-      status.innerText = "Verifikasi berhasil!";
-      setTimeout(() => masukSebagaiAdmin("Face Scan berhasil! Selamat datang Admin."), 300);
-    } else if (percobaan > 45) {
-      status.innerText = "Wajah belum cocok. Coba cahaya lebih terang.";
-      percobaan = 0;
-    }
-  }, 220);
-}
-
-function tutupPinModal() {
-  document.getElementById("pinModal").style.display = "none";
-}
-
-function cekPin() {
-  const pin = document.getElementById("pinInput").value;
-  if (pin === PIN) {
-    masukSebagaiAdmin("Login via PIN cadangan berhasil!");
-  } else {
-    showToast("PIN salah!", "err");
-    document.getElementById("pinInput").value = "";
-  }
-}
-
-// Reset form admin
-function resetForm() {
-  document.getElementById("nama").value = "";
-  document.getElementById("jabatan").value = "Welder";
-  document.getElementById("idcard").value = "";
-  document.getElementById("tgl").value = "";
-  document.getElementById("wa").value = "";
-  document.getElementById("foto").value = "";
-  fotoData = "";
-  document.getElementById("preview").style.display = "none";
-  editIndex = -1;
-  document.getElementById("formTitle").innerText = "➕ Tambah Anggota Baru";
-  const btn = document.getElementById("btnSubmit");
-  btn.innerText = "+ Tambah Nama";
-  btn.classList.remove("btnSave");
-  document.getElementById("rowBatal").style.display = "none";
-}
-
-// Tambah atau Simpan Perubahan Edit
-function simpanAnggota() {
-  const nama = document.getElementById("nama").value.trim();
-  if (!nama) return showToast("Isi nama terlebih dahulu!", "err");
-
-  const obj = {
-    nama: nama,
-    jabatan: document.getElementById("jabatan").value,
-    idcard: document.getElementById("idcard").value.trim() || "-",
-    tgl: document.getElementById("tgl").value || "-",
-    wa: document.getElementById("wa").value.trim() || "-",
-    foto: fotoData
-  };
-
-  if (editIndex >= 0) {
-    const lama = data[editIndex];
-    data[editIndex] = obj;
-    try {
-      simpanStorage();
-      showToast("Perubahan disimpan!", "ok");
-      resetForm();
-      tampil();
-    } catch (e) {
-      data[editIndex] = lama;
-      showToast("Memori penuh! Foto terlalu banyak.", "err");
-    }
-  } else {
-    data.push(obj);
-    try {
-      simpanStorage();
-      showToast("Berhasil ditambah!", "ok");
-      resetForm();
-      tampil();
-    } catch (e) {
-      data.pop();
-      showToast("Memori penuh! Foto terlalu banyak.", "err");
-    }
-  }
-}
-
-// Masuk ke mode Edit
-function mulaiEdit(e, i) {
-  e.stopPropagation();
-  const t = data[i];
-  editIndex = i;
-  document.getElementById("nama").value = t.nama || "";
-  document.getElementById("jabatan").value = t.jabatan || "Welder";
-  document.getElementById("idcard").value = t.idcard && t.idcard !== "-" ? t.idcard : "";
-  document.getElementById("tgl").value = t.tgl && t.tgl !== "-" ? t.tgl : "";
-  document.getElementById("wa").value = t.wa && t.wa !== "-" ? t.wa : "";
-  fotoData = t.foto || "";
-
-  const p = document.getElementById("preview");
-  if (fotoData) {
-    p.src = fotoData;
-    p.style.display = "block";
-  } else {
-    p.style.display = "none";
-  }
-
-  document.getElementById("formTitle").innerText = "✏️ Edit Data: " + t.nama;
-  const btn = document.getElementById("btnSubmit");
-  btn.innerText = "💾 Simpan Perubahan";
-  btn.classList.add("btnSave");
-  document.getElementById("rowBatal").style.display = "flex";
-  document.getElementById("areaMerah").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function batalEdit() {
-  resetForm();
-}
-
-// Format nomor WA Indonesia (08xxx -> 628xxx)
-function formatWaLink(raw) {
-  if (!raw || raw === "-") return "";
-  let clean = raw.replace(/[^0-9]/g, "");
-  if (!clean) return "";
-  if (clean.startsWith("0")) clean = "62" + clean.slice(1);
-  else if (clean.startsWith("8")) clean = "62" + clean;
-  return clean.length >= 9 ? "https://wa.me/" + clean : "";
-}
-
-// Modal Detail Anggota
-function detail(i) {
-  const t = data[i];
-  const img = document.getElementById("dFoto");
-  const av = document.getElementById("dAvatarKosong");
-
-  if (t.foto) {
-    img.src = t.foto;
-    img.style.display = "block";
-    av.style.display = "none";
-  } else {
-    img.style.display = "none";
-    av.innerText = (t.nama || "?").charAt(0).toUpperCase();
-    av.style.display = "block";
-  }
-
-  document.getElementById("dNama").innerText = t.nama;
-  document.getElementById("dJabatan").innerText = t.jabatan;
-  document.getElementById("dId").innerText = t.idcard;
-  document.getElementById("dTgl").innerText = t.tgl;
-  document.getElementById("dWa").innerText = t.wa;
-
-  const waBtn = document.getElementById("dWaBtn");
-  const link = formatWaLink(t.wa);
-  if (link) {
-    waBtn.href = link;
-    waBtn.classList.remove("hidden");
-  } else {
-    waBtn.href = "#";
-    waBtn.classList.add("hidden");
-  }
-
-  document.getElementById("modal").style.display = "flex";
-}
-
-function tutup() {
-  document.getElementById("modal").style.display = "none";
-}
-
-// Hapus dengan modal konfirmasi
-function hapus(e, i) {
-  e.stopPropagation();
-  hapusIndex = i;
-  document.getElementById("hapusText").innerText = "Yakin ingin menghapus data " + data[i].nama + "?";
-  document.getElementById("hapusModal").style.display = "flex";
-}
-
-function tutupHapusModal() {
-  hapusIndex = -1;
-  document.getElementById("hapusModal").style.display = "none";
-}
-
-function konfirmasiHapus() {
-  if (hapusIndex < 0) return;
-  if (editIndex === hapusIndex) resetForm();
-  else if (editIndex > hapusIndex) editIndex--;
-  data.splice(hapusIndex, 1);
-  simpanStorage();
-  tutupHapusModal();
-  tampil();
-  showToast("Data berhasil dihapus", "ok");
-}
-
-// Filter berdasarkan posisi
-function setFilter(posisi, el) {
-  filterPosisi = posisi;
-  document.querySelectorAll("#filterWrap .chip").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  tampil();
-}
-
-// Export backup JSON
-function exportBackup() {
-  try {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "backup_divisi_jetty_kai.json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast("Backup berhasil diunduh!", "ok");
-  } catch (e) {
-    showToast("Gagal mengekspor data", "err");
-  }
-}
-
-// Import backup JSON (validasi & simpan)
-function importBackup(e) {
-  const file = e.target.files[0];
-  e.target.value = "";
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    try {
-      const parsed = JSON.parse(ev.target.result);
-      if (!Array.isArray(parsed)) throw new Error("Format tidak valid");
-      const lama = data;
-      data = parsed;
-      try {
-        simpanStorage();
-        tampil();
-        showToast("Berhasil mengimpor " + data.length + " data!", "ok");
-      } catch (storageErr) {
-        data = lama;
-        showToast("Gagal simpan: memori penuh!", "err");
+      function loadEmployees() {
+        try {
+          const raw = localStorage.getItem(DATA_KEY);
+          if (!raw) {
+            employees = DEFAULT_DATA.slice();
+            saveEmployees();
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          employees = Array.isArray(parsed) ? parsed : DEFAULT_DATA.slice();
+        } catch (err) {
+          employees = DEFAULT_DATA.slice();
+        }
       }
-    } catch (err) {
-      showToast("File JSON tidak valid!", "err");
-    }
-  };
-  reader.readAsText(file);
-}
 
-// Render daftar anggota
-function tampil() {
-  const kata = document.getElementById("cari").value.toLowerCase();
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  document.getElementById("jumlah").innerText = data.length + " orang terdaftar";
+      function saveEmployees() {
+        try {
+          localStorage.setItem(DATA_KEY, JSON.stringify(employees));
+        } catch (err) {
+          toast("Penyimpanan penuh, kurangi ukuran foto.");
+        }
+      }
 
-  const hasil = data.filter(t => {
-    const cocokNama = (t.nama || "").toLowerCase().includes(kata) || (t.idcard || "").toLowerCase().includes(kata);
-    const cocokPosisi = filterPosisi === "Semua" || t.jabatan === filterPosisi;
-    return cocokNama && cocokPosisi;
-  });
+      function getPin() {
+        try {
+          return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+        } catch (err) {
+          return DEFAULT_PIN;
+        }
+      }
 
-  if (hasil.length === 0) {
-    list.innerHTML = '<div class="kosong">Belum ada nama yang cocok</div>';
-    return;
-  }
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      }
 
-  hasil.forEach(t => {
-    const i = data.indexOf(t);
-    const fotoHtml = t.foto
-      ? `<img class="avatar" src="${t.foto}" alt="${t.nama}">`
-      : `<div class="avatarKosong">${(t.nama || "?").charAt(0).toUpperCase()}</div>`;
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
-    const tombolAdmin = isAdmin
-      ? `<div class="aksi">
-           <button class="btnEdit" onclick="mulaiEdit(event,${i})">Edit</button>
-           <button class="hapus" onclick="hapus(event,${i})">Hapus</button>
-         </div>`
-      : "";
+      function initials(name) {
+        const parts = String(name || "?").trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
 
-    list.innerHTML += `
-      <div class="teman" onclick="detail(${i})">
-        ${fotoHtml}
-        <div class="info">
-          <div class="nama">${t.nama}</div>
-          <div class="jabatan">${t.jabatan} • ID: ${t.idcard}</div>
-        </div>
-        ${tombolAdmin}
-      </div>`;
-  });
-}
+      function statusClass(status) {
+        if (status === "Cuti") return "st-cuti";
+        if (status === "Off") return "st-off";
+        return "st-aktif";
+      }
 
-tampil();
-</script>
+      function formatWa(phone) {
+        let digits = String(phone || "").replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+        else if (digits.startsWith("8")) digits = "62" + digits;
+        return digits;
+      }
+
+      function drawBarcode(code) {
+        const svg = document.getElementById("barcodeSvg");
+        const seed = String(code || "XFLY001");
+        let bars = "";
+        let x = 4;
+        let i = 0;
+        while (x < 214) {
+          const c = seed.charCodeAt(i % seed.length);
+          const w = ((c + i) % 3) + 1.5;
+          const gap = ((c + i * 2) % 3) + 1.5;
+          bars += '<rect x="' + x + '" y="0" width="' + w + '" height="34" rx="0.5"/>';
+          x += w + gap;
+          i++;
+        }
+        svg.innerHTML = bars;
+        document.getElementById("barcodeText").textContent = seed;
+      }
+
+      function syncAdminUI() {
+        document.getElementById("loginBtn").classList.toggle("hidden", isAdmin);
+        document.getElementById("logoutBtn").classList.toggle("hidden", !isAdmin);
+        document.getElementById("adminBar").classList.toggle("hidden", !isAdmin);
+        document.getElementById("modeLabel").textContent = isAdmin ? "Mode Edit Admin" : "Mode Lihat Saja";
+        if (activeId) {
+          document.getElementById("detailAdminBtns").classList.toggle("hidden", !isAdmin);
+        }
+      }
+
+      window.openLoginModal = function () {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("loginErr").classList.add("hidden");
+        document.getElementById("loginModal").classList.add("open");
+        setTimeout(() => document.getElementById("pinInput").focus(), 80);
+      };
+
+      window.closeLoginModal = function () {
+        document.getElementById("loginModal").classList.remove("open");
+      };
+
+      window.submitLogin = function (e) {
+        e.preventDefault();
+        const pin = document.getElementById("pinInput").value.trim();
+        if (pin === getPin()) {
+          isAdmin = true;
+          closeLoginModal();
+          syncAdminUI();
+          renderList();
+          toast("Mode Admin aktif");
+        } else {
+          document.getElementById("loginErr").classList.remove("hidden");
+        }
+      };
+
+      window.logoutAdmin = function () {
+        isAdmin = false;
+        syncAdminUI();
+        renderList();
+        toast("Keluar dari Mode Admin");
+      };
+
+      window.openPinModal = function () {
+        if (!isAdmin) return;
+        document.getElementById("oldPinInput").value = "";
+        document.getElementById("newPinInput").value = "";
+        document.getElementById("pinErr").classList.add("hidden");
+        document.getElementById("pinModal").classList.add("open");
+      };
+
+      window.closePinModal = function () {
+        document.getElementById("pinModal").classList.remove("open");
+      };
+
+      window.submitChangePin = function (e) {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const oldPin = document.getElementById("oldPinInput").value.trim();
+        const newPin = document.getElementById("newPinInput").value.trim();
+        const errEl = document.getElementById("pinErr");
+        if (oldPin !== getPin()) {
+          errEl.textContent = "PIN lama tidak sesuai.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        if (newPin.length < 4) {
+          errEl.textContent = "PIN baru minimal 4 karakter.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        try { localStorage.setItem(PIN_KEY, newPin); } catch (err) {}
+        closePinModal();
+        toast("PIN Admin berhasil diganti");
+      };
+
+      window.setShift = function (shift) {
+        activeShift = shift;
+        document.querySelectorAll("#shiftChips .chip").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.shift === shift);
+        });
+        renderList();
+      };
+
+      window.clearSearch = function () {
+        document.getElementById("searchInput").value = "";
+        renderList();
+      };
+
+      window.resetFilter = function () {
+        document.getElementById("searchInput").value = "";
+        setShift("Semua");
+      };
+
+      window.renderList = function () {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        document.getElementById("clearSearchBtn").classList.toggle("hidden", !q);
+        document.getElementById("filterTag").textContent = activeShift === "Semua" ? "" : "(" + activeShift + ")";
+
+        const filtered = employees
+          .filter((emp) => {
+            const matchShift = activeShift === "Semua" || emp.shift === activeShift;
+            const matchQuery =
+              !q ||
+              String(emp.name || "").toLowerCase().includes(q) ||
+              String(emp.nik || "").toLowerCase().includes(q) ||
+              String(emp.role || "").toLowerCase().includes(q) ||
+              String(emp.shift || "").toLowerCase().includes(q);
+            return matchShift && matchQuery;
+          })
+          .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+
+        document.getElementById("countLabel").textContent = filtered.length;
+        const grid = document.getElementById("employeeGrid");
+        const empty = document.getElementById("emptyBox");
+
+        if (!filtered.length) {
+          grid.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+
+        grid.innerHTML = filtered
+          .map((emp) => {
+            const avatar = emp.photo
+              ? '<img class="avatar-img" src="' + emp.photo + '" alt="' + esc(emp.name) + '">'
+              : '<div class="avatar-init">' + esc(initials(emp.name)) + "</div>";
+            const adminBtns = isAdmin
+              ? '<div class="card-admin-row" onclick="event.stopPropagation()">' +
+                  '<button type="button" class="btn btn-light btn-sm" onclick="editById(\'' + esc(emp.id) + "')\">Edit</button>" +
+                  '<button type="button" class="btn btn-red btn-sm" onclick="deleteById(\'' + esc(emp.id) + "')\">Hapus</button>" +
+                "</div>"
+              : "";
+
+            return (
+              '<article class="emp-card" onclick="openDetail(\'' + esc(emp.id) + "')\">" +
+                '<div class="emp-top">' +
+                  avatar +
+                  '<div class="emp-info">' +
+                    '<div class="emp-head">' +
+                      '<div class="emp-name">' + esc(emp.name) + "</div>" +
+                      '<span class="status-pill ' + statusClass(emp.status) + '">' + esc(emp.status || "Aktif") + "</span>" +
+                    "</div>" +
+                    '<div class="emp-role">' + esc(emp.role) + "</div>" +
+                    '<div class="emp-sub">' +
+                      '<span class="nik-pill">' + esc(emp.nik) + "</span>" +
+                      "<span>&bull; " + esc(emp.shift) + "</span>" +
+                    "</div>" +
+                  "</div>" +
+                "</div>" +
+                adminBtns +
+              "</article>"
+            );
+          })
+          .join("");
+      };
+
+      window.openDetail = function (id) {
+        const emp = employees.find((e) => e.id === id);
+        if (!emp) return;
+        activeId = id;
+
+        const photoBox = document.getElementById("idPhotoBox");
+        photoBox.innerHTML = emp.photo
+          ? '<img src="' + emp.photo + '" alt="' + esc(emp.name) + '">'
+          : esc(initials(emp.name));
+
+        document.getElementById("dName").textContent = emp.name;
+        document.getElementById("dRole").textContent = emp.role;
+        document.getElementById("dNik").textContent = emp.nik;
+        document.getElementById("dShift").textContent = emp.shift;
+        document.getElementById("dPhone").textContent = emp.phone || "-";
+        document.getElementById("dNote").textContent = emp.note || "Tidak ada catatan.";
+
+        const badge = document.getElementById("idStatusBadge");
+        badge.textContent = String(emp.status || "Aktif").toUpperCase();
+        badge.className = "status-pill " + statusClass(emp.status);
+
+        drawBarcode(emp.nik);
+
+        const waNum = formatWa(emp.phone);
+        const waLink = document.getElementById("waLink");
+        if (waNum) {
+          waLink.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent("Halo " + emp.name + " (Divisi Jetty)");
+          waLink.classList.remove("hidden");
+        } else {
+          waLink.classList.add("hidden");
+        }
+
+        document.getElementById("detailAdminBtns").classList.toggle("hidden", !isAdmin);
+        document.getElementById("detailModal").classList.add("open");
+      };
+
+      window.closeDetailModal = function () {
+        document.getElementById("detailModal").classList.remove("open");
+      };
+
+      window.copyPhone = function () {
+        const text = document.getElementById("dPhone").textContent;
+        if (!text || text === "-") return;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        document.body.removeChild(ta);
+        toast("Nomor HP disalin");
+      };
+
+      function syncPhotoPreview() {
+        const box = document.getElementById("formPhotoPreview");
+        const rem = document.getElementById("removePhotoBtn");
+        if (tempPhoto) {
+          box.innerHTML = '<img src="' + tempPhoto + '" alt="Preview">';
+          rem.classList.remove("hidden");
+        } else {
+          box.textContent = "Foto";
+          rem.classList.add("hidden");
+        }
+      }
+
+      window.handlePhoto = function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const max = 280;
+            let w = img.width;
+            let h = img.height;
+            if (w > h && w > max) { h = Math.round((h * max) / w); w = max; }
+            else if (h > max) { w = Math.round((w * max) / h); h = max; }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            tempPhoto = canvas.toDataURL("image/jpeg", 0.72);
+            syncPhotoPreview();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.clearPhoto = function () {
+        tempPhoto = "";
+        syncPhotoPreview();
+      };
+
+      window.openFormModal = function () {
+        if (!isAdmin) return;
+        document.getElementById("formTitle").textContent = "Tambah Karyawan";
+        document.getElementById("empId").value = "";
+        document.getElementById("fName").value = "";
+        document.getElementById("fNik").value = "";
+        document.getElementById("fRole").value = "";
+        document.getElementById("fShift").value = "Shift A";
+        document.getElementById("fPhone").value = "";
+        document.getElementById("fStatus").value = "Aktif";
+        document.getElementById("fNote").value = "";
+        tempPhoto = "";
+        syncPhotoPreview();
+        document.getElementById("formModal").classList.add("open");
+      };
+
+      window.closeFormModal = function () {
+        document.getElementById("formModal").classList.remove("open");
+      };
+
+      window.editById = function (id) {
+        if (!isAdmin) return;
+        const emp = employees.find((e) => e.id === id);
+        if (!emp) return;
+        closeDetailModal();
+        document.getElementById("formTitle").textContent = "Edit Data Karyawan";
+        document.getElementById("empId").value = emp.id;
+        document.getElementById("fName").value = emp.name;
+        document.getElementById("fNik").value = emp.nik;
+        document.getElementById("fRole").value = emp.role;
+        document.getElementById("fShift").value = emp.shift;
+        document.getElementById("fPhone").value = emp.phone;
+        document.getElementById("fStatus").value = emp.status || "Aktif";
+        document.getElementById("fNote").value = emp.note || "";
+        tempPhoto = emp.photo || "";
+        syncPhotoPreview();
+        document.getElementById("formModal").classList.add("open");
+      };
+
+      window.editActive = function () {
+        if (activeId) editById(activeId);
+      };
+
+      window.saveEmployee = function (e) {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const id = document.getElementById("empId").value;
+        const record = {
+          id: id || "emp-" + Date.now(),
+          name: document.getElementById("fName").value.trim(),
+          nik: document.getElementById("fNik").value.trim().toUpperCase(),
+          role: document.getElementById("fRole").value.trim(),
+          shift: document.getElementById("fShift").value,
+          phone: document.getElementById("fPhone").value.trim(),
+          status: document.getElementById("fStatus").value,
+          note: document.getElementById("fNote").value.trim(),
+          photo: tempPhoto
+        };
+        if (id) {
+          const idx = employees.findIndex((x) => x.id === id);
+          if (idx !== -1) employees[idx] = record;
+          toast("Data diperbarui");
+        } else {
+          employees.push(record);
+          toast("Data ditambahkan");
+        }
+        saveEmployees();
+        closeFormModal();
+        renderList();
+      };
+
+      window.deleteById = function (id) {
+        if (!isAdmin) return;
+        employees = employees.filter((e) => e.id !== id);
+        saveEmployees();
+        if (activeId === id) closeDetailModal();
+        renderList();
+        toast("Data dihapus");
+      };
+
+      window.deleteActive = function () {
+        if (activeId) deleteById(activeId);
+      };
+
+      window.exportJson = function () {
+        if (!isAdmin) return;
+        const blob = new Blob([JSON.stringify(employees, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "data-jetty-xfly.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        toast("JSON diekspor");
+      };
+
+      window.importJson = function (e) {
+        if (!isAdmin) return;
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed)) throw new Error("Invalid");
+            employees = parsed;
+            saveEmployees();
+            renderList();
+            toast("Import " + parsed.length + " data berhasil");
+          } catch (err) {
+            toast("File JSON tidak valid");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      };
+
+      loadEmployees();
+      syncAdminUI();
+      renderList();
+    })();
+  </script>
 </body>
 </html>
 ```
