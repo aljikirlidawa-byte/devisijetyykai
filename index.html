@@ -106,7 +106,7 @@ footer b{color:#e1fbe9}
   <div class="chips" id="chips"></div>
 </div></header>
 <section class="admin" hidden><div class="isi"><strong><i class="titik"></i>Mode Admin Aktif (Akses Isi Data)</strong>
-  <div class="bar"><button class="utama" id="tambah">+ Tambah Data</button><button id="gantiSandi">Ganti PIN</button>
+  <div class="bar"><button class="utama" id="tambah">+ Tambah Data</button><button id="gantiSandi">Ganti Sandi</button>
   <button id="ekspor">Export JSON</button><button id="impor">Import JSON</button></div>
   <input type="file" id="berkas" accept=".json" hidden></div></section>
 <main><p id="jumlah"></p><div id="daftar"></div></main>
@@ -115,215 +115,385 @@ footer b{color:#e1fbe9}
 <dialog id="dlg"><form id="form"><div class="kepala"><h2 id="judul"></h2><button type="button" id="batal" aria-label="Tutup">×</button></div><div id="isi"></div><p id="pesan" class="bahaya"></p>
 <div class="bar"><button class="utama" id="ok">Simpan</button></div></form></dialog>
 <script>
-const $ = id => document.getElementById(id);
+// Dukungan untuk browser lama
+if(!Element.prototype.replaceChildren) Element.prototype.replaceChildren=function(){ this.innerHTML=''; this.append.apply(this,arguments); };
+const $ = (id) => document.getElementById(id);
 const KOLOM = [
- ['id','NIK / ID Card','text',1],['nama','Nama lengkap','text',1],['jabatan','Jabatan','text',1],['dept','Divisi','text'],
- ['shift','Shift',['Shift A','Shift B','Shift C','Non Shift'],1],['aktif','Keaktifan',['Aktif','Nonaktif'],1],
- ['status','Status kerja',['Tetap','Kontrak','Magang','Harian']],['masuk','Tanggal masuk','date'],
- ['wa','No. WhatsApp','tel'],['alamat','Alamat','area'],['darurat','Kontak darurat (nama dan nomor)','text'],
- ['catatan','Catatan / lisensi / sertifikat','area'],
- ['foto','Foto','foto']
+  ["id", "NIK / ID Card", "text", 1],
+  ["nama", "Nama lengkap", "text", 1],
+  ["jabatan", "Jabatan", "text", 1],
+  ["dept", "Divisi", "text"],
+  ["shift", "Shift", ["Shift A", "Shift B", "Shift C", "Non Shift"], 1],
+  ["aktif", "Keaktifan", ["Aktif", "Nonaktif"], 1],
+  ["status", "Status kerja", ["Tetap", "Kontrak", "Magang", "Harian"]],
+  ["masuk", "Tanggal masuk", "date"],
+  ["wa", "No. WhatsApp", "tel"],
+  ["alamat", "Alamat", "area"],
+  ["darurat", "Kontak darurat (nama dan nomor)", "text"],
+  ["catatan", "Catatan / lisensi / sertifikat", "area"],
+  ["foto", "Foto", "foto"]
 ];
-const BAGIAN = {id:'Pekerjaan',wa:'Kontak',alamat:'Alamat dan darurat'};
-const gambar = src => { const i=el('img',null,'foto'); i.src=src; i.alt='Foto karyawan'; return i; };
-const aman = f => typeof f==='string' && f.startsWith('data:image/');
+const BAGIAN = { id: "Pekerjaan", wa: "Kontak", alamat: "Alamat dan darurat" };
+const gambar = (src) => {
+  const i = el("img", null, "foto");
+  i.src = src;
+  i.alt = "Foto karyawan";
+  return i;
+};
+const aman = (f) => typeof f === "string" && f.startsWith("data:image/");
 let memori = {};
-const baca = (k,d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return memori[k] ?? d; } };
-const tulis = (k,v) => { memori[k]=v; try { localStorage.setItem(k,JSON.stringify(v)); } catch { alert('Data tidak bisa disimpan permanen di perangkat ini. Unduh cadangan.'); } };
-let data = [], admin = false, aksi = null;
-
-// URL database (Firebase Console > Realtime Database)
-const DB_URL = 'https://jetyy-xfly-default-rtdb.asia-southeast1.firebasedatabase.app';
-const ALAMAT = DB_URL.replace(/\/+$/,'') + '/personel.json';
-const cocok = x => x&&x.id&&x.nama;
-const keDaftar = isi => Object.values(isi||{}).filter(cocok);
-
-async function ambil(){
-  const res = await fetch(ALAMAT,{headers:{'X-Firebase-ETag':'true'},cache:'no-store'});
-  if(!res.ok) throw new Error('HTTP '+res.status);
-  const isi = await res.json();
-  // Entri berformat lain disimpan apa adanya agar tidak terhapus
-  const lain = Object.values(isi||{}).filter(x=>x&&!cocok(x));
-  return { daftar: keDaftar(isi), lain, etag: res.headers.get('ETag') };
-}
-// Ambil data terbaru, terapkan perubahan, lalu simpan. Diulang jika perangkat lain menyimpan bersamaan.
-async function ubah(perubahan){
-  for(let coba=0; coba<3; coba++){
-    const {daftar,lain,etag} = await ambil();
-    const hasil = perubahan(daftar);
-    const res = await fetch(ALAMAT,{method:'PUT',headers:etag?{'if-match':etag}:{},body:JSON.stringify([...hasil,...lain])});
-    if(res.status===412) continue;
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    data = hasil; return;
+const baca = (k, d) => {
+  var _a, _b;
+  try {
+    return (_a = JSON.parse(localStorage.getItem(k))) != null ? _a : d;
+  } catch {
+    return (_b = memori[k]) != null ? _b : d;
   }
-  throw new Error('Data sedang diubah perangkat lain');
+};
+const tulis = (k, v) => {
+  memori[k] = v;
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    alert("Data tidak bisa disimpan permanen di perangkat ini. Unduh cadangan.");
+  }
+};
+let data = [], admin = false, aksi = null;
+const DB_URL = "https://jetyy-xfly-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ALAMAT = DB_URL.replace(/\/+$/, "") + "/personel.json";
+const cocok = (x) => x && x.id && x.nama;
+const keDaftar = (isi) => Object.values(isi || {}).filter(cocok);
+async function ambil() {
+  const res = await fetch(ALAMAT, { headers: { "X-Firebase-ETag": "true" }, cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const isi = await res.json();
+  const lain = Object.values(isi || {}).filter((x) => x && !cocok(x));
+  return { daftar: keDaftar(isi), lain, etag: res.headers.get("ETag") };
 }
-const GAGAL = 'Gagal menyimpan ke Firebase. Periksa internet, URL, dan aturan database.';
-async function muat(){
-  $('daftar').replaceChildren(el('p','Memuat data...'));
-  try{ data=(await ambil()).daftar; tampil(); }
-  catch{ tampil(); $('daftar').replaceChildren(el('p','Gagal memuat data dari Firebase. Periksa internet dan URL database, lalu muat ulang halaman.','bahaya')); }
+// Login admin (Firebase Authentication)
+const API_KEY = "AIzaSyAgUhupZDphc1p50VB88Xfr1O2y1yAKG-M";
+const ADMIN_UID = "wYmZ8b5zwlSIaFgZhwMVe4ioGE03";
+let sesi = null;
+async function kirim(url, isi) {
+  const res = await fetch(url + "?key=" + API_KEY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(isi) });
+  const hasil = await res.json();
+  if (!res.ok) throw new Error(hasil.error && hasil.error.message || "HTTP " + res.status);
+  return hasil;
 }
-
-function acak(s){ let h=2166136261; for(const c of s) h=Math.imul(h^c.charCodeAt(0),16777619); return (h>>>0).toString(16); }
-function el(tag,teks,kelas){ const e=document.createElement(tag); if(teks!=null)e.textContent=teks; if(kelas)e.className=kelas; return e; }
-
-let shift='';
-async function hapus(k,h){
-  if(h.textContent==='Hapus'){h.textContent='Ketuk lagi untuk hapus';return;}
-  h.disabled=true;
-  try{ await ubah(d=>d.filter(x=>x.id!==k.id)); $('dlg').close(); tampil(); }
-  catch{ h.disabled=false; alert(GAGAL); }
+function simpanSesi(token, refresh, detik) {
+  sesi = { token, refresh, habis: Date.now() + (detik - 60) * 1000 };
 }
-function tampil(){
-  const q=$('cari').value.toLowerCase();
-  $('chips').replaceChildren(...['','Shift A','Shift B','Shift C','Non Shift'].map(x=>{
-    const c=el('button',x?x.replace('Non Shift','Non-Shift'):'Semua Shift','chip'+(x===shift?' aktif':'')); c.onclick=()=>{shift=x;tampil();}; return c;
+async function token() {
+  if (!sesi) throw new Error("Belum login");
+  if (Date.now() > sesi.habis) {
+    const h = await kirim("https://securetoken.googleapis.com/v1/token", { grant_type: "refresh_token", refresh_token: sesi.refresh });
+    simpanSesi(h.id_token, h.refresh_token, Number(h.expires_in));
+  }
+  return sesi.token;
+}
+async function ubah(perubahan) {
+  for (let coba = 0; coba < 3; coba++) {
+    const { daftar, lain, etag } = await ambil();
+    const hasil = perubahan(daftar);
+    const res = await fetch(ALAMAT + "?auth=" + encodeURIComponent(await token()), { method: "PUT", headers: etag ? { "if-match": etag } : {}, body: JSON.stringify([...hasil, ...lain]) });
+    if (res.status === 412) continue;
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    data = hasil;
+    return;
+  }
+  throw new Error("Data sedang diubah perangkat lain");
+}
+const GAGAL = "Gagal menyimpan ke Firebase. Periksa internet, URL, dan aturan database.";
+async function muat() {
+  $("daftar").replaceChildren(el("p", "Memuat data..."));
+  try {
+    data = (await ambil()).daftar;
+    tampil();
+  } catch {
+    tampil();
+    $("daftar").replaceChildren(el("p", "Gagal memuat data dari Firebase. Periksa internet dan URL database, lalu muat ulang halaman.", "bahaya"));
+  }
+}
+function el(tag, teks, kelas) {
+  const e = document.createElement(tag);
+  if (teks != null) e.textContent = teks;
+  if (kelas) e.className = kelas;
+  return e;
+}
+let shift = "";
+async function hapus(k, h) {
+  if (h.textContent === "Hapus") {
+    h.textContent = "Ketuk lagi untuk hapus";
+    return;
+  }
+  h.disabled = true;
+  try {
+    await ubah((d) => d.filter((x) => x.id !== k.id));
+    $("dlg").close();
+    tampil();
+  } catch {
+    h.disabled = false;
+    alert(GAGAL);
+  }
+}
+function tampil() {
+  const q = $("cari").value.toLowerCase();
+  $("chips").replaceChildren(...["", "Shift A", "Shift B", "Shift C", "Non Shift"].map((x) => {
+    const c = el("button", x ? x.replace("Non Shift", "Non-Shift") : "Semua Shift", "chip" + (x === shift ? " aktif" : ""));
+    c.onclick = () => {
+      shift = x;
+      tampil();
+    };
+    return c;
   }));
-  const hasil=data.filter(k=>[k.nama,k.id,k.jabatan,k.shift].join(' ').toLowerCase().includes(q) && (!shift||k.shift===shift))
-    .sort((a,b)=>String(a.nama).localeCompare(String(b.nama)));
-  $('jumlah').replaceChildren(el('span',`Menampilkan ${hasil.length} personel jetty`),el('span',admin?'Mode Edit Admin':''));
-  $('daftar').replaceChildren(...hasil.map(k=>{
-    const kartu=el('article',null,'kartu'), p=el('div',null,'profil'), info=el('div',null,'info'), baris=el('div');
-    baris.append(el('span',k.id,'nomor'),el('span',k.shift||''));
-    info.append(el('strong',k.nama),el('div',[k.jabatan,k.dept].filter(Boolean).join(' • '),'jab'),baris);
-    const inisial=String(k.nama).trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
-    p.append(aman(k.foto)?gambar(k.foto):el('div',inisial,'foto inisial'),info,el('span',k.aktif||'Aktif','lencana'+(k.aktif==='Nonaktif'?' off':'')));
-    p.onclick=()=>detail(k); kartu.append(p);
-    const bar=el('div',null,'bar');
-    const no=String(k.wa||'').replace(/\D/g,'').replace(/^0/,'62');
-    if(no){ const w=el('button','WhatsApp','wa'); w.onclick=()=>window.open('https://wa.me/'+no,'_blank','noopener'); bar.append(w); }
-    if(admin){
-      const u=el('button','Edit'), h=el('button','Hapus','hapus');
-      u.onclick=()=>formKaryawan(k); h.onclick=()=>hapus(k,h); bar.append(u,h);
+  const hasil = data.filter((k) => [k.nama, k.id, k.jabatan, k.shift].join(" ").toLowerCase().includes(q) && (!shift || k.shift === shift)).sort((a, b) => String(a.nama).localeCompare(String(b.nama)));
+  $("jumlah").replaceChildren(el("span", `Menampilkan ${hasil.length} personel jetty`), el("span", admin ? "Mode Edit Admin" : ""));
+  $("daftar").replaceChildren(...hasil.map((k) => {
+    const kartu = el("article", null, "kartu"), p = el("div", null, "profil"), info = el("div", null, "info"), baris = el("div");
+    baris.append(el("span", k.id, "nomor"), el("span", k.shift || ""));
+    info.append(el("strong", k.nama), el("div", [k.jabatan, k.dept].filter(Boolean).join(" • "), "jab"), baris);
+    const inisial = String(k.nama).trim().split(/\s+/).slice(0, 2).map((x) => x[0]).join("").toUpperCase();
+    p.append(aman(k.foto) ? gambar(k.foto) : el("div", inisial, "foto inisial"), info, el("span", k.aktif || "Aktif", "lencana" + (k.aktif === "Nonaktif" ? " off" : "")));
+    p.onclick = () => detail(k);
+    kartu.append(p);
+    const bar = el("div", null, "bar");
+    const no = String(k.wa || "").replace(/\D/g, "").replace(/^0/, "62");
+    if (no) {
+      const w = el("button", "WhatsApp", "wa");
+      w.onclick = () => window.open("https://wa.me/" + no, "_blank", "noopener");
+      bar.append(w);
     }
-    if(bar.children.length) kartu.append(bar);
+    if (admin) {
+      const u = el("button", "Edit"), h = el("button", "Hapus", "hapus");
+      u.onclick = () => formKaryawan(k);
+      h.onclick = () => hapus(k, h);
+      bar.append(u, h);
+    }
+    if (bar.children.length) kartu.append(bar);
     return kartu;
   }));
-  if(!hasil.length) $('daftar').append(el('p',data.length?'Tidak ada yang cocok.':'Belum ada data. Masuk sebagai admin untuk menambahkan personel.'));
-  document.querySelector('.admin').hidden=!admin;
-  $('tombolAdmin').textContent=admin?'🚪 Keluar':'🔒 Admin';
+  if (!hasil.length) $("daftar").append(el("p", data.length ? "Tidak ada yang cocok." : "Belum ada data. Masuk sebagai admin untuk menambahkan personel."));
+  document.querySelector(".admin").hidden = !admin;
+  $("tombolAdmin").textContent = admin ? "🚪 Keluar" : "🔒 Admin";
 }
-function buka(judul,nodes,simpan){
-  $('judul').textContent=judul; $('isi').replaceChildren(...nodes); $('pesan').textContent='';
-  aksi=simpan; $('ok').hidden=!simpan; $('dlg').showModal();
+function buka(judul, nodes, simpan) {
+  $("judul").textContent = judul;
+  $("isi").replaceChildren(...nodes);
+  $("pesan").textContent = "";
+  aksi = simpan;
+  $("ok").textContent = judul === "Masuk admin" ? "Masuk" : "Simpan";
+  $("ok").hidden = !simpan;
+  $("dlg").showModal();
 }
-function kolom(label,nama,tipe,wajib,nilai){
-  const l=el('label',label); let i;
-  if(Array.isArray(tipe)){ i=el('select'); ['',...tipe].forEach(o=>i.add(new Option(o||'Pilih',o))); }
-  else if(tipe==='area') i=el('textarea');
-  else { i=el('input'); i.type=tipe==='foto'?'file':tipe; }
-  i.name=nama;
-  if(tipe==='foto') i.accept='image/*'; else i.value=nilai||''; i.required=!!wajib; l.append(i); return l;
-}
-const C39={'0':'nnnwwnwnn','1':'wnnwnnnnw','2':'nnwwnnnnw','3':'wnwwnnnnn','4':'nnnwwnnnw','5':'wnnwwnnnn','6':'nnwwwnnnn','7':'nnnwnnwnw','8':'wnnwnnwnn','9':'nnwwnnwnn','*':'nwnnwnwnn'};
-// Barcode Code 39 (hanya untuk ID berupa angka)
-function barcode(id){
-  let x=10, kotak='';
-  for(const c of '*'+id+'*'){ [...C39[c]].forEach((p,i)=>{ const w=p==='w'?3:1; if(i%2===0) kotak+=`<rect x="${x}" width="${w}" height="40"/>`; x+=w; }); x+=1; }
-  const d=el('div',null,'kode'); d.innerHTML=`<svg viewBox="0 0 ${x+9} 40" preserveAspectRatio="none" fill="#193a65">${kotak}</svg>`;
-  d.append(el('div',id,'angka')); return d;
-}
-function tombol(teks,kelas,klik){ const b=el('button',teks,kelas); b.type='button'; b.onclick=klik; return b; }
-function detail(k){
-  const kartu=el('div',null,'idc'), atas=el('div',null,'idc-atas'), nama=el('div',null,'judul'), badan=el('div',null,'idc-badan'), info=el('div',null,'info');
-  nama.append(el('b','PT KEMAJUAN ALUMINIUM INDUSTRY'),el('div','聚萬鋁業有限公司','cn'),el('small','DIVISI '+String(k.dept||'JETTY').toUpperCase()));
-  atas.append(document.querySelector('header .logo').cloneNode(true),nama,el('span',String(k.aktif||'Aktif').toUpperCase(),'lencana'+(k.aktif==='Nonaktif'?' off':'')));
-  const dua=el('div',null,'dua');
-  [['NO. ID / NIK',k.id],['SHIFT / GROUP',k.shift]].forEach(([l,v])=>{ const d=el('div'); d.append(el('small',l),el('b',v||'-')); dua.append(d); });
-  info.append(el('strong',k.nama),el('div',k.jabatan,'jab'),dua);
-  badan.append(aman(k.foto)?gambar(k.foto):el('div','👤','foto'),info);
-  kartu.append(atas,badan);
-  if(/^\d{1,16}$/.test(k.id)) kartu.append(barcode(k.id));
-  const isi=[kartu], kotak=el('div',null,'kotak');
-  const no=String(k.wa||'').replace(/\D/g,'').replace(/^0/,'62');
-  if(no){
-    isi.push(tombol('Hubungi via WhatsApp','wa lebar',()=>window.open('https://wa.me/'+no,'_blank','noopener')));
-    const salin=tombol('Salin','',async()=>{ try{ await navigator.clipboard.writeText(k.wa); salin.textContent='Tersalin'; }catch{ salin.textContent='Gagal'; } });
-    const baris=el('div',null,'hp'), teks=el('div'); teks.append(el('small','NO. HP / WHATSAPP'),el('b',k.wa)); baris.append(teks,salin); kotak.append(baris);
+function kolom(label, nama, tipe, wajib, nilai) {
+  const l = el("label", label);
+  let i;
+  if (Array.isArray(tipe)) {
+    i = el("select");
+    ["", ...tipe].forEach((o) => i.add(new Option(o || "Pilih", o)));
+  } else if (tipe === "area") i = el("textarea");
+  else {
+    i = el("input");
+    i.type = tipe === "foto" ? "file" : tipe;
   }
-  kotak.append(el('small','CATATAN / LISENSI / SERTIFIKAT'),el('p',k.catatan||'-'));
+  i.name = nama;
+  if (tipe === "foto") i.accept = "image/*";
+  else i.value = nilai || "";
+  i.required = !!wajib;
+  l.append(i);
+  return l;
+}
+const C39 = { "0": "nnnwwnwnn", "1": "wnnwnnnnw", "2": "nnwwnnnnw", "3": "wnwwnnnnn", "4": "nnnwwnnnw", "5": "wnnwwnnnn", "6": "nnwwwnnnn", "7": "nnnwnnwnw", "8": "wnnwnnwnn", "9": "nnwwnnwnn", "*": "nwnnwnwnn" };
+function barcode(id) {
+  let x = 10, kotak = "";
+  for (const c of "*" + id + "*") {
+    [...C39[c]].forEach((p, i) => {
+      const w = p === "w" ? 3 : 1;
+      if (i % 2 === 0) kotak += `<rect x="${x}" width="${w}" height="40"/>`;
+      x += w;
+    });
+    x += 1;
+  }
+  const d = el("div", null, "kode");
+  d.innerHTML = `<svg viewBox="0 0 ${x + 9} 40" preserveAspectRatio="none" fill="#193a65">${kotak}</svg>`;
+  d.append(el("div", id, "angka"));
+  return d;
+}
+function tombol(teks, kelas, klik) {
+  const b = el("button", teks, kelas);
+  b.type = "button";
+  b.onclick = klik;
+  return b;
+}
+function detail(k) {
+  const kartu = el("div", null, "idc"), atas = el("div", null, "idc-atas"), nama = el("div", null, "judul"), badan = el("div", null, "idc-badan"), info = el("div", null, "info");
+  nama.append(el("b", "PT KEMAJUAN ALUMINIUM INDUSTRY"), el("div", "聚萬鋁業有限公司", "cn"), el("small", "DIVISI " + String(k.dept || "JETTY").toUpperCase()));
+  atas.append(document.querySelector("header .logo").cloneNode(true), nama, el("span", String(k.aktif || "Aktif").toUpperCase(), "lencana" + (k.aktif === "Nonaktif" ? " off" : "")));
+  const dua = el("div", null, "dua");
+  [["NO. ID / NIK", k.id], ["SHIFT / GROUP", k.shift]].forEach(([l, v]) => {
+    const d = el("div");
+    d.append(el("small", l), el("b", v || "-"));
+    dua.append(d);
+  });
+  info.append(el("strong", k.nama), el("div", k.jabatan, "jab"), dua);
+  badan.append(aman(k.foto) ? gambar(k.foto) : el("div", "👤", "foto"), info);
+  kartu.append(atas, badan);
+  if (/^\d{1,16}$/.test(k.id)) kartu.append(barcode(k.id));
+  const isi = [kartu], kotak = el("div", null, "kotak");
+  const no = String(k.wa || "").replace(/\D/g, "").replace(/^0/, "62");
+  if (no) {
+    isi.push(tombol("Hubungi via WhatsApp", "wa lebar", () => window.open("https://wa.me/" + no, "_blank", "noopener")));
+    const salin = tombol("Salin", "", async () => {
+      try {
+        await navigator.clipboard.writeText(k.wa);
+        salin.textContent = "Tersalin";
+      } catch {
+        salin.textContent = "Gagal";
+      }
+    });
+    const baris = el("div", null, "hp"), teks = el("div");
+    teks.append(el("small", "NO. HP / WHATSAPP"), el("b", k.wa));
+    baris.append(teks, salin);
+    kotak.append(baris);
+  }
+  kotak.append(el("small", "CATATAN / LISENSI / SERTIFIKAT"), el("p", k.catatan || "-"));
   isi.push(kotak);
-  if(admin){
-    const dl=el('dl');
-    ['status','masuk','alamat','darurat'].forEach(n=>dl.append(el('dt',KOLOM.find(x=>x[0]===n)[1]),el('dd',k[n]||'-')));
-    const bar=el('div',null,'bar'), h=tombol('Hapus','hapus',()=>hapus(k,h));
-    bar.append(tombol('Edit','',()=>{ $('dlg').close(); formKaryawan(k); }),
-      tombol('Cetak','',()=>{ $('cetak').replaceChildren(kartu.cloneNode(true)); $('dlg').close(); print(); }),h);
-    isi.push(dl,bar);
+  if (admin) {
+    const dl = el("dl");
+    ["status", "masuk", "alamat", "darurat"].forEach((n) => dl.append(el("dt", KOLOM.find((x) => x[0] === n)[1]), el("dd", k[n] || "-")));
+    const bar = el("div", null, "bar"), h = tombol("Hapus", "hapus", () => hapus(k, h));
+    bar.append(
+      tombol("Edit", "", () => {
+        $("dlg").close();
+        formKaryawan(k);
+      }),
+      tombol("Cetak", "", () => {
+        $("cetak").replaceChildren(kartu.cloneNode(true));
+        $("dlg").close();
+        print();
+      }),
+      h
+    );
+    isi.push(dl, bar);
   }
-  buka('ID Card Digital',isi,null);
+  buka("ID Card Digital", isi, null);
 }
-const UTAMA=['foto','id','nama','dept','jabatan','wa'];
-function isiForm(k){
-  const buat=([n,l,t,w])=>kolom(l,n,t,w,k?.[n]);
-  return [el('h3','Data utama'), ...UTAMA.map(u=>buat(KOLOM.find(x=>x[0]===u))), el('h3','Pekerjaan'),
-    ...KOLOM.filter(x=>!UTAMA.includes(x[0])).flatMap(x=>[...(BAGIAN[x[0]]?[el('h3',BAGIAN[x[0]])]:[]),buat(x)])];
+const UTAMA = ["foto", "id", "nama", "dept", "jabatan", "wa"];
+function isiForm(k) {
+  const buat = ([n, l, t, w]) => kolom(l, n, t, w, k == null ? void 0 : k[n]);
+  return [
+    el("h3", "Data utama"),
+    ...UTAMA.map((u) => buat(KOLOM.find((x) => x[0] === u))),
+    el("h3", "Pekerjaan"),
+    ...KOLOM.filter((x) => !UTAMA.includes(x[0])).flatMap((x) => [...BAGIAN[x[0]] ? [el("h3", BAGIAN[x[0]])] : [], buat(x)])
+  ];
 }
-function formKaryawan(k){
-  buka(k?'Ubah data':'Tambah karyawan', isiForm(k), async f=>{
-    if(!admin) return;
-    const baru=Object.fromEntries(f);
-    const berkas=f.get('foto'); baru.foto=k?.foto||'';
-    if(berkas.size){
-      try{
-        const g=await createImageBitmap(berkas), sk=Math.min(1,320/Math.max(g.width,g.height));
-        const cv=el('canvas'); cv.width=g.width*sk; cv.height=g.height*sk;
-        cv.getContext('2d').drawImage(g,0,0,cv.width,cv.height); baru.foto=cv.toDataURL('image/jpeg',.8);
-      }catch{ return 'Foto tidak bisa dibaca. Pilih file JPG atau PNG.'; }
+function formKaryawan(k) {
+  buka(k ? "Ubah data" : "Tambah karyawan", isiForm(k), async (f) => {
+    if (!admin) return;
+    const baru = Object.fromEntries(f);
+    const berkas = f.get("foto");
+    baru.foto = (k == null ? void 0 : k.foto) || "";
+    if (berkas.size) {
+      try {
+        const g = await createImageBitmap(berkas), sk = Math.min(1, 320 / Math.max(g.width, g.height));
+        const cv = el("canvas");
+        cv.width = g.width * sk;
+        cv.height = g.height * sk;
+        cv.getContext("2d").drawImage(g, 0, 0, cv.width, cv.height);
+        baru.foto = cv.toDataURL("image/jpeg", 0.8);
+      } catch {
+        return "Foto tidak bisa dibaca. Pilih file JPG atau PNG.";
+      }
     }
-    let ganda=false;
-    $('ok').disabled=true;
-    try{
-      await ubah(d=>{
-        if(d.some(x=>x.id===baru.id && x.id!==k?.id)){ ganda=true; throw new Error('ganda'); }
-        const i=k?d.findIndex(x=>x.id===k.id):-1;
-        if(i<0) d.push(baru); else d[i]=baru;
+    let ganda = false;
+    $("ok").disabled = true;
+    try {
+      await ubah((d) => {
+        if (d.some((x) => x.id === baru.id && x.id !== (k == null ? void 0 : k.id))) {
+          ganda = true;
+          throw new Error("ganda");
+        }
+        const i = k ? d.findIndex((x) => x.id === k.id) : -1;
+        if (i < 0) d.push(baru);
+        else d[i] = baru;
         return d;
       });
-    }catch{ return ganda?'ID karyawan sudah dipakai.':GAGAL; }
-    finally{ $('ok').disabled=false; }
+    } catch {
+      return ganda ? "ID karyawan sudah dipakai." : GAGAL;
+    } finally {
+      $("ok").disabled = false;
+    }
   });
 }
-function formSandi(){
-  buka('Buat PIN admin',[kolom('PIN baru (minimal 6 angka)','s','password',1),kolom('Ulangi PIN','u','password',1)], f=>{
-    if(!/^\d{6,}$/.test(f.get('s'))) return 'PIN harus minimal 6 angka.';
-    if(f.get('s')!==f.get('u')) return 'PIN tidak sama.';
-    tulis('sandi',acak(f.get('s'))); admin=true;
+function formSandi() {
+  buka("Ganti sandi admin", [kolom("Sandi baru (minimal 6 karakter)", "s", "password", 1), kolom("Ulangi sandi", "u", "password", 1)], async (f) => {
+    if (f.get("s").length < 6) return "Sandi minimal 6 karakter.";
+    if (f.get("s") !== f.get("u")) return "Sandi tidak sama.";
+    try {
+      const h = await kirim("https://identitytoolkit.googleapis.com/v1/accounts:update", { idToken: await token(), password: f.get("s"), returnSecureToken: true });
+      simpanSesi(h.idToken, h.refreshToken, Number(h.expiresIn));
+    } catch (e) {
+      return "Gagal mengganti sandi. Keluar, masuk lagi, lalu coba ulang.";
+    }
   });
 }
-$('tombolAdmin').onclick=()=>{
-  if(admin){ admin=false; return tampil(); }
-  if(!baca('sandi',null)) return formSandi();
-  buka('Masuk admin',[kolom('PIN admin','s','password',1)], f=>{
-    if(acak(f.get('s'))!==baca('sandi')) return 'PIN salah. Coba lagi.';
-    admin=true;
+$("tombolAdmin").onclick = () => {
+  if (admin) {
+    admin = false;
+    sesi = null;
+    return tampil();
+  }
+  buka("Masuk admin", [kolom("Email admin", "email", "email", 1), kolom("Sandi", "s", "password", 1)], async (f) => {
+    try {
+      const h = await kirim("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword", { email: f.get("email").trim(), password: f.get("s"), returnSecureToken: true });
+      if (h.localId !== ADMIN_UID) return "Akun ini bukan admin.";
+      simpanSesi(h.idToken, h.refreshToken, Number(h.expiresIn));
+      admin = true;
+    } catch (e) {
+      return "Gagal masuk. Periksa email, sandi, dan internet.";
+    }
   });
 };
-$('form').onsubmit=async e=>{
-  e.preventDefault(); if(!aksi) return;
-  const galat=await aksi(new FormData(e.target));
-  if(galat) $('pesan').textContent=galat; else { $('dlg').close(); tampil(); }
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!aksi) return;
+  const galat = await aksi(new FormData(e.target));
+  if (galat) $("pesan").textContent = galat;
+  else {
+    $("dlg").close();
+    tampil();
+  }
 };
-$('batal').onclick=()=>$('dlg').close();
-$('tambah').onclick=()=>formKaryawan();
-$('gantiSandi').onclick=formSandi;
-$('cari').oninput=tampil;
-$('ekspor').onclick=()=>{
-  const a=el('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
-  a.download='cadangan-karyawan.json'; a.click();
+$("batal").onclick = () => $("dlg").close();
+$("tambah").onclick = () => formKaryawan();
+$("gantiSandi").onclick = formSandi;
+$("cari").oninput = tampil;
+$("ekspor").onclick = () => {
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = "cadangan-karyawan.json";
+  a.click();
 };
-$('impor').onclick=()=>$('berkas').click();
-$('berkas').onchange=async e=>{
-  try{
-    const isi=JSON.parse(await e.target.files[0].text());
-    if(!Array.isArray(isi)||!isi.every(x=>x&&x.id&&x.nama)) throw 0;
-    try{
-      await ubah(d=>{ const peta=new Map(d.map(x=>[x.id,x])); isi.forEach(x=>peta.set(x.id,x)); return [...peta.values()]; });
+$("impor").onclick = () => $("berkas").click();
+$("berkas").onchange = async (e) => {
+  try {
+    const isi = JSON.parse(await e.target.files[0].text());
+    if (!Array.isArray(isi) || !isi.every((x) => x && x.id && x.nama)) throw 0;
+    try {
+      await ubah((d) => {
+        const peta = new Map(d.map((x) => [x.id, x]));
+        isi.forEach((x) => peta.set(x.id, x));
+        return [...peta.values()];
+      });
       tampil();
-    }catch{ alert(GAGAL); }
-  }catch{ alert('File cadangan tidak valid.'); }
-  e.target.value='';
+    } catch {
+      alert(GAGAL);
+    }
+  } catch {
+    alert("File cadangan tidak valid.");
+  }
+  e.target.value = "";
 };
 muat();
 </script>
