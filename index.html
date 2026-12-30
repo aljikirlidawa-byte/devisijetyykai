@@ -651,15 +651,15 @@
 
       <div class="user-box">
         <div class="user-info">
-          <span id="active-user-avatar" class="avatar">SR</span>
+          <span id="active-user-avatar" class="avatar">?</span>
           <div style="min-width:0;">
-            <div id="active-user-name" class="user-name">Siti Rahma</div>
-            <div id="active-user-role" class="user-role">Mode Pembeli</div>
+            <div id="active-user-name" class="user-name">Belum Masuk</div>
+            <div id="active-user-role" class="user-role">Login Google Pembeli</div>
           </div>
         </div>
         <div style="display:flex; gap:6px; flex-shrink:0;">
           <button id="lock-kasir-btn" type="button" class="btn-chip" hidden style="color:var(--err-text);">Kunci</button>
-          <button id="open-auth-btn" type="button" class="btn-chip">Akun</button>
+          <button id="open-auth-btn" type="button" class="btn-chip">Masuk</button>
         </div>
       </div>
     </aside>
@@ -709,11 +709,10 @@
             <div class="dest-left">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F4423" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               <div style="min-width:0;">
-                <div id="checkout-dest-title" style="font-size:13px; font-weight:700;">Siti Rahma • Rumah</div>
+                <div id="checkout-dest-title" style="font-size:13px; font-weight:700;">Pembeli • Rumah</div>
                 <div id="checkout-dest-desc" class="muted">Jl. Melati No. 14, RT 03/02</div>
               </div>
             </div>
-            <button id="edit-buyer-btn" type="button" class="link-btn">Ubah</button>
           </div>
 
           <div id="web-cart-items" class="cart-list"></div>
@@ -729,7 +728,7 @@
 
           <div class="field">
             <label for="web-sender-name">Nama Pengirim Transfer</label>
-            <input id="web-sender-name" class="input" type="text" value="Siti Rahma" placeholder="Contoh: Budi Santoso">
+            <input id="web-sender-name" class="input" type="text" placeholder="Contoh: Budi Santoso">
           </div>
 
           <div class="forest-box">
@@ -749,14 +748,15 @@
       <section id="view-riwayat" class="app-view" hidden style="display:flex; flex-direction:column; gap:18px;">
         <div class="forest-box" style="flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between;">
           <div>
-            <div style="font-size:12px; color:var(--primary-container); font-weight:700;">Omzet Shift Pagi</div>
-            <div class="total-val nums">Rp 482.000</div>
-            <div style="font-size:13px; opacity:0.85;">12 transaksi • 9 Transfer • 3 Tunai</div>
+            <div style="font-size:12px; color:var(--primary-container); font-weight:700;">Omzet Hari Ini</div>
+            <div id="omzet-total" class="total-val nums">Rp 0</div>
+            <div id="omzet-summary" style="font-size:13px; opacity:0.85;">0 transaksi • 0 Transfer • 0 Tunai</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="history-filter btn-chip" data-filter="semua" style="background:var(--primary-container); color:var(--on-primary-container); border:none;">Semua</button>
             <button type="button" class="history-filter btn-chip" data-filter="menunggu" style="background:rgba(255,255,255,0.15); color:#fff; border:none;">Menunggu TF</button>
             <button type="button" class="history-filter btn-chip" data-filter="lunas" style="background:rgba(255,255,255,0.15); color:#fff; border:none;">Lunas</button>
+            <button id="reset-orders-btn" type="button" class="btn-chip" style="background:rgba(255,255,255,0.15); color:#fff; border:none;">Nolkan</button>
           </div>
         </div>
         <div id="web-orders-grid" class="grid-2"></div>
@@ -764,10 +764,10 @@
 
       <!-- VIEW 3: KELOLA MENU -->
       <section id="view-kelola" class="app-view grid-2" hidden>
-        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div id="menu-form-card" class="card" style="display:flex; flex-direction:column; gap:14px;">
           <div>
-            <h2 class="h2">Tambah Menu Baru</h2>
-            <p class="muted">Menu baru otomatis muncul di katalog kasir.</p>
+            <h2 id="menu-form-title" class="h2">Tambah Menu Baru</h2>
+            <p id="menu-form-subtitle" class="muted">Menu baru otomatis muncul di katalog kasir.</p>
           </div>
           <form id="web-add-menu-form" style="display:flex; flex-direction:column; gap:12px;" onsubmit="return false;">
             <div class="field">
@@ -804,11 +804,17 @@
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn-primary">Simpan Menu Baru</button>
+            <div style="display:flex; gap:8px;">
+              <button id="menu-submit-btn" type="submit" class="btn-primary">Simpan Menu Baru</button>
+              <button id="cancel-edit-menu-btn" type="button" class="btn-secondary" hidden style="width:auto; padding:0 16px; flex-shrink:0;">Batal</button>
+            </div>
           </form>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
-          <h2 class="h2">Daftar Menu &amp; Status Stok</h2>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <h2 class="h2">Daftar Menu &amp; Status Stok</h2>
+            <button id="clear-all-menus-btn" type="button" class="btn-chip" style="color:var(--err-text);">Hapus Semua</button>
+          </div>
           <div id="web-manage-list" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
       </section>
@@ -827,9 +833,9 @@
           <div class="setting-row">
             <div>
               <div style="font-weight:700; font-size:14px;">Wajib Login Google Pembeli</div>
-              <div class="muted">Pembeli isi alamat pengantaran sebelum checkout</div>
+              <div class="muted">Pembeli harus masuk akun Google sebelum checkout</div>
             </div>
-            <button type="button" class="switch on simple-switch" aria-label="Wajib Login Google"><span class="switch-knob"></span></button>
+            <button id="require-buyer-login-switch" type="button" class="switch on" aria-label="Wajib Login Google"><span class="switch-knob"></span></button>
           </div>
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
             <div class="field">
@@ -840,6 +846,14 @@
               </div>
             </div>
             <div id="wa-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Nomor WA kasir berhasil disimpan!</div>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <div class="field">
+              <label for="kasir-address-input">Lokasi Rumah / Alamat Tujuan</label>
+              <textarea id="kasir-address-input" class="input" rows="2" placeholder="Masukkan alamat lokasi rumah...">Jl. Melati No. 14, RT 03/02</textarea>
+            </div>
+            <button id="update-address-btn" type="button" class="btn-primary">Simpan Lokasi Rumah</button>
+            <div id="address-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Lokasi rumah berhasil disimpan!</div>
           </div>
         </div>
 
@@ -881,6 +895,19 @@
             <button id="update-pin-btn" type="button" class="btn-primary" style="width:auto; padding:0 20px;">Simpan Sandi Baru</button>
           </div>
           <div id="pin-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Sandi kasir berhasil diperbarui!</div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:14px; font-weight:700; color:var(--text);">Login Google Pembeli (Firebase Auth)</div>
+            <p class="muted">Tempel Web API Key dari Firebase Console → Project Settings agar tombol “Lanjutkan dengan Google” membuka popup Google asli di web hosting Anda.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+              <div class="field" style="flex:1; min-width:200px;">
+                <label for="firebase-apikey-input">Firebase Web API Key</label>
+                <input id="firebase-apikey-input" class="input mono" type="text" placeholder="Contoh: AIzaSy...">
+              </div>
+              <button id="update-apikey-btn" type="button" class="btn-primary" style="width:auto; padding:0 20px;">Simpan API Key</button>
+            </div>
+            <div id="apikey-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Firebase Web API Key berhasil disimpan!</div>
+          </div>
         </div>
       </section>
     </main>
@@ -890,7 +917,7 @@
   <div id="auth-modal" class="modal-backdrop" hidden>
     <div class="modal-card">
       <div style="display:flex; align-items:center; justify-content:space-between;">
-        <h2 class="h3">Masuk &amp; Alamat Pengguna</h2>
+        <h2 class="h3">Masuk &amp; Akun Pengguna</h2>
         <button id="close-auth-modal" type="button" class="btn-chip">Tutup</button>
       </div>
       <div class="segmented">
@@ -898,19 +925,23 @@
         <button type="button" class="auth-mode-tab seg-btn" data-auth="kasir">Kasir / Pemilik</button>
       </div>
       <div id="modal-panel-pembeli" style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="btn-secondary">
+        <div id="buyer-login-notice" hidden style="background:var(--primary-container); color:var(--on-primary-container); border-radius:12px; padding:10px 12px; font-size:12px; font-weight:600; line-height:1.45;"></div>
+        <div id="buyer-signed-in-box" hidden style="background:var(--soft); border:1px solid var(--border); border-radius:12px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="min-width:0;">
+            <div id="buyer-signed-in-name" style="font-size:13px; font-weight:700; color:var(--text);"></div>
+            <div id="buyer-signed-in-email" class="muted" style="font-size:11px; overflow:hidden; text-overflow:ellipsis;"></div>
+          </div>
+          <button id="logout-buyer-btn" type="button" class="btn-chip" style="color:var(--err-text); flex-shrink:0;">Keluar</button>
+        </div>
+        <button id="google-signin-btn" type="button" class="btn-secondary">
           <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path></svg>
           <span>Lanjutkan dengan Google</span>
         </button>
         <div class="field">
           <label for="modal-buyer-name">Nama Penerima</label>
-          <input id="modal-buyer-name" class="input" type="text" value="Siti Rahma">
+          <input id="modal-buyer-name" class="input" type="text" placeholder="Masukkan nama Anda...">
         </div>
-        <div class="field">
-          <label for="modal-buyer-addr">Alamat Pengantaran</label>
-          <textarea id="modal-buyer-addr" class="input" rows="2">Jl. Melati No. 14, RT 03/02 (Pagar hitam sebelah mushola)</textarea>
-        </div>
-        <button id="save-buyer-btn" type="button" class="btn-primary">Simpan Alamat &amp; Pakai Akun</button>
+        <button id="save-buyer-btn" type="button" class="btn-primary">Simpan Nama &amp; Pakai Akun</button>
       </div>
       <div id="modal-panel-kasir" hidden style="display:flex; flex-direction:column; gap:10px;">
         <p class="muted">Menu kasir terkunci. Masukkan sandi pemilik untuk membuka akses kasir, omzet, dan kelola menu.</p>
@@ -958,19 +989,9 @@
         drink: '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C8641E" stroke-width="1.6"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>'
       };
 
-      const menus = [
-        { id: 'ayam-bakar', name: 'Ayam Bakar Madu', price: 24000, cat: 'Lauk Pauk', stock: true, icon: dishSvg.plate, qty: 1 },
-        { id: 'nasi-goreng', name: 'Nasi Goreng Kampung', price: 18000, cat: 'Lauk Pauk', stock: true, icon: dishSvg.plate, qty: 1 },
-        { id: 'soto-ayam', name: 'Soto Ayam Lamongan', price: 16000, cat: 'Lauk Pauk', stock: true, icon: dishSvg.plate, qty: 0 },
-        { id: 'es-teh', name: 'Es Teh Manis', price: 5000, cat: 'Minuman', stock: true, icon: dishSvg.drink, qty: 1 }
-      ];
+      const menus = [];
 
-      const orders = [
-        { id: '#WMY-048', time: '19:05', dest: 'Meja 04 • Budi Santoso', items: '1x Ayam Bakar Madu, 1x Nasi Goreng Kampung, 1x Es Teh Manis', total: 47000, status: 'menunggu', bank: 'Transfer BCA' },
-        { id: '#WMY-047', time: '18:42', dest: 'Bungkus • Siti Rahma', items: '2x Soto Ayam Lamongan, 2x Es Teh Manis', total: 42000, status: 'lunas', bank: 'Lunas • BCA' },
-        { id: '#WMY-046', time: '18:15', dest: 'Meja 02 • Andi Wijaya', items: '2x Ayam Bakar Madu, 1x Nasi Goreng Kampung', total: 66000, status: 'lunas', bank: 'Lunas • BRI' },
-        { id: '#WMY-045', time: '17:50', dest: 'Meja 01 • Dewi Lestari', items: '1x Nasi Goreng Kampung, 1x Es Teh Manis', total: 23000, status: 'lunas', bank: 'Lunas • Tunai' }
-      ];
+      const orders = [];
 
       const defaultBankAccounts = [
         { id: 'bca', bank: 'BCA', number: '7340 8821 90', owner: 'Yanti Susilowati', active: true },
@@ -1019,6 +1040,21 @@
         }));
       }
 
+      let requireBuyerLogin = true;
+      let firebaseApiKey = 'AIzaSyCjQrqR-CkzRCAHPFWD9ZRFz09bfQ8hiAA';
+      try {
+        const savedReq = localStorage.getItem('wmy_require_buyer_login');
+        if (savedReq === 'false') requireBuyerLogin = false;
+        const savedKey = localStorage.getItem('wmy_firebase_apikey');
+        if (savedKey) firebaseApiKey = savedKey;
+      } catch (e) {}
+
+      function applyRequireBuyerLoginUI(val) {
+        requireBuyerLogin = val !== false;
+        const sw = document.getElementById('require-buyer-login-switch');
+        if (sw) sw.classList.toggle('on', requireBuyerLogin);
+      }
+
       function applyStoreOpenUI(isOpen) {
         const sw = document.getElementById('web-store-switch');
         const b = document.getElementById('sidebar-store-badge');
@@ -1031,7 +1067,7 @@
 
       function applyRemoteData(data) {
         if (!data || typeof data !== 'object') return;
-        if (Array.isArray(data.menus) && data.menus.length > 0) {
+        if (Array.isArray(data.menus)) {
           const qtyMap = {};
           menus.forEach((m) => { qtyMap[m.id] = m.qty || 0; });
           const mapped = data.menus.map((m) => ({
@@ -1045,16 +1081,22 @@
             qty: qtyMap[m.id] || 0
           }));
           menus.splice(0, menus.length, ...mapped);
+        } else {
+          menus.splice(0, menus.length);
         }
         if (Array.isArray(data.orders)) {
           orders.splice(0, orders.length, ...data.orders);
           try { localStorage.setItem('wmy_orders', JSON.stringify(orders)); } catch (e) {}
-          let maxNum = 48;
+          let maxNum = 0;
           orders.forEach((o) => {
             const match = String(o.id || '').match(/(\d+)$/);
             if (match) maxNum = Math.max(maxNum, parseInt(match[1], 10));
           });
           nextOrderNum = maxNum + 1;
+        } else {
+          orders.splice(0, orders.length);
+          try { localStorage.setItem('wmy_orders', '[]'); } catch (e) {}
+          nextOrderNum = 1;
         }
         if (Array.isArray(data.banks) && data.banks.length > 0) {
           bankAccounts = data.banks;
@@ -1064,6 +1106,16 @@
           if (typeof data.settings.storeOpen === 'boolean') {
             applyStoreOpenUI(data.settings.storeOpen);
           }
+          if (typeof data.settings.requireBuyerLogin === 'boolean') {
+            applyRequireBuyerLoginUI(data.settings.requireBuyerLogin);
+            try { localStorage.setItem('wmy_require_buyer_login', String(requireBuyerLogin)); } catch (e) {}
+          }
+          if (typeof data.settings.firebaseApiKey === 'string' && data.settings.firebaseApiKey.trim()) {
+            firebaseApiKey = data.settings.firebaseApiKey.trim();
+            const keyInput = document.getElementById('firebase-apikey-input');
+            if (keyInput) keyInput.value = firebaseApiKey;
+            try { localStorage.setItem('wmy_firebase_apikey', firebaseApiKey); } catch (e) {}
+          }
           if (data.settings.kasirWa) {
             kasirWa = data.settings.kasirWa;
             document.getElementById('kasir-wa-input').value = kasirWa;
@@ -1072,6 +1124,14 @@
           if (data.settings.kasirPin) {
             kasirPin = data.settings.kasirPin;
             try { localStorage.setItem('wmy_kasir_pin', kasirPin); } catch (e) {}
+          }
+          if (data.settings.storeAddress) {
+            storeAddress = data.settings.storeAddress;
+            document.getElementById('kasir-address-input').value = storeAddress;
+            if (orderMode === 'antar') {
+              document.getElementById('checkout-dest-desc').textContent = storeAddress;
+            }
+            try { localStorage.setItem('wmy_store_address', storeAddress); } catch (e) {}
           }
         }
       }
@@ -1112,7 +1172,14 @@
         const isOpen = document.getElementById('web-store-switch').classList.contains('on');
         setSyncStatus('Menyimpan pengaturan...', 'sync');
         try {
-          await fbPut('/warung/settings', { storeOpen: isOpen, kasirWa, kasirPin });
+          await fbPut('/warung/settings', {
+            storeOpen: isOpen,
+            requireBuyerLogin,
+            firebaseApiKey,
+            kasirWa,
+            kasirPin,
+            storeAddress
+          });
           setSyncStatus('Tersinkron ke Cloud', 'ok');
         } catch (e) {
           setSyncStatus('Mode Lokal (Offline)', 'err');
@@ -1128,7 +1195,7 @@
               menus: serializeMenus(),
               orders,
               banks: bankAccounts,
-              settings: { storeOpen: true, kasirWa, kasirPin }
+              settings: { storeOpen: true, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress }
             });
             setSyncStatus('Tersinkron ke Cloud', 'ok');
             return;
@@ -1153,15 +1220,19 @@
       let selectedBank = (bankAccounts.find((b) => b.active) || bankAccounts[0]).bank;
       let orderMode = 'antar';
       let historyFilter = 'semua';
-      let nextOrderNum = 49;
+      let nextOrderNum = 1;
       const formatRp = (val) => 'Rp ' + val.toLocaleString('id-ID');
+      const formatOrderCode = (n) => '#WMY-' + String(n).padStart(3, '0');
 
       function renderMenuGrid() {
         const grid = document.getElementById('web-menu-grid');
         grid.innerHTML = '';
-        menus
-          .filter((m) => (activeCategory === 'semua' || m.cat === activeCategory) && m.name.toLowerCase().includes(searchQuery))
-          .forEach((m) => {
+        const filtered = menus.filter((m) => (activeCategory === 'semua' || m.cat === activeCategory) && m.name.toLowerCase().includes(searchQuery));
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1 / -1; text-align:center; padding:24px;"><p class="muted">Belum ada menu tersedia. Pemilik dapat menambahkan menu melalui Halaman Kasir.</p></div>';
+          return;
+        }
+        filtered.forEach((m) => {
             const card = document.createElement('article');
             card.className = 'menu-card';
             card.innerHTML = `
@@ -1220,7 +1291,7 @@
             box.appendChild(row);
           });
         }
-        document.getElementById('cart-subtitle').textContent = totalQty + ' item dipilih • Pesanan #WMY-0' + nextOrderNum;
+        document.getElementById('cart-subtitle').textContent = totalQty + ' item dipilih • Pesanan ' + formatOrderCode(nextOrderNum);
         document.getElementById('web-cart-total').textContent = formatRp(totalPrice);
       }
 
@@ -1228,7 +1299,19 @@
         const grid = document.getElementById('web-orders-grid');
         grid.innerHTML = '';
         document.getElementById('pending-count-pill').textContent = orders.filter((o) => o.status === 'menunggu').length;
-        orders.filter((o) => historyFilter === 'semua' || o.status === historyFilter).forEach((o) => {
+        const lunasOrders = orders.filter((o) => o.status === 'lunas');
+        const omzetTotal = lunasOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+        const tunaiCount = orders.filter((o) => String(o.bank || '').toLowerCase().includes('tunai')).length;
+        const transferCount = orders.length - tunaiCount;
+        document.getElementById('omzet-total').textContent = formatRp(omzetTotal);
+        document.getElementById('omzet-summary').textContent = `${orders.length} transaksi • ${transferCount} Transfer • ${tunaiCount} Tunai`;
+
+        const filtered = orders.filter((o) => historyFilter === 'semua' || o.status === historyFilter);
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1 / -1; text-align:center; padding:24px;"><p class="muted">Belum ada transaksi. Pesanan baru akan muncul di sini.</p></div>';
+          return;
+        }
+        filtered.forEach((o) => {
           const isPending = o.status === 'menunggu';
           const card = document.createElement('article');
           card.className = 'order-card' + (isPending ? ' pending' : '');
@@ -1259,12 +1342,16 @@
       function renderManageList() {
         const list = document.getElementById('web-manage-list');
         list.innerHTML = '';
+        if (menus.length === 0) {
+          list.innerHTML = '<div class="card" style="text-align:center; padding:20px;"><p class="muted">Daftar menu masih kosong. Isi formulir di samping untuk menambahkan menu.</p></div>';
+          return;
+        }
         menus.forEach((m) => {
           const row = document.createElement('div');
           row.className = 'card';
-          row.style.cssText = 'padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;';
+          row.style.cssText = 'padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;';
           row.innerHTML = `
-            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
               <div style="width:44px; height:44px; border-radius:10px; background:var(--soft); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;">
                 ${m.photo ? `<img src="${m.photo}" alt="${m.name}" style="width:100%; height:100%; object-fit:cover;">` : m.icon}
               </div>
@@ -1273,9 +1360,28 @@
                 <div class="muted nums">${formatRp(m.price)} • ${m.cat}</div>
               </div>
             </div>
-            <button type="button" data-mid="${m.id}" class="manage-stock-btn switch ${m.stock ? 'on' : ''}"><span class="switch-knob"></span></button>
+            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <button type="button" data-mid="${m.id}" class="edit-menu-btn btn-chip" style="padding:5px 10px; font-size:12px;">Ubah</button>
+              <button type="button" data-mid="${m.id}" class="delete-menu-btn btn-chip" style="padding:5px 10px; font-size:12px; color:var(--err-text);">Hapus</button>
+              <button type="button" data-mid="${m.id}" class="manage-stock-btn switch ${m.stock ? 'on' : ''}" aria-label="Status stok ${m.name}"><span class="switch-knob"></span></button>
+            </div>
           `;
           list.appendChild(row);
+        });
+        list.querySelectorAll('.edit-menu-btn').forEach((btn) => {
+          btn.addEventListener('click', () => startEditMenu(btn.dataset.mid));
+        });
+        list.querySelectorAll('.delete-menu-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = menus.findIndex((x) => x.id === btn.dataset.mid);
+            if (idx === -1) return;
+            if (editingMenuId === btn.dataset.mid) resetMenuFormMode();
+            menus.splice(idx, 1);
+            renderManageList();
+            renderMenuGrid();
+            renderCart();
+            saveMenusToCloud();
+          });
         });
         list.querySelectorAll('.manage-stock-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1381,7 +1487,7 @@
             document.getElementById('checkout-dest-desc').textContent = 'Diantar pelayan ke meja';
           } else {
             document.getElementById('checkout-dest-title').textContent = document.getElementById('modal-buyer-name').value + ' • Rumah';
-            document.getElementById('checkout-dest-desc').textContent = document.getElementById('modal-buyer-addr').value;
+            document.getElementById('checkout-dest-desc').textContent = storeAddress;
           }
         });
       });
@@ -1515,27 +1621,102 @@
       }
 
       let kasirWa = '081234567890';
+      let storeAddress = 'Jl. Melati No. 14, RT 03/02';
       try {
         const savedWa = localStorage.getItem('wmy_kasir_wa');
         if (savedWa) kasirWa = savedWa;
+        const savedAddr = localStorage.getItem('wmy_store_address');
+        if (savedAddr) storeAddress = savedAddr;
         const savedOrders = JSON.parse(localStorage.getItem('wmy_orders') || 'null');
         if (Array.isArray(savedOrders) && savedOrders.length > 0) {
           orders.splice(0, orders.length, ...savedOrders);
         }
       } catch (e) {}
       document.getElementById('kasir-wa-input').value = kasirWa;
+      document.getElementById('kasir-address-input').value = storeAddress;
+      document.getElementById('checkout-dest-desc').textContent = storeAddress;
+      if (document.getElementById('firebase-apikey-input')) {
+        document.getElementById('firebase-apikey-input').value = firebaseApiKey;
+      }
+      applyRequireBuyerLoginUI(requireBuyerLogin);
+
+      let buyerUser = { name: '', email: '', loggedIn: false, provider: '' };
+      let pendingCheckoutAfterLogin = false;
+      try {
+        const savedBuyer = JSON.parse(localStorage.getItem('wmy_buyer_user') || 'null');
+        if (savedBuyer && savedBuyer.loggedIn && savedBuyer.name) {
+          buyerUser = savedBuyer;
+        }
+      } catch (e) {}
+
+      function applyBuyerUserUI() {
+        const signedBox = document.getElementById('buyer-signed-in-box');
+        const signedName = document.getElementById('buyer-signed-in-name');
+        const signedEmail = document.getElementById('buyer-signed-in-email');
+        const nameInput = document.getElementById('modal-buyer-name');
+        const senderInput = document.getElementById('web-sender-name');
+        const destTitle = document.getElementById('checkout-dest-title');
+        const openAuthBtn = document.getElementById('open-auth-btn');
+
+        if (buyerUser.loggedIn && buyerUser.name) {
+          if (signedBox) signedBox.hidden = false;
+          if (signedName) signedName.textContent = buyerUser.name;
+          if (signedEmail) signedEmail.textContent = buyerUser.email || 'Akun Pembeli Aktif';
+          if (nameInput && !nameInput.value) nameInput.value = buyerUser.name;
+          if (senderInput && !senderInput.value) senderInput.value = buyerUser.name;
+          if (destTitle) destTitle.textContent = buyerUser.name + ' • Rumah';
+          if (!isCashierUnlocked) {
+            document.getElementById('active-user-name').textContent = buyerUser.name;
+            document.getElementById('active-user-role').textContent = buyerUser.email ? buyerUser.email : 'Pembeli Terverifikasi';
+            document.getElementById('active-user-avatar').textContent = buyerUser.name.slice(0, 2).toUpperCase();
+            if (openAuthBtn) openAuthBtn.textContent = 'Akun';
+          }
+        } else {
+          if (signedBox) signedBox.hidden = true;
+          if (destTitle) destTitle.textContent = 'Pembeli • Rumah';
+          if (!isCashierUnlocked) {
+            document.getElementById('active-user-name').textContent = 'Belum Masuk';
+            document.getElementById('active-user-role').textContent = 'Login Google Pembeli';
+            document.getElementById('active-user-avatar').textContent = '?';
+            if (openAuthBtn) openAuthBtn.textContent = 'Masuk';
+          }
+        }
+      }
+      applyBuyerUserUI();
+
+      function showBuyerNotice(msg, isErr) {
+        const box = document.getElementById('buyer-login-notice');
+        if (!box) return;
+        if (!msg) {
+          box.hidden = true;
+          box.textContent = '';
+          return;
+        }
+        box.textContent = msg;
+        box.style.background = isErr ? '#FDECEC' : 'var(--primary-container)';
+        box.style.color = isErr ? 'var(--err-text)' : 'var(--on-primary-container)';
+        box.hidden = false;
+      }
 
       document.getElementById('web-confirm-tf-btn').addEventListener('click', () => {
         const activeItems = menus.filter((m) => m.qty > 0);
         if (activeItems.length === 0) return;
+        if (requireBuyerLogin && !buyerUser.loggedIn) {
+          pendingCheckoutAfterLogin = true;
+          setAuthTab('pembeli');
+          showBuyerNotice('Silakan masuk dengan Google terlebih dahulu sebelum memesan.', false);
+          authModal.hidden = false;
+          return;
+        }
         const total = activeItems.reduce((a, m) => a + m.qty * m.price, 0);
-        const sender = (document.getElementById('web-sender-name').value || 'Pembeli').trim();
-        const buyerAddr = (document.getElementById('modal-buyer-addr').value || '').trim();
-        const code = '#WMY-0' + nextOrderNum;
+        const sender = (document.getElementById('web-sender-name').value || buyerUser.name || 'Pembeli').trim();
+        const buyerAddr = storeAddress;
+        const code = formatOrderCode(nextOrderNum);
         const destLabel = (orderMode === 'meja' ? 'Meja 04 • ' : 'Pesan Antar • ') + sender;
         orders.unshift({
           id: code, time: 'Baru saja',
           dest: destLabel,
+          buyerEmail: buyerUser.email || '',
           items: activeItems.map((m) => `${m.qty}x ${m.name}`).join(', '),
           total, status: 'lunas', bank: 'Lunas • ' + selectedBank
         });
@@ -1577,6 +1758,15 @@
         });
       });
 
+      document.getElementById('reset-orders-btn').addEventListener('click', () => {
+        orders.splice(0, orders.length);
+        nextOrderNum = 1;
+        renderOrders();
+        renderCart();
+        saveOrdersToCloud();
+      });
+
+      let editingMenuId = null;
       let pendingMenuPhoto = '';
       const photoInput = document.getElementById('manage-menu-photo');
       const photoDrop = document.getElementById('manage-photo-drop');
@@ -1584,6 +1774,10 @@
       const photoLabel = document.getElementById('manage-photo-label');
       const clearPhotoBtn = document.getElementById('clear-photo-btn');
       const defaultPhotoIcon = photoThumb.innerHTML;
+      const menuFormTitle = document.getElementById('menu-form-title');
+      const menuFormSubtitle = document.getElementById('menu-form-subtitle');
+      const menuSubmitBtn = document.getElementById('menu-submit-btn');
+      const cancelEditMenuBtn = document.getElementById('cancel-edit-menu-btn');
 
       function resetMenuPhoto() {
         pendingMenuPhoto = '';
@@ -1592,6 +1786,52 @@
         photoLabel.textContent = 'Pilih Foto Makanan';
         clearPhotoBtn.hidden = true;
       }
+
+      function resetMenuFormMode() {
+        editingMenuId = null;
+        document.getElementById('manage-menu-name').value = '';
+        document.getElementById('manage-menu-price').value = '';
+        document.getElementById('manage-menu-cat').value = 'Lauk Pauk';
+        resetMenuPhoto();
+        menuFormTitle.textContent = 'Tambah Menu Baru';
+        menuFormSubtitle.textContent = 'Menu baru otomatis muncul di katalog kasir.';
+        menuSubmitBtn.textContent = 'Simpan Menu Baru';
+        cancelEditMenuBtn.hidden = true;
+      }
+
+      function startEditMenu(mid) {
+        const m = menus.find((x) => x.id === mid);
+        if (!m) return;
+        editingMenuId = m.id;
+        document.getElementById('manage-menu-name').value = m.name;
+        document.getElementById('manage-menu-price').value = m.price;
+        document.getElementById('manage-menu-cat').value = m.cat || 'Lauk Pauk';
+        if (m.photo) {
+          pendingMenuPhoto = m.photo;
+          photoThumb.innerHTML = `<img src="${m.photo}" alt="Preview" style="width:100%; height:100%; object-fit:cover;">`;
+          photoLabel.textContent = 'Foto menu saat ini';
+          clearPhotoBtn.hidden = false;
+        } else {
+          resetMenuPhoto();
+        }
+        menuFormTitle.textContent = 'Ubah Data Menu';
+        menuFormSubtitle.textContent = 'Perbarui nama, harga, kategori, atau foto lalu simpan.';
+        menuSubmitBtn.textContent = 'Simpan Perubahan';
+        cancelEditMenuBtn.hidden = false;
+        document.getElementById('menu-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      cancelEditMenuBtn.addEventListener('click', resetMenuFormMode);
+
+      document.getElementById('clear-all-menus-btn').addEventListener('click', () => {
+        if (menus.length === 0) return;
+        resetMenuFormMode();
+        menus.splice(0, menus.length);
+        renderManageList();
+        renderMenuGrid();
+        renderCart();
+        saveMenusToCloud();
+      });
 
       photoDrop.addEventListener('click', (e) => {
         if (e.target === clearPhotoBtn) return;
@@ -1621,21 +1861,31 @@
         const price = Number(document.getElementById('manage-menu-price').value);
         const cat = document.getElementById('manage-menu-cat').value;
         if (!name || !price) return;
-        menus.unshift({
-          id: 'm-' + Date.now(),
-          name,
-          price,
-          cat,
-          stock: true,
-          photo: pendingMenuPhoto,
-          icon: cat === 'Minuman' ? dishSvg.drink : dishSvg.plate,
-          qty: 0
-        });
-        document.getElementById('manage-menu-name').value = '';
-        document.getElementById('manage-menu-price').value = '';
-        resetMenuPhoto();
+        if (editingMenuId) {
+          const target = menus.find((x) => x.id === editingMenuId);
+          if (target) {
+            target.name = name;
+            target.price = price;
+            target.cat = cat;
+            target.photo = pendingMenuPhoto;
+            target.icon = cat === 'Minuman' ? dishSvg.drink : dishSvg.plate;
+          }
+        } else {
+          menus.unshift({
+            id: 'm-' + Date.now(),
+            name,
+            price,
+            cat,
+            stock: true,
+            photo: pendingMenuPhoto,
+            icon: cat === 'Minuman' ? dishSvg.drink : dishSvg.plate,
+            qty: 0
+          });
+        }
+        resetMenuFormMode();
         renderManageList();
         renderMenuGrid();
+        renderCart();
         saveMenusToCloud();
       });
 
@@ -1646,8 +1896,11 @@
         saveSettingsToCloud();
       });
 
-      document.querySelectorAll('.simple-switch').forEach((sw) => {
-        sw.addEventListener('click', () => sw.classList.toggle('on'));
+      document.getElementById('require-buyer-login-switch').addEventListener('click', function () {
+        this.classList.toggle('on');
+        requireBuyerLogin = this.classList.contains('on');
+        try { localStorage.setItem('wmy_require_buyer_login', String(requireBuyerLogin)); } catch (e) {}
+        saveSettingsToCloud();
       });
 
       document.getElementById('update-wa-btn').addEventListener('click', () => {
@@ -1689,18 +1942,52 @@
         setTimeout(() => { msg.hidden = true; }, 3000);
       });
 
+      document.getElementById('update-apikey-btn').addEventListener('click', () => {
+        const keyInput = document.getElementById('firebase-apikey-input');
+        const val = (keyInput.value || '').trim();
+        const msg = document.getElementById('apikey-update-msg');
+        firebaseApiKey = val;
+        try { localStorage.setItem('wmy_firebase_apikey', firebaseApiKey); } catch (e) {}
+        saveSettingsToCloud();
+        msg.textContent = val ? 'Firebase Web API Key berhasil disimpan!' : 'Web API Key dikosongkan.';
+        msg.style.color = 'var(--primary)';
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 3000);
+      });
+
+      document.getElementById('update-address-btn').addEventListener('click', () => {
+        const addrInput = document.getElementById('kasir-address-input');
+        const val = (addrInput.value || '').trim();
+        const msg = document.getElementById('address-update-msg');
+        if (!val) {
+          msg.textContent = 'Lokasi rumah tidak boleh kosong.';
+          msg.style.color = 'var(--err-text)';
+          msg.hidden = false;
+          return;
+        }
+        storeAddress = val;
+        try { localStorage.setItem('wmy_store_address', storeAddress); } catch (e) {}
+        if (orderMode === 'antar') {
+          document.getElementById('checkout-dest-desc').textContent = storeAddress;
+        }
+        saveSettingsToCloud();
+        msg.textContent = 'Lokasi rumah berhasil disimpan!';
+        msg.style.color = 'var(--primary)';
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 3000);
+      });
+
       document.getElementById('open-auth-btn').addEventListener('click', () => {
         pendingKasirView = null;
-        setAuthTab('pembeli');
-        authModal.hidden = false;
-      });
-      document.getElementById('edit-buyer-btn').addEventListener('click', () => {
-        pendingKasirView = null;
+        pendingCheckoutAfterLogin = false;
+        showBuyerNotice('');
         setAuthTab('pembeli');
         authModal.hidden = false;
       });
       document.getElementById('close-auth-modal').addEventListener('click', () => {
         pendingKasirView = null;
+        pendingCheckoutAfterLogin = false;
+        showBuyerNotice('');
         authModal.hidden = true;
       });
 
@@ -1708,19 +1995,123 @@
         tab.addEventListener('click', () => setAuthTab(tab.dataset.auth));
       });
 
-      document.getElementById('save-buyer-btn').addEventListener('click', () => {
-        const n = document.getElementById('modal-buyer-name').value || 'Siti Rahma';
-        const a = document.getElementById('modal-buyer-addr').value || 'Jl. Melati No. 14';
+      function loadExternalScript(src) {
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+          if (existing) {
+            if (existing.dataset.loaded === '1') return resolve();
+            existing.addEventListener('load', () => resolve(), { once: true });
+            existing.addEventListener('error', () => reject(new Error('Gagal memuat ' + src)), { once: true });
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+          s.onerror = () => reject(new Error('Gagal memuat ' + src));
+          document.head.appendChild(s);
+        });
+      }
+
+      async function ensureFirebaseAuth() {
+        await loadExternalScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+        await loadExternalScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+        if (!window.firebase) throw new Error('Firebase Auth SDK tidak tersedia');
+        if (!window.firebase.apps || window.firebase.apps.length === 0) {
+          window.firebase.initializeApp({
+            apiKey: firebaseApiKey,
+            authDomain: 'warung-saya-a9168.firebaseapp.com',
+            projectId: 'warung-saya-a9168'
+          });
+        }
+        return window.firebase.auth();
+      }
+
+      function completeBuyerLogin(userObj) {
+        buyerUser = {
+          name: userObj.name,
+          email: userObj.email || '',
+          loggedIn: true,
+          provider: userObj.provider || 'manual'
+        };
+        try { localStorage.setItem('wmy_buyer_user', JSON.stringify(buyerUser)); } catch (e) {}
         isCashierUnlocked = false;
         updateLockUI();
         switchView('katalog');
-        document.getElementById('active-user-name').textContent = n;
-        document.getElementById('active-user-role').textContent = 'Mode Pembeli';
-        document.getElementById('active-user-avatar').textContent = n.slice(0, 2).toUpperCase();
-        document.getElementById('checkout-dest-title').textContent = n + ' • Rumah';
-        document.getElementById('checkout-dest-desc').textContent = a;
-        document.getElementById('web-sender-name').value = n;
+        document.getElementById('modal-buyer-name').value = buyerUser.name;
+        document.getElementById('web-sender-name').value = buyerUser.name;
+        applyBuyerUserUI();
+        showBuyerNotice('');
         authModal.hidden = true;
+        if (pendingCheckoutAfterLogin) {
+          pendingCheckoutAfterLogin = false;
+          document.getElementById('web-confirm-tf-btn').click();
+        }
+      }
+
+      document.getElementById('google-signin-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('google-signin-btn');
+        const label = btn.querySelector('span');
+        const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+        if (!isHttp) {
+          showBuyerNotice('Popup Google membutuhkan akses web (HTTPS). Silakan isi Nama Penerima di bawah lalu ketuk Simpan untuk lanjut.', false);
+          document.getElementById('modal-buyer-name').focus();
+          return;
+        }
+        if (!firebaseApiKey) {
+          showBuyerNotice('Web API Key Firebase belum diisi di Pengaturan Toko (Kasir). Isi Nama Penerima di bawah lalu ketuk Simpan untuk lanjut.', false);
+          document.getElementById('modal-buyer-name').focus();
+          return;
+        }
+        const prevText = label ? label.textContent : '';
+        btn.disabled = true;
+        if (label) label.textContent = 'Membuka Google...';
+        try {
+          const auth = await ensureFirebaseAuth();
+          const provider = new window.firebase.auth.GoogleAuthProvider();
+          const result = await auth.signInWithPopup(provider);
+          const u = result && result.user;
+          if (!u) throw new Error('Akun Google tidak terbaca.');
+          completeBuyerLogin({
+            name: u.displayName || (u.email ? u.email.split('@')[0] : 'Pembeli Google'),
+            email: u.email || '',
+            provider: 'google'
+          });
+        } catch (err) {
+          const msg = err && err.message ? err.message : 'Gagal masuk dengan Google.';
+          showBuyerNotice('Login Google gagal: ' + msg + ' Anda tetap bisa mengisi Nama Penerima di bawah.', true);
+        } finally {
+          btn.disabled = false;
+          if (label && prevText) label.textContent = prevText;
+        }
+      });
+
+      document.getElementById('logout-buyer-btn').addEventListener('click', async () => {
+        try {
+          if (window.firebase && window.firebase.apps && window.firebase.apps.length > 0 && window.firebase.auth) {
+            await window.firebase.auth().signOut();
+          }
+        } catch (e) {}
+        buyerUser = { name: '', email: '', loggedIn: false, provider: '' };
+        try { localStorage.removeItem('wmy_buyer_user'); } catch (e) {}
+        document.getElementById('modal-buyer-name').value = '';
+        document.getElementById('web-sender-name').value = '';
+        applyBuyerUserUI();
+        showBuyerNotice('Anda telah keluar dari akun pembeli.', false);
+      });
+
+      document.getElementById('save-buyer-btn').addEventListener('click', () => {
+        const n = (document.getElementById('modal-buyer-name').value || '').trim();
+        if (!n) {
+          showBuyerNotice('Masukkan nama penerima terlebih dahulu.', true);
+          document.getElementById('modal-buyer-name').focus();
+          return;
+        }
+        completeBuyerLogin({
+          name: n,
+          email: buyerUser.email || '',
+          provider: buyerUser.provider || 'manual'
+        });
       });
 
       function attemptKasirUnlock() {
@@ -1754,10 +2145,7 @@
         isCashierUnlocked = false;
         updateLockUI();
         switchView('katalog');
-        const bName = document.getElementById('modal-buyer-name').value || 'Siti Rahma';
-        document.getElementById('active-user-name').textContent = bName;
-        document.getElementById('active-user-role').textContent = 'Mode Pembeli';
-        document.getElementById('active-user-avatar').textContent = bName.slice(0, 2).toUpperCase();
+        applyBuyerUserUI();
       });
 
       renderMenuGrid();
