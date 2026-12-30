@@ -752,14 +752,23 @@
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
             <span id="checkout-rek-owner" class="muted" style="font-weight:600;">Rekening Tujuan (a.n. Yanti Susilowati)</span>
             <div id="checkout-bank-grid" class="bank-grid"></div>
-            <div class="rek-box">
+            <div id="checkout-rek-box" class="rek-box">
               <span id="selected-rek-number" class="mono" style="font-size:14px; font-weight:600;">7340 8821 90</span>
               <button id="copy-rek-btn" type="button" class="link-btn">Salin Rekening</button>
+            </div>
+            <div id="checkout-ewallet-box" hidden style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:12px; background:var(--soft); border:1px solid var(--border);">
+              <div id="checkout-ewallet-hint" class="muted" style="font-size:12px; line-height:1.45;">Salin nomor di atas, lalu buka aplikasi untuk transfer sesuai total tagihan.</div>
+              <a id="checkout-ewallet-link" href="#" target="_blank" rel="noopener" class="btn-secondary" style="padding:8px 12px; font-size:13px; text-decoration:none; justify-content:center;">Buka Aplikasi DANA</a>
+            </div>
+            <div id="checkout-qris-box" hidden style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px; border-radius:12px; background:#fff; border:1px solid var(--border); text-align:center;">
+              <img id="checkout-qris-img" src alt="QRIS Warung Mbak Yanti" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;">
+              <div id="checkout-qris-empty" class="muted" style="font-size:12px; line-height:1.45;">QRIS belum diupload kasir. Silakan pilih DANA, GoPay, atau Transfer Bank.</div>
+              <div id="checkout-qris-hint" class="muted" style="font-size:12px; line-height:1.45; display:none;">Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.</div>
             </div>
           </div>
 
           <div class="field">
-            <label for="web-sender-name">Nama Pengirim Transfer</label>
+            <label for="web-sender-name">Nama Pengirim / Pembeli</label>
             <input id="web-sender-name" class="input" type="text" placeholder="Contoh: Budi Santoso">
           </div>
 
@@ -770,7 +779,7 @@
             </div>
             <button id="web-confirm-tf-btn" type="button" class="btn-tonal">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
-              <span>Konfirmasi Sudah Transfer</span>
+              <span id="web-confirm-tf-label">Konfirmasi Sudah Transfer</span>
             </button>
           </div>
         </aside>
@@ -937,6 +946,17 @@
             <button type="submit" class="btn-primary">Simpan Rekening Kasir</button>
             <div id="bank-add-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Rekening berhasil ditambahkan!</div>
           </form>
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:13px; font-weight:700; color:var(--text);">Gambar QRIS Warung (Opsional)</div>
+            <p class="muted" style="font-size:12px;">Upload foto/screenshot QRIS agar pembeli bisa langsung scan saat memilih metode QRIS.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <input id="qris-image-input" type="file" accept="image/*" style="font-size:12px; max-width:100%;">
+              <button id="clear-qris-btn" type="button" class="btn-chip" hidden style="color:var(--err-text);">Hapus QRIS</button>
+            </div>
+            <div id="qris-preview-box" hidden style="padding:10px; border-radius:12px; background:var(--soft); border:1px solid var(--border); text-align:center;">
+              <img id="qris-preview-img" src alt="Preview QRIS" style="max-width:160px; border-radius:8px; border:1px solid var(--border);">
+            </div>
+          </div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
@@ -1049,6 +1069,9 @@
       const orders = [];
 
       const defaultBankAccounts = [
+        { id: 'dana', bank: 'DANA', number: '0812 3456 7890', owner: 'Yanti Susilowati', active: true },
+        { id: 'gopay', bank: 'GoPay', number: '0812 3456 7890', owner: 'Yanti Susilowati', active: true },
+        { id: 'qris', bank: 'QRIS', number: 'Scan QRIS Warung Mbak Yanti', owner: 'Yanti Susilowati', active: true },
         { id: 'bca', bank: 'BCA', number: '7340 8821 90', owner: 'Yanti Susilowati', active: true },
         { id: 'bri', bank: 'BRI', number: '0382 0104 8812 503', owner: 'Yanti Susilowati', active: true },
         { id: 'mandiri', bank: 'Mandiri', number: '1370 0094 2188 4', owner: 'Yanti Susilowati', active: true }
@@ -1058,6 +1081,20 @@
         const savedBanks = JSON.parse(localStorage.getItem('wmy_bank_accounts') || 'null');
         if (Array.isArray(savedBanks) && savedBanks.length > 0) bankAccounts = savedBanks;
       } catch (e) {}
+      let qrisImage = '';
+      try { qrisImage = localStorage.getItem('wmy_qris_image') || ''; } catch (e) {}
+      function ensureDefaultEwalletsOnce() {
+        try {
+          if (localStorage.getItem('wmy_ewallet_seeded_v1')) return;
+          const existingNames = new Set(bankAccounts.map((b) => String(b.bank || '').toLowerCase()));
+          const toAdd = defaultBankAccounts.filter((d) => !existingNames.has(d.bank.toLowerCase()));
+          if (toAdd.length > 0) {
+            bankAccounts = [...toAdd.map((b) => ({ ...b })), ...bankAccounts];
+          }
+          localStorage.setItem('wmy_ewallet_seeded_v1', '1');
+        } catch (e) {}
+      }
+      ensureDefaultEwalletsOnce();
 
       const FIREBASE_DB_URL = 'https://warung-saya-a9168-default-rtdb.asia-southeast1.firebasedatabase.app';
       const syncStatusEl = document.getElementById('fb-sync-status');
@@ -1205,6 +1242,11 @@
             try { localStorage.setItem('wmy_store_map_url', storeMapUrl); } catch (e) {}
             if (typeof updateMapLinksUI === 'function') updateMapLinksUI();
           }
+          if (typeof data.settings.qrisImage === 'string') {
+            qrisImage = data.settings.qrisImage;
+            try { localStorage.setItem('wmy_qris_image', qrisImage); } catch (e) {}
+            if (typeof renderQrisSettingsUI === 'function') renderQrisSettingsUI();
+          }
         }
       }
 
@@ -1251,7 +1293,8 @@
             kasirWa,
             kasirPin,
             storeAddress,
-            storeMapUrl
+            storeMapUrl,
+            qrisImage
           });
           setSyncStatus('Tersinkron ke Cloud', 'ok');
         } catch (e) {
@@ -1268,7 +1311,7 @@
               menus: serializeMenus(),
               orders,
               banks: bankAccounts,
-              settings: { storeOpen: true, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress, storeMapUrl }
+              settings: { storeOpen: true, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress, storeMapUrl, qrisImage }
             });
             setSyncStatus('Tersinkron ke Cloud', 'ok');
             return;
@@ -1594,20 +1637,78 @@
         const grid = document.getElementById('checkout-bank-grid');
         const ownerEl = document.getElementById('checkout-rek-owner');
         const numEl = document.getElementById('selected-rek-number');
+        const rekBox = document.getElementById('checkout-rek-box');
+        const copyBtn = document.getElementById('copy-rek-btn');
+        const ewalletBox = document.getElementById('checkout-ewallet-box');
+        const ewalletHint = document.getElementById('checkout-ewallet-hint');
+        const ewalletLink = document.getElementById('checkout-ewallet-link');
+        const qrisBox = document.getElementById('checkout-qris-box');
+        const qrisImg = document.getElementById('checkout-qris-img');
+        const qrisEmpty = document.getElementById('checkout-qris-empty');
+        const qrisHint = document.getElementById('checkout-qris-hint');
+        const ctaLabel = document.getElementById('web-confirm-tf-label');
+
         const activeBanks = bankAccounts.filter((b) => b.active);
         grid.innerHTML = '';
         if (activeBanks.length === 0) {
           selectedBank = 'Tunai';
-          ownerEl.textContent = 'Rekening Tujuan';
+          ownerEl.textContent = 'Metode Pembayaran';
           numEl.textContent = 'Belum ada rekening aktif';
+          if (rekBox) rekBox.hidden = false;
+          if (ewalletBox) ewalletBox.hidden = true;
+          if (qrisBox) qrisBox.hidden = true;
           return;
         }
         if (!activeBanks.some((b) => b.bank === selectedBank)) {
           selectedBank = activeBanks[0].bank;
         }
         const current = activeBanks.find((b) => b.bank === selectedBank) || activeBanks[0];
-        ownerEl.textContent = 'Rekening Tujuan (a.n. ' + (current.owner || 'Yanti Susilowati') + ')';
+        const methodLower = String(current.bank || '').toLowerCase();
+        const isQris = methodLower.includes('qris');
+        const isDana = methodLower.includes('dana');
+        const isGopay = methodLower.includes('gopay');
+        const isEwallet = isDana || isGopay || methodLower.includes('ovo') || methodLower.includes('shopee') || methodLower.includes('linkaja');
+
+        ownerEl.textContent = (isQris ? 'Scan QRIS' : isEwallet ? 'Nomor ' + current.bank : 'Rekening Tujuan') + ' (a.n. ' + (current.owner || 'Yanti Susilowati') + ')';
         numEl.textContent = current.number;
+        if (copyBtn) copyBtn.textContent = isEwallet ? 'Salin Nomor' : 'Salin Rekening';
+
+        if (rekBox) rekBox.hidden = isQris;
+        if (qrisBox) {
+          qrisBox.hidden = !isQris;
+          if (isQris) {
+            if (qrisImage) {
+              qrisImg.src = qrisImage;
+              qrisImg.style.display = 'block';
+              qrisEmpty.style.display = 'none';
+              qrisHint.style.display = 'block';
+            } else {
+              qrisImg.style.display = 'none';
+              qrisEmpty.style.display = 'block';
+              qrisHint.style.display = 'none';
+            }
+          }
+        }
+        if (ewalletBox) {
+          ewalletBox.hidden = !isEwallet;
+          if (isEwallet) {
+            ewalletHint.textContent = 'Salin nomor ' + current.bank + ' di atas, lalu buka aplikasi ' + current.bank + ' untuk bayar sesuai total tagihan.';
+            if (isDana) {
+              ewalletLink.href = 'https://link.dana.id/';
+              ewalletLink.textContent = 'Buka Aplikasi DANA';
+              ewalletLink.style.display = 'inline-flex';
+            } else if (isGopay) {
+              ewalletLink.href = 'https://gopay.co.id/';
+              ewalletLink.textContent = 'Buka Aplikasi GoPay';
+              ewalletLink.style.display = 'inline-flex';
+            } else {
+              ewalletLink.style.display = 'none';
+            }
+          }
+        }
+        if (ctaLabel) {
+          ctaLabel.textContent = (isEwallet || isQris) ? ('Konfirmasi Sudah Bayar ' + current.bank) : 'Konfirmasi Sudah Transfer';
+        }
 
         activeBanks.forEach((b) => {
           const btn = document.createElement('button');
@@ -1619,6 +1720,66 @@
             renderCheckoutBanks();
           });
           grid.appendChild(btn);
+        });
+      }
+
+      function renderQrisSettingsUI() {
+        const previewBox = document.getElementById('qris-preview-box');
+        const previewImg = document.getElementById('qris-preview-img');
+        const clearBtn = document.getElementById('clear-qris-btn');
+        if (!previewBox || !previewImg || !clearBtn) return;
+        if (qrisImage) {
+          previewImg.src = qrisImage;
+          previewBox.hidden = false;
+          clearBtn.hidden = false;
+        } else {
+          previewImg.src = '';
+          previewBox.hidden = true;
+          clearBtn.hidden = true;
+        }
+      }
+      renderQrisSettingsUI();
+
+      const qrisInputEl = document.getElementById('qris-image-input');
+      if (qrisInputEl) {
+        qrisInputEl.addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 480;
+              const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              const w = Math.max(1, Math.round(img.width * scale));
+              const h = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              qrisImage = canvas.toDataURL('image/jpeg', 0.85);
+              try { localStorage.setItem('wmy_qris_image', qrisImage); } catch (err) {}
+              renderQrisSettingsUI();
+              renderCheckoutBanks();
+              saveSettingsToCloud();
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      const clearQrisBtn = document.getElementById('clear-qris-btn');
+      if (clearQrisBtn) {
+        clearQrisBtn.addEventListener('click', () => {
+          qrisImage = '';
+          if (qrisInputEl) qrisInputEl.value = '';
+          try { localStorage.removeItem('wmy_qris_image'); } catch (err) {}
+          renderQrisSettingsUI();
+          renderCheckoutBanks();
+          saveSettingsToCloud();
         });
       }
 
@@ -1699,8 +1860,9 @@
         const rekText = document.getElementById('selected-rek-number').textContent;
         try { if (navigator.clipboard) navigator.clipboard.writeText(rekText); } catch (e) {}
         const b = document.getElementById('copy-rek-btn');
+        const prevLabel = b.textContent === 'Tersalin!' ? 'Salin Rekening' : b.textContent;
         b.textContent = 'Tersalin!';
-        setTimeout(() => { b.textContent = 'Salin Rekening'; }, 1500);
+        setTimeout(() => { b.textContent = prevLabel; }, 1500);
       });
 
       function saveOrders() {
@@ -1928,6 +2090,9 @@
         const addrLine = orderMode === 'antar'
           ? ('Alamat Antar: ' + (buyerAddr || (effectiveMapUrl ? 'Sesuai titik GPS Maps' : 'Konfirmasi via WA')))
           : 'Tipe: Makan di Tempat';
+        const payLower = String(selectedBank || '').toLowerCase();
+        const isWalletOrQris = payLower.includes('dana') || payLower.includes('gopay') || payLower.includes('qris') || payLower.includes('ovo') || payLower.includes('shopee');
+        const payLabel = isWalletOrQris ? selectedBank : ('Transfer ' + selectedBank);
         const waLines = [
           '*PESANAN BARU - WARUNG MBAK YANTI*',
           'Kode: ' + code,
@@ -1939,13 +2104,13 @@
           ...activeItems.map((m) => `- ${m.qty}x ${m.name} (${formatRp(m.qty * m.price)})`),
           '',
           '*Total Tagihan:* ' + formatRp(total),
-          'Pembayaran: Transfer ' + selectedBank + ' (a.n. ' + sender + ')'
+          'Pembayaran: ' + payLabel + ' (a.n. ' + sender + ')'
         ];
         const waBtn = document.getElementById('send-wa-receipt-btn');
         waBtn.href = 'https://wa.me/' + normalizeWa(kasirWa) + '?text=' + encodeURIComponent(waLines.join('\n'));
 
         document.getElementById('receipt-total').textContent = formatRp(total);
-        document.getElementById('receipt-code').textContent = `${code} • Transfer ${selectedBank}`;
+        document.getElementById('receipt-code').textContent = `${code} • ${payLabel}`;
         document.getElementById('receipt-modal').hidden = false;
         renderOrders();
       });
