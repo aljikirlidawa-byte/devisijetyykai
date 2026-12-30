@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Warung Mbak Yanti — Web Kasir &amp; Transfer Bank</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="f060fee11d477561===
+  <style data-stitch-css-vh="3f2ff1ff2a96dd43===
     :root {
       --bg: #FAF6F1;
       --card: #FFFDF9;
@@ -61,9 +61,9 @@
     .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: var(--r-pill);
-      background: var(--secondary-container); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: var(--r-pill);
+      background: #F5E8CD; border: 1.5px solid var(--border); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
     }
     .brand-title { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 12px; color: var(--muted); }
@@ -171,6 +171,14 @@
     .menu-title { font-size: 15px; font-weight: 700; color: var(--text); }
     .menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
     .price { font-size: 17px; font-weight: 700; color: var(--primary); }
+    .price-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+    .price-old { font-size: 12px; font-weight: 600; color: #B91C1C; text-decoration: line-through; line-height: 1.2; }
+    .hemat-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--r-pill);
+      background: var(--primary); color: var(--on-primary);
+      font-size: 10px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+      margin-top: 2px;
+    }
     .stepper { display: inline-flex; align-items: center; gap: 8px; }
     .step-btn {
       width: 32px; height: 32px; border-radius: var(--r-pill);
@@ -352,9 +360,9 @@
     .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 40px; height: 40px; border-radius: var(--r-pill);
-      background: var(--secondary-container); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 46px; height: 46px; border-radius: var(--r-pill);
+      background: #F5E8CD; border: 1.5px solid var(--border); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
     }
     .brand-title { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 12px; color: var(--muted); }
@@ -462,6 +470,14 @@
     .menu-title { font-size: 15px; font-weight: 700; color: var(--text); }
     .menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
     .price { font-size: 17px; font-weight: 700; color: var(--primary); }
+    .price-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+    .price-old { font-size: 12px; font-weight: 600; color: #B91C1C; text-decoration: line-through; line-height: 1.2; }
+    .hemat-pill {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--r-pill);
+      background: var(--primary); color: var(--on-primary);
+      font-size: 10px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+      margin-top: 2px;
+    }
     .stepper { display: inline-flex; align-items: center; gap: 8px; }
     .step-btn {
       width: 32px; height: 32px; border-radius: var(--r-pill);
@@ -595,7 +611,7 @@
         <div class="brand-row">
           <div class="brand-left">
             <span class="brand-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"></path><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"></path><path d="M5 12v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"></path></svg>
+              <img src="data:image/jpeg;base64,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" alt="Logo Warung Mbak Yanti" style="width:100%; height:100%; object-fit:cover; display:block;">
             </span>
             <div style="min-width:0;">
               <div class="brand-title">Warung Mbak Yanti</div>
@@ -705,20 +721,29 @@
             <button type="button" class="seg-btn" data-mode="meja">Makan di Tempat</button>
           </div>
 
-          <div class="dest-box" style="flex-direction:column; align-items:stretch; gap:8px;">
+          <div class="dest-box" style="flex-direction:column; align-items:stretch; gap:10px;">
             <div class="dest-left">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F4423" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               <div style="min-width:0; flex:1;">
-                <div id="checkout-dest-title" style="font-size:13px; font-weight:700;">Pembeli • Rumah</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                  <div id="checkout-dest-title" style="font-size:13px; font-weight:700;">Alamat Warung</div>
+                  <a id="store-open-map-link" href="#" target="_blank" rel="noopener" class="link-btn" hidden style="text-decoration:none;">Buka Maps Warung</a>
+                </div>
                 <div id="checkout-dest-desc" class="muted">Jl. Melati No. 14, RT 03/02</div>
-                <div id="checkout-map-status" class="muted" hidden style="font-size:12px; color:var(--primary); font-weight:600; margin-top:2px;"></div>
               </div>
             </div>
-            <div id="checkout-map-actions" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <button id="buyer-gps-btn" type="button" class="btn-chip">Pakai Lokasi Terkini (Maps)</button>
-              <a id="checkout-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none;">Buka Maps</a>
-              <button id="checkout-share-map-btn" type="button" class="btn-chip" hidden>Bagikan Maps</button>
-              <button id="buyer-clear-gps-btn" type="button" class="link-btn" hidden>Hapus GPS</button>
+            <div id="buyer-delivery-box" style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+              <div class="field">
+                <label for="buyer-address-input">Alamat Tujuan Pembeli</label>
+                <textarea id="buyer-address-input" class="input" rows="2" placeholder="Masukkan alamat lengkap / patokan rumah Anda..."></textarea>
+              </div>
+              <div id="checkout-map-status" class="muted" hidden style="font-size:12px; color:var(--primary); font-weight:600;"></div>
+              <div id="checkout-map-actions" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <button id="buyer-gps-btn" type="button" class="btn-chip">Pakai Lokasi Terkini (Maps)</button>
+                <a id="checkout-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none;">Buka Maps</a>
+                <button id="checkout-share-map-btn" type="button" class="btn-chip" hidden>Bagikan Maps</button>
+                <button id="buyer-clear-gps-btn" type="button" class="link-btn" hidden>Hapus GPS</button>
+              </div>
             </div>
           </div>
 
@@ -799,17 +824,29 @@
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
               <div class="field">
-                <label for="manage-menu-price">Harga (Rp)</label>
-                <input id="manage-menu-price" class="input nums" type="number" placeholder="22000">
+                <label for="manage-menu-price">Harga Awal (Rp)</label>
+                <input id="manage-menu-price" class="input nums" type="number" min="0" placeholder="25000">
               </div>
               <div class="field">
-                <label for="manage-menu-cat">Kategori</label>
-                <select id="manage-menu-cat" class="input">
-                  <option value="Lauk Pauk">Lauk Pauk</option>
-                  <option value="Minuman">Minuman</option>
-                  <option value="Paket Hemat">Paket Hemat</option>
-                </select>
+                <label for="manage-menu-discount">Harga Diskon (Rp, opsional)</label>
+                <input id="manage-menu-discount" class="input nums" type="number" min="0" placeholder="20000">
               </div>
+            </div>
+            <div id="manage-price-preview" hidden style="background:var(--soft); border:1px solid var(--border); border-radius:var(--r-md); padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span class="muted" style="font-size:12px; font-weight:600;">Tampilan Harga Promo:</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="preview-old-price" class="price-old nums">Rp 25.000</span>
+                <span id="preview-new-price" class="price nums" style="font-size:15px;">Rp 20.000</span>
+                <span id="preview-hemat-pill" class="hemat-pill nums">HEMAT 20%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="manage-menu-cat">Kategori</label>
+              <select id="manage-menu-cat" class="input">
+                <option value="Lauk Pauk">Lauk Pauk</option>
+                <option value="Minuman">Minuman</option>
+                <option value="Paket Hemat">Paket Hemat</option>
+              </select>
             </div>
             <div style="display:flex; gap:8px;">
               <button id="menu-submit-btn" type="submit" class="btn-primary">Simpan Menu Baru</button>
@@ -856,22 +893,22 @@
           </div>
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
             <div class="field">
-              <label for="kasir-address-input">Lokasi Rumah / Alamat Tujuan</label>
-              <textarea id="kasir-address-input" class="input" rows="2" placeholder="Masukkan alamat lokasi rumah...">Jl. Melati No. 14, RT 03/02</textarea>
+              <label for="kasir-address-input">Alamat Warung</label>
+              <textarea id="kasir-address-input" class="input" rows="2" placeholder="Masukkan alamat lengkap warung Anda...">Jl. Melati No. 14, RT 03/02</textarea>
             </div>
             <div class="field">
-              <label for="kasir-map-url-input">Link Google Maps Lokasi (opsional)</label>
+              <label for="kasir-map-url-input">Link Google Maps Warung (opsional)</label>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <input id="kasir-map-url-input" class="input" type="url" style="flex:1; min-width:180px;" placeholder="https://maps.google.com/?q=...">
                 <button id="use-kasir-gps-btn" type="button" class="btn-secondary" style="width:auto; padding:0 12px; flex-shrink:0;">Pakai Lokasi Terkini</button>
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button id="update-address-btn" type="button" class="btn-primary" style="flex:1; min-width:160px;">Simpan Lokasi Rumah</button>
+              <button id="update-address-btn" type="button" class="btn-primary" style="flex:1; min-width:160px;">Simpan Alamat Warung</button>
               <a id="kasir-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none; padding:10px 14px;">Buka di Maps</a>
               <button id="kasir-share-map-btn" type="button" class="btn-chip" hidden style="padding:10px 14px;">Bagikan Lokasi</button>
             </div>
-            <div id="address-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Lokasi rumah berhasil disimpan!</div>
+            <div id="address-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Alamat warung berhasil disimpan!</div>
           </div>
         </div>
 
@@ -1052,6 +1089,7 @@
           id: m.id,
           name: m.name,
           price: m.price,
+          originalPrice: Number(m.originalPrice) || 0,
           cat: m.cat,
           stock: !!m.stock,
           photo: m.photo || ''
@@ -1092,6 +1130,7 @@
             id: m.id,
             name: m.name,
             price: Number(m.price) || 0,
+            originalPrice: Number(m.originalPrice) || 0,
             cat: m.cat || 'Lauk Pauk',
             stock: m.stock !== false,
             photo: m.photo || '',
@@ -1154,9 +1193,7 @@
             if (addrInput && document.activeElement !== addrInput && addrInput.dataset.dirty !== '1') {
               addrInput.value = storeAddress;
             }
-            if (orderMode === 'antar') {
-              document.getElementById('checkout-dest-desc').textContent = storeAddress;
-            }
+            document.getElementById('checkout-dest-desc').textContent = storeAddress;
             try { localStorage.setItem('wmy_store_address', storeAddress); } catch (e) {}
           }
           if (typeof data.settings.storeMapUrl === 'string') {
@@ -1259,6 +1296,24 @@
       let nextOrderNum = 1;
       const formatRp = (val) => 'Rp ' + val.toLocaleString('id-ID');
       const formatOrderCode = (n) => '#WMY-' + String(n).padStart(3, '0');
+      const getHematLabel = (orig, disc) => {
+        if (!orig || !disc || orig <= disc) return '';
+        const pct = ((orig - disc) / orig) * 100;
+        const rounded = Math.round(pct * 100) / 100;
+        return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
+      };
+      const renderMenuPriceHtml = (m) => {
+        const hasPromo = Number(m.originalPrice) > Number(m.price) && Number(m.price) > 0;
+        if (!hasPromo) return `<span class="price nums">${formatRp(m.price)}</span>`;
+        const hemat = getHematLabel(m.originalPrice, m.price);
+        return `
+          <div class="price-stack">
+            <span class="price-old nums">${formatRp(m.originalPrice)}</span>
+            <span class="price nums">${formatRp(m.price)}</span>
+            ${hemat ? `<span class="hemat-pill nums">HEMAT ${hemat}%</span>` : ''}
+          </div>
+        `;
+      };
 
       function renderMenuGrid() {
         const grid = document.getElementById('web-menu-grid');
@@ -1280,7 +1335,7 @@
                 <span class="menu-cat">${m.cat}</span>
                 <div class="menu-title">${m.name}</div>
                 <div class="menu-foot">
-                  <span class="price nums">${formatRp(m.price)}</span>
+                  ${renderMenuPriceHtml(m)}
                   <div class="stepper">
                     <button type="button" data-id="${m.id}" data-act="dec" class="qty-btn step-btn step-dec" ${m.stock ? '' : 'disabled'}>-</button>
                     <span class="nums" style="font-size:13px; font-weight:700; min-width:16px; text-align:center;">${m.qty}</span>
@@ -1383,6 +1438,8 @@
           return;
         }
         menus.forEach((m) => {
+          const hasPromo = Number(m.originalPrice) > Number(m.price) && Number(m.price) > 0;
+          const hemat = hasPromo ? getHematLabel(m.originalPrice, m.price) : '';
           const row = document.createElement('div');
           row.className = 'card';
           row.style.cssText = 'padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;';
@@ -1393,7 +1450,12 @@
               </div>
               <div style="min-width:0;">
                 <div style="font-size:14px; font-weight:700;">${m.name}</div>
-                <div class="muted nums">${formatRp(m.price)} • ${m.cat}</div>
+                <div class="muted nums" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  ${hasPromo ? `<span class="price-old">${formatRp(m.originalPrice)}</span>` : ''}
+                  <span style="font-weight:700; color:var(--primary);">${formatRp(m.price)}</span>
+                  ${hemat ? `<span class="hemat-pill" style="margin-top:0;">HEMAT ${hemat}%</span>` : ''}
+                  <span>• ${m.cat}</span>
+                </div>
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -1518,13 +1580,8 @@
           orderMode = tab.dataset.mode;
           document.querySelectorAll('.seg-btn[data-mode]').forEach((t) => t.classList.remove('active'));
           tab.classList.add('active');
-          if (orderMode === 'meja') {
-            document.getElementById('checkout-dest-title').textContent = 'Meja 04 • Makan di Tempat';
-            document.getElementById('checkout-dest-desc').textContent = 'Diantar pelayan ke meja';
-          } else {
-            document.getElementById('checkout-dest-title').textContent = (document.getElementById('modal-buyer-name').value || buyerUser.name || 'Pembeli') + ' • Rumah';
-            document.getElementById('checkout-dest-desc').textContent = storeAddress;
-          }
+          document.getElementById('checkout-dest-title').textContent = orderMode === 'meja' ? 'Alamat Warung • Makan di Tempat' : 'Alamat Warung';
+          document.getElementById('checkout-dest-desc').textContent = storeAddress;
           if (typeof updateMapLinksUI === 'function') updateMapLinksUI();
         });
       });
@@ -1682,6 +1739,16 @@
       if (document.getElementById('firebase-apikey-input')) {
         document.getElementById('firebase-apikey-input').value = firebaseApiKey;
       }
+      const buyerAddrInput = document.getElementById('buyer-address-input');
+      if (buyerAddrInput) {
+        try {
+          const savedBuyerAddr = localStorage.getItem('wmy_buyer_address');
+          if (savedBuyerAddr) buyerAddrInput.value = savedBuyerAddr;
+        } catch (e) {}
+        buyerAddrInput.addEventListener('input', () => {
+          try { localStorage.setItem('wmy_buyer_address', buyerAddrInput.value); } catch (e) {}
+        });
+      }
       applyRequireBuyerLoginUI(requireBuyerLogin);
 
       function updateMapLinksUI() {
@@ -1693,25 +1760,29 @@
         }
         if (kasirShare) kasirShare.hidden = !storeMapUrl;
 
+        const storeOpenLink = document.getElementById('store-open-map-link');
+        if (storeOpenLink) {
+          storeOpenLink.hidden = !storeMapUrl;
+          if (storeMapUrl) storeOpenLink.href = storeMapUrl;
+        }
+
+        const deliveryBox = document.getElementById('buyer-delivery-box');
         const actionsBox = document.getElementById('checkout-map-actions');
         const openLink = document.getElementById('checkout-open-map-link');
         const shareBtn = document.getElementById('checkout-share-map-btn');
         const clearBtn = document.getElementById('buyer-clear-gps-btn');
         const statusEl = document.getElementById('checkout-map-status');
+        if (deliveryBox) deliveryBox.hidden = orderMode !== 'antar';
         if (actionsBox) actionsBox.hidden = orderMode !== 'antar';
-        const effectiveUrl = buyerMapUrl || storeMapUrl;
         if (openLink) {
-          openLink.hidden = orderMode !== 'antar' || !effectiveUrl;
-          if (effectiveUrl) openLink.href = effectiveUrl;
+          openLink.hidden = orderMode !== 'antar' || !buyerMapUrl;
+          if (buyerMapUrl) openLink.href = buyerMapUrl;
         }
-        if (shareBtn) shareBtn.hidden = orderMode !== 'antar' || !effectiveUrl;
+        if (shareBtn) shareBtn.hidden = orderMode !== 'antar' || !buyerMapUrl;
         if (clearBtn) clearBtn.hidden = orderMode !== 'antar' || !buyerMapUrl;
         if (statusEl) {
           if (orderMode === 'antar' && buyerMapUrl) {
             statusEl.textContent = 'Lokasi terkini Anda siap dikirim ke kasir';
-            statusEl.hidden = false;
-          } else if (orderMode === 'antar' && storeMapUrl) {
-            statusEl.textContent = 'Lokasi Maps tujuan tersedia';
             statusEl.hidden = false;
           } else {
             statusEl.hidden = true;
@@ -1786,7 +1857,6 @@
         const signedEmail = document.getElementById('buyer-signed-in-email');
         const nameInput = document.getElementById('modal-buyer-name');
         const senderInput = document.getElementById('web-sender-name');
-        const destTitle = document.getElementById('checkout-dest-title');
         const openAuthBtn = document.getElementById('open-auth-btn');
 
         if (buyerUser.loggedIn && buyerUser.name) {
@@ -1795,7 +1865,6 @@
           if (signedEmail) signedEmail.textContent = buyerUser.email || 'Akun Pembeli Aktif';
           if (nameInput && !nameInput.value) nameInput.value = buyerUser.name;
           if (senderInput && !senderInput.value) senderInput.value = buyerUser.name;
-          if (destTitle) destTitle.textContent = buyerUser.name + ' • Rumah';
           if (!isCashierUnlocked) {
             document.getElementById('active-user-name').textContent = buyerUser.name;
             document.getElementById('active-user-role').textContent = buyerUser.email ? buyerUser.email : 'Pembeli Terverifikasi';
@@ -1804,7 +1873,6 @@
           }
         } else {
           if (signedBox) signedBox.hidden = true;
-          if (destTitle) destTitle.textContent = 'Pembeli • Rumah';
           if (!isCashierUnlocked) {
             document.getElementById('active-user-name').textContent = 'Belum Masuk';
             document.getElementById('active-user-role').textContent = 'Login Google Pembeli';
@@ -1841,14 +1909,15 @@
         }
         const total = activeItems.reduce((a, m) => a + m.qty * m.price, 0);
         const sender = (document.getElementById('web-sender-name').value || buyerUser.name || 'Pembeli').trim();
-        const buyerAddr = storeAddress;
-        const effectiveMapUrl = orderMode === 'antar' ? (buyerMapUrl || storeMapUrl) : '';
+        const buyerAddr = (document.getElementById('buyer-address-input')?.value || '').trim();
+        const effectiveMapUrl = orderMode === 'antar' ? buyerMapUrl : '';
         const code = formatOrderCode(nextOrderNum);
         const destLabel = (orderMode === 'meja' ? 'Meja 04 • ' : 'Pesan Antar • ') + sender;
         orders.unshift({
           id: code, time: 'Baru saja',
           dest: destLabel,
           buyerEmail: buyerUser.email || '',
+          buyerAddress: orderMode === 'antar' ? buyerAddr : '',
           mapUrl: effectiveMapUrl,
           items: activeItems.map((m) => `${m.qty}x ${m.name}`).join(', '),
           total, status: 'lunas', bank: 'Lunas • ' + selectedBank
@@ -1856,12 +1925,15 @@
         saveOrders();
         nextOrderNum += 1;
 
+        const addrLine = orderMode === 'antar'
+          ? ('Alamat Antar: ' + (buyerAddr || (effectiveMapUrl ? 'Sesuai titik GPS Maps' : 'Konfirmasi via WA')))
+          : 'Tipe: Makan di Tempat';
         const waLines = [
           '*PESANAN BARU - WARUNG MBAK YANTI*',
           'Kode: ' + code,
           'Pemesan: ' + destLabel,
-          orderMode === 'antar' && buyerAddr ? 'Alamat: ' + buyerAddr : 'Tipe: Makan di Tempat',
-          ...(effectiveMapUrl ? ['Lokasi Maps: ' + effectiveMapUrl] : []),
+          addrLine,
+          ...(effectiveMapUrl ? ['Lokasi Maps Pembeli: ' + effectiveMapUrl] : []),
           '',
           '*Daftar Menu:*',
           ...activeItems.map((m) => `- ${m.qty}x ${m.name} (${formatRp(m.qty * m.price)})`),
@@ -1921,11 +1993,30 @@
         clearPhotoBtn.hidden = true;
       }
 
+      function updateMenuPricePreview() {
+        const orig = Number(document.getElementById('manage-menu-price').value) || 0;
+        const disc = Number(document.getElementById('manage-menu-discount').value) || 0;
+        const box = document.getElementById('manage-price-preview');
+        if (!box) return;
+        if (orig > 0 && disc > 0 && disc < orig) {
+          document.getElementById('preview-old-price').textContent = formatRp(orig);
+          document.getElementById('preview-new-price').textContent = formatRp(disc);
+          document.getElementById('preview-hemat-pill').textContent = 'HEMAT ' + getHematLabel(orig, disc) + '%';
+          box.hidden = false;
+        } else {
+          box.hidden = true;
+        }
+      }
+      document.getElementById('manage-menu-price').addEventListener('input', updateMenuPricePreview);
+      document.getElementById('manage-menu-discount').addEventListener('input', updateMenuPricePreview);
+
       function resetMenuFormMode() {
         editingMenuId = null;
         document.getElementById('manage-menu-name').value = '';
         document.getElementById('manage-menu-price').value = '';
+        document.getElementById('manage-menu-discount').value = '';
         document.getElementById('manage-menu-cat').value = 'Lauk Pauk';
+        updateMenuPricePreview();
         resetMenuPhoto();
         menuFormTitle.textContent = 'Tambah Menu Baru';
         menuFormSubtitle.textContent = 'Menu baru otomatis muncul di katalog kasir.';
@@ -1938,8 +2029,11 @@
         if (!m) return;
         editingMenuId = m.id;
         document.getElementById('manage-menu-name').value = m.name;
-        document.getElementById('manage-menu-price').value = m.price;
+        const hasPromo = Number(m.originalPrice) > Number(m.price) && Number(m.price) > 0;
+        document.getElementById('manage-menu-price').value = hasPromo ? m.originalPrice : m.price;
+        document.getElementById('manage-menu-discount').value = hasPromo ? m.price : '';
         document.getElementById('manage-menu-cat').value = m.cat || 'Lauk Pauk';
+        updateMenuPricePreview();
         if (m.photo) {
           pendingMenuPhoto = m.photo;
           photoThumb.innerHTML = `<img src="${m.photo}" alt="Preview" style="width:100%; height:100%; object-fit:cover;">`;
@@ -1992,7 +2086,11 @@
 
       document.getElementById('web-add-menu-form').addEventListener('submit', () => {
         const name = (document.getElementById('manage-menu-name').value || '').trim();
-        const price = Number(document.getElementById('manage-menu-price').value);
+        const rawOrig = Number(document.getElementById('manage-menu-price').value) || 0;
+        const rawDisc = Number(document.getElementById('manage-menu-discount').value) || 0;
+        const hasPromo = rawOrig > 0 && rawDisc > 0 && rawDisc < rawOrig;
+        const price = hasPromo ? rawDisc : (rawOrig || rawDisc);
+        const originalPrice = hasPromo ? rawOrig : 0;
         const cat = document.getElementById('manage-menu-cat').value;
         if (!name || !price) return;
         if (editingMenuId) {
@@ -2000,6 +2098,7 @@
           if (target) {
             target.name = name;
             target.price = price;
+            target.originalPrice = originalPrice;
             target.cat = cat;
             target.photo = pendingMenuPhoto;
             target.icon = cat === 'Minuman' ? dishSvg.drink : dishSvg.plate;
@@ -2009,6 +2108,7 @@
             id: 'm-' + Date.now(),
             name,
             price,
+            originalPrice,
             cat,
             stock: true,
             photo: pendingMenuPhoto,
@@ -2103,7 +2203,7 @@
         const mapVal = (mapInput ? mapInput.value : '').trim();
         const msg = document.getElementById('address-update-msg');
         if (!val) {
-          msg.textContent = 'Lokasi rumah tidak boleh kosong.';
+          msg.textContent = 'Alamat warung tidak boleh kosong.';
           msg.style.color = 'var(--err-text)';
           msg.hidden = false;
           return;
@@ -2116,12 +2216,10 @@
           localStorage.setItem('wmy_store_address', storeAddress);
           localStorage.setItem('wmy_store_map_url', storeMapUrl);
         } catch (e) {}
-        if (orderMode === 'antar') {
-          document.getElementById('checkout-dest-desc').textContent = storeAddress;
-        }
+        document.getElementById('checkout-dest-desc').textContent = storeAddress;
         updateMapLinksUI();
         saveSettingsToCloud();
-        msg.textContent = 'Lokasi rumah & Maps berhasil disimpan!';
+        msg.textContent = 'Alamat warung & Maps berhasil disimpan!';
         msg.style.color = 'var(--primary)';
         msg.hidden = false;
         setTimeout(() => { msg.hidden = true; }, 3000);
@@ -2204,9 +2302,9 @@
       });
 
       document.getElementById('checkout-share-map-btn').addEventListener('click', () => {
-        const effectiveUrl = buyerMapUrl || storeMapUrl;
+        const buyerAddr = (document.getElementById('buyer-address-input')?.value || '').trim();
         const statusEl = document.getElementById('checkout-map-status');
-        shareMapsLink('Lokasi Pengantaran', storeAddress, effectiveUrl, (feedback) => {
+        shareMapsLink('Lokasi Pengantaran Pembeli', buyerAddr, buyerMapUrl, (feedback) => {
           if (statusEl) {
             statusEl.textContent = feedback;
             statusEl.style.color = 'var(--primary)';
