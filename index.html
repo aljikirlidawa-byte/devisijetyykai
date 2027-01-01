@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Warung Saya — Web Kasir &amp; Transfer Bank</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <title>WARUNG RASA — Web Kasir &amp; Transfer Bank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-  <style data-stitch-css-vh="748ec535e29b83ed===
+  <style data-stitch-css-vh="e717a70e0eeeb77f===
     :root {
-      --bg: #FAF6F1;
+      --bg: #FAF5EE;
       --card: #FFFDF9;
       --soft: #F3ECE4;
       --soft-2: #EAE0D5;
@@ -33,13 +33,13 @@
       --r-lg: 20px;
       --r-xl: 24px;
       --r-pill: 999px;
-      --shadow-sm: 0 1px 3px rgba(74, 43, 19, 0.07), 0 1px 2px rgba(74, 43, 19, 0.04);
-      --shadow-lg: 0 12px 32px rgba(74, 43, 19, 0.18);
+      --shadow-sm: 0 2px 6px rgba(74, 43, 19, 0.08), 0 1px 2px rgba(74, 43, 19, 0.04);
+      --shadow-lg: 0 12px 32px rgba(74, 43, 19, 0.20);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: &#39;Plus Jakarta Sans&#39;, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #F5EBDD 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -60,15 +60,48 @@
       flex-direction: column;
       gap: 16px;
     }
-    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon {
-      width: 46px; height: 46px; border-radius: var(--r-pill);
-      background: #F5E8CD; border: 1.5px solid var(--border); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background:
+        repeating-linear-gradient(12deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 2px, transparent 2px, transparent 9px),
+        linear-gradient(135deg, #4A2B13 0%, #6F4423 55%, #8A5730 100%);
+      color: #FFFDF9;
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid #3D220D;
+      box-shadow: 0 6px 18px rgba(74, 43, 19, 0.22);
     }
-    .brand-title { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      position: relative;
+      width: 68px; height: 68px; border-radius: var(--r-pill);
+      background: #F5E8CD; border: 2px solid #F2DFC9; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .brand-logo-ribbon {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(180deg, rgba(74, 43, 19, 0.88) 0%, rgba(46, 24, 9, 0.96) 100%);
+      border-top: 1px solid #E5B976;
+      padding: 2px 3px 4px;
+      text-align: center;
+      font-family: &#39;Playfair Display&#39;, Georgia, serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 7.5px;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      color: #FCE9C8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .brand-title {
+      font-family: &#39;Playfair Display&#39;, Georgia, serif;
+      font-size: 19px; font-weight: 800; letter-spacing: 0.04em;
+      color: #FFFDF9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    .brand-sub { font-size: 11.5px; color: #F2DFC9; font-weight: 500; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: var(--r-pill);
@@ -257,21 +290,52 @@
     }
     .total-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .total-val { font-size: 24px; font-weight: 800; }
+    .btn-tonal, .btn-primary, .btn-secondary, .btn-chip, .cat-pill, .nav-btn, .qty-btn, .link-btn, #kasir-logo-btn {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-tonal:active, .btn-primary:active, .btn-secondary:active, .nav-btn:active, #kasir-logo-btn:active {
+      transform: scale(0.96);
+    }
+    .btn-chip:active, .cat-pill:active, .link-btn:active {
+      transform: scale(0.93);
+    }
+    .qty-btn:active {
+      transform: scale(0.86);
+    }
+    .bank-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .bank-btn:active {
+      transform: scale(0.95);
+    }
+    .menu-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 43, 19, 0.12);
+    }
     .btn-tonal {
       width: 100%; min-height: 46px; padding: 12px 18px; border-radius: var(--r-pill);
       background: var(--primary-container); color: var(--on-primary-container);
       font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-tonal:hover { filter: brightness(0.97); }
     .btn-primary {
       width: 100%; min-height: 46px; padding: 12px 18px; border-radius: var(--r-pill);
       background: var(--primary); color: var(--on-primary);
       font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 3px 10px rgba(111, 68, 35, 0.22);
     }
+    .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 6px 14px rgba(111, 68, 35, 0.28); }
     .btn-secondary {
       width: 100%; min-height: 46px; padding: 12px 18px; border-radius: var(--r-pill);
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-secondary:hover { background: var(--soft); }
 
     /* Other Views */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -283,23 +347,205 @@
     .switch {
       width: 48px; height: 28px; border-radius: var(--r-pill); padding: 4px;
       background: var(--border); display: flex; align-items: center; justify-content: flex-start; flex-shrink: 0;
+      transition: background 0.22s ease, transform 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+    .switch:active { transform: scale(0.93); }
     .switch.on { background: var(--primary); justify-content: flex-end; }
-    .switch-knob { width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); }
+    .switch-knob {
+      width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
     .setting-row {
       background: var(--soft); border-radius: var(--r-md); padding: 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    /* Modals */
+    /* Modals &amp; Payment Waiting Theme */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(46, 32, 22, 0.5);
+      position: fixed; inset: 0; z-index: 50; background: rgba(46, 32, 22, 0.56);
+      backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
+      animation: fadeInBackdrop 0.2s ease-out;
     }
     .modal-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl);
       box-shadow: var(--shadow-lg); width: 100%; max-width: 420px; padding: 20px;
       display: flex; flex-direction: column; gap: 14px;
+      animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #receipt-header-box {
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+    #receipt-header-box.is-waiting {
+      background:
+        repeating-linear-gradient(14deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 10px),
+        linear-gradient(135deg, #4A2B13 0%, #6F4423 52%, #9A5B25 100%);
+      border-bottom: 2px solid #E5B976;
+    }
+    #receipt-header-box.is-paid {
+      background: linear-gradient(135deg, #14532D 0%, #1F7A4D 100%);
+      border-bottom: 2px solid #86EFAC;
+    }
+    .receipt-icon-waiting {
+      background: rgba(252, 233, 200, 0.18) !important;
+      color: #FCE9C8 !important;
+      border: 1.5px solid rgba(229, 185, 118, 0.65);
+      animation: waitPulseRing 1.9s ease-in-out infinite;
+    }
+    .receipt-icon-paid {
+      background: #DCFCE7 !important;
+      color: #14532D !important;
+      border: 2px solid #86EFAC;
+      animation: iconPopBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .receipt-status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .receipt-status-pill.waiting {
+      background: rgba(255, 243, 199, 0.16);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+    }
+    .receipt-status-pill.paid {
+      background: rgba(220, 252, 231, 0.2);
+      color: #DCFCE7;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+    }
+    .wait-dot-blink {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #FBBF24;
+      animation: blinkDot 1.2s ease-in-out infinite;
+    }
+    .receipt-wait-bar {
+      width: 100%; height: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden; margin-top: 2px;
+    }
+    .receipt-wait-bar-fill {
+      width: 42%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #FDE68A, transparent);
+      animation: waitShimmer 1.5s ease-in-out infinite;
+    }
+    .receipt-info-card {
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 11px 13px;
+      text-align: left; font-size: 12px; color: var(--text);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .receipt-info-step {
+      display: flex; align-items: center; gap: 8px; line-height: 1.35;
+    }
+    .receipt-step-num {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes waitPulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(253, 230, 138, 0); }
+    }
+    @keyframes iconPopBounce {
+      0% { transform: scale(0.6); }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    @keyframes waitShimmer {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* Kayu Jati Hero Banner &amp; Closed Notice */
+    .hero-banner {
+      position: relative; overflow: hidden;
+      background:
+        repeating-linear-gradient(12deg, rgba(255,255,255,0.03) 0 12px, rgba(0,0,0,0.04) 12px 24px),
+        linear-gradient(135deg, #5C361A 0%, #4A2B13 55%, #381F0C 100%);
+      color: #FFFDF9;
+      border-radius: var(--r-xl);
+      padding: 18px 20px;
+      border: 1px solid rgba(242,223,201,0.28);
+      box-shadow: 0 8px 24px rgba(46, 32, 22, 0.16);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .hero-banner::after {
+      content: &#39;&#39;; position: absolute; right: -28px; top: -28px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(252,233,200,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .hero-title {
+      font-family: &#39;Playfair Display&#39;, Georgia, serif;
+      font-size: 20px; font-weight: 700; letter-spacing: 0.02em; color: #FFF8EC;
+      margin: 0; line-height: 1.25;
+    }
+    .hero-sub {
+      font-size: 13px; color: #F2DFC9; line-height: 1.45; margin: 0;
+    }
+    .hero-pills {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: rgba(255,253,249,0.14); color: #FFF8EC;
+      border: 1px solid rgba(242,223,201,0.28);
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .hero-pill:hover { background: rgba(255,253,249,0.22); }
+    .hero-pill:active { transform: scale(0.96); }
+    .hero-pill-btn { cursor: pointer; font-family: inherit; }
+
+    .closed-banner {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--err-bg); color: var(--err-text);
+      border: 1px solid #F5B5B0; border-radius: var(--r-lg);
+      padding: 12px 16px; font-size: 13px; font-weight: 600;
+    }
+    .closed-banner[hidden] { display: none; }
+
+    /* Floating Toast Notification */
+    .app-toast {
+      position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translateY(16px);
+      z-index: 90; pointer-events: none;
+      background: #2E2016; color: #FFFDF9;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(46, 32, 22, 0.28);
+      border: 1px solid rgba(242,223,201,0.3);
+      display: inline-flex; align-items: center; gap: 8px;
+      opacity: 0; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .app-toast.show {
+      opacity: 1; transform: translateX(-50%) translateY(0);
+    }
+    .app-toast.is-success { background: #14532D; color: #ECFDF5; border-color: #86EFAC; }
+    .app-toast.is-warn { background: #78350F; color: #FFFBEB; border-color: #FDE68A; }
+    @media (min-width: 1024px) {
+      .app-toast { bottom: 26px; }
     }
 
     /* Responsive Desktop */
@@ -320,10 +566,22 @@
       .pos-grid { grid-template-columns: 7fr 5fr; }
       .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
       .checkout-panel { position: sticky; top: 24px; }
+      .checkout-page-grid { grid-template-columns: 7fr 5fr; align-items: start; }
+      .mobile-cart-bar { display: none !important; }
     }
+    .checkout-page-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; color: var(--text); }
+    .mobile-cart-bar {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+      background: var(--forest); color: var(--on-forest);
+      border-radius: var(--r-xl); padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mobile-cart-bar[hidden] { display: none; }
   ">
     :root {
-      --bg: #FAF6F1;
+      --bg: #FAF5EE;
       --card: #FFFDF9;
       --soft: #F3ECE4;
       --soft-2: #EAE0D5;
@@ -349,13 +607,13 @@
       --r-lg: 20px;
       --r-xl: 24px;
       --r-pill: 999px;
-      --shadow-sm: 0 1px 3px rgba(74, 43, 19, 0.07), 0 1px 2px rgba(74, 43, 19, 0.04);
-      --shadow-lg: 0 12px 32px rgba(74, 43, 19, 0.18);
+      --shadow-sm: 0 2px 6px rgba(74, 43, 19, 0.08), 0 1px 2px rgba(74, 43, 19, 0.04);
+      --shadow-lg: 0 12px 32px rgba(74, 43, 19, 0.20);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #F5EBDD 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
@@ -376,15 +634,48 @@
       flex-direction: column;
       gap: 16px;
     }
-    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-icon {
-      width: 46px; height: 46px; border-radius: var(--r-pill);
-      background: #F5E8CD; border: 1.5px solid var(--border); color: var(--primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    .brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background:
+        repeating-linear-gradient(12deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 2px, transparent 2px, transparent 9px),
+        linear-gradient(135deg, #4A2B13 0%, #6F4423 55%, #8A5730 100%);
+      color: #FFFDF9;
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid #3D220D;
+      box-shadow: 0 6px 18px rgba(74, 43, 19, 0.22);
     }
-    .brand-title { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-icon {
+      position: relative;
+      width: 68px; height: 68px; border-radius: var(--r-pill);
+      background: #F5E8CD; border: 2px solid #F2DFC9; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .brand-logo-ribbon {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(180deg, rgba(74, 43, 19, 0.88) 0%, rgba(46, 24, 9, 0.96) 100%);
+      border-top: 1px solid #E5B976;
+      padding: 2px 3px 4px;
+      text-align: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 7.5px;
+      letter-spacing: 0.05em;
+      line-height: 1.05;
+      color: #FCE9C8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px; font-weight: 800; letter-spacing: 0.04em;
+      color: #FFFDF9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+    .brand-sub { font-size: 11.5px; color: #F2DFC9; font-weight: 500; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 10px; border-radius: var(--r-pill);
@@ -573,21 +864,52 @@
     }
     .total-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .total-val { font-size: 24px; font-weight: 800; }
+    .btn-tonal, .btn-primary, .btn-secondary, .btn-chip, .cat-pill, .nav-btn, .qty-btn, .link-btn, #kasir-logo-btn {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-tonal:active, .btn-primary:active, .btn-secondary:active, .nav-btn:active, #kasir-logo-btn:active {
+      transform: scale(0.96);
+    }
+    .btn-chip:active, .cat-pill:active, .link-btn:active {
+      transform: scale(0.93);
+    }
+    .qty-btn:active {
+      transform: scale(0.86);
+    }
+    .bank-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .bank-btn:active {
+      transform: scale(0.95);
+    }
+    .menu-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 43, 19, 0.12);
+    }
     .btn-tonal {
       width: 100%; min-height: 46px; padding: 12px 18px; border-radius: var(--r-pill);
       background: var(--primary-container); color: var(--on-primary-container);
       font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-tonal:hover { filter: brightness(0.97); }
     .btn-primary {
       width: 100%; min-height: 46px; padding: 12px 18px; border-radius: var(--r-pill);
       background: var(--primary); color: var(--on-primary);
       font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 3px 10px rgba(111, 68, 35, 0.22);
     }
+    .btn-primary:hover { filter: brightness(1.06); box-shadow: 0 6px 14px rgba(111, 68, 35, 0.28); }
     .btn-secondary {
       width: 100%; min-height: 46px; padding: 12px 18px; border-radius: var(--r-pill);
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
+    .btn-secondary:hover { background: var(--soft); }
 
     /* Other Views */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -599,23 +921,205 @@
     .switch {
       width: 48px; height: 28px; border-radius: var(--r-pill); padding: 4px;
       background: var(--border); display: flex; align-items: center; justify-content: flex-start; flex-shrink: 0;
+      transition: background 0.22s ease, transform 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
     }
+    .switch:active { transform: scale(0.93); }
     .switch.on { background: var(--primary); justify-content: flex-end; }
-    .switch-knob { width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); }
+    .switch-knob {
+      width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
     .setting-row {
       background: var(--soft); border-radius: var(--r-md); padding: 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    /* Modals */
+    /* Modals & Payment Waiting Theme */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(46, 32, 22, 0.5);
+      position: fixed; inset: 0; z-index: 50; background: rgba(46, 32, 22, 0.56);
+      backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
+      animation: fadeInBackdrop 0.2s ease-out;
     }
     .modal-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--r-xl);
       box-shadow: var(--shadow-lg); width: 100%; max-width: 420px; padding: 20px;
       display: flex; flex-direction: column; gap: 14px;
+      animation: modalPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #receipt-header-box {
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+    #receipt-header-box.is-waiting {
+      background:
+        repeating-linear-gradient(14deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 10px),
+        linear-gradient(135deg, #4A2B13 0%, #6F4423 52%, #9A5B25 100%);
+      border-bottom: 2px solid #E5B976;
+    }
+    #receipt-header-box.is-paid {
+      background: linear-gradient(135deg, #14532D 0%, #1F7A4D 100%);
+      border-bottom: 2px solid #86EFAC;
+    }
+    .receipt-icon-waiting {
+      background: rgba(252, 233, 200, 0.18) !important;
+      color: #FCE9C8 !important;
+      border: 1.5px solid rgba(229, 185, 118, 0.65);
+      animation: waitPulseRing 1.9s ease-in-out infinite;
+    }
+    .receipt-icon-paid {
+      background: #DCFCE7 !important;
+      color: #14532D !important;
+      border: 2px solid #86EFAC;
+      animation: iconPopBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .receipt-status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .receipt-status-pill.waiting {
+      background: rgba(255, 243, 199, 0.16);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.4);
+    }
+    .receipt-status-pill.paid {
+      background: rgba(220, 252, 231, 0.2);
+      color: #DCFCE7;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+    }
+    .wait-dot-blink {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #FBBF24;
+      animation: blinkDot 1.2s ease-in-out infinite;
+    }
+    .receipt-wait-bar {
+      width: 100%; height: 4px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden; margin-top: 2px;
+    }
+    .receipt-wait-bar-fill {
+      width: 42%; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #FDE68A, transparent);
+      animation: waitShimmer 1.5s ease-in-out infinite;
+    }
+    .receipt-info-card {
+      background: var(--soft); border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 11px 13px;
+      text-align: left; font-size: 12px; color: var(--text);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .receipt-info-step {
+      display: flex; align-items: center; gap: 8px; line-height: 1.35;
+    }
+    .receipt-step-num {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      background: var(--primary); color: #fff;
+      font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    @keyframes fadeInBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes waitPulseRing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(253, 230, 138, 0); }
+    }
+    @keyframes iconPopBounce {
+      0% { transform: scale(0.6); }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+    @keyframes waitShimmer {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    /* Kayu Jati Hero Banner & Closed Notice */
+    .hero-banner {
+      position: relative; overflow: hidden;
+      background:
+        repeating-linear-gradient(12deg, rgba(255,255,255,0.03) 0 12px, rgba(0,0,0,0.04) 12px 24px),
+        linear-gradient(135deg, #5C361A 0%, #4A2B13 55%, #381F0C 100%);
+      color: #FFFDF9;
+      border-radius: var(--r-xl);
+      padding: 18px 20px;
+      border: 1px solid rgba(242,223,201,0.28);
+      box-shadow: 0 8px 24px rgba(46, 32, 22, 0.16);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .hero-banner::after {
+      content: ''; position: absolute; right: -28px; top: -28px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(252,233,200,0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px; font-weight: 700; letter-spacing: 0.02em; color: #FFF8EC;
+      margin: 0; line-height: 1.25;
+    }
+    .hero-sub {
+      font-size: 13px; color: #F2DFC9; line-height: 1.45; margin: 0;
+    }
+    .hero-pills {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: rgba(255,253,249,0.14); color: #FFF8EC;
+      border: 1px solid rgba(242,223,201,0.28);
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .hero-pill:hover { background: rgba(255,253,249,0.22); }
+    .hero-pill:active { transform: scale(0.96); }
+    .hero-pill-btn { cursor: pointer; font-family: inherit; }
+
+    .closed-banner {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--err-bg); color: var(--err-text);
+      border: 1px solid #F5B5B0; border-radius: var(--r-lg);
+      padding: 12px 16px; font-size: 13px; font-weight: 600;
+    }
+    .closed-banner[hidden] { display: none; }
+
+    /* Floating Toast Notification */
+    .app-toast {
+      position: fixed; left: 50%; bottom: 82px; transform: translateX(-50%) translateY(16px);
+      z-index: 90; pointer-events: none;
+      background: #2E2016; color: #FFFDF9;
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(46, 32, 22, 0.28);
+      border: 1px solid rgba(242,223,201,0.3);
+      display: inline-flex; align-items: center; gap: 8px;
+      opacity: 0; transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .app-toast.show {
+      opacity: 1; transform: translateX(-50%) translateY(0);
+    }
+    .app-toast.is-success { background: #14532D; color: #ECFDF5; border-color: #86EFAC; }
+    .app-toast.is-warn { background: #78350F; color: #FFFBEB; border-color: #FDE68A; }
+    @media (min-width: 1024px) {
+      .app-toast { bottom: 26px; }
     }
 
     /* Responsive Desktop */
@@ -636,7 +1140,19 @@
       .pos-grid { grid-template-columns: 7fr 5fr; }
       .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
       .checkout-panel { position: sticky; top: 24px; }
+      .checkout-page-grid { grid-template-columns: 7fr 5fr; align-items: start; }
+      .mobile-cart-bar { display: none !important; }
     }
+    .checkout-page-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .summary-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; color: var(--text); }
+    .mobile-cart-bar {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+      background: var(--forest); color: var(--on-forest);
+      border-radius: var(--r-xl); padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mobile-cart-bar[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -647,19 +1163,21 @@
         <div class="brand-row">
           <div class="brand-left">
             <span class="brand-icon" aria-hidden="true">
-              <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7Oooor5c9QKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAQCloooAKKKKACiiigAoopQYUjlnup0t7aGNppp5DhY0UZZiewAFOMXJ2Qm7aiAEnAGTXM+N/iT8OvhpBG/j7xlp2iyyrvjtGJluHHqIkBbHvjFeQ3Hxg+MvxL0XXvE3wS0nR/D3gfR4rh4/EOtW7T3WrNCpLC3h6YJXAyPxByo7T4R/A7Q/DOmx+MvHdnB4n+ImqqLzVNX1VBcNBK4yYoQ3CKmduQOcdhgDvjhoU1eo7ibtv/wf+AUtN/ao/Z61O/WzHxAewkc4R9Q0+eCNv+BFcAe5Ir1u2mtb7S4NU0y+tdQsLhd8N5aSiWKQeoZeDS6t4b8M+INOfT9d8NaNqdo42tBd2UcikfQjivnXxDotz+yp4vh8a+B7bU9Q+GWsXItNa8KRMZ2sZ5OIprXcf4mwu0nqQMnK7W6dGppHRii+Z2jv/XofRdFeN6F+1J8KtT8RQaD4jsvFHgW/uG2QnxNYfZ4XJ6AuCQv1bA969nkjaJgCVIIDKynIYHoQe4rkqUJwV3sW7p2asMooorEAooooAOtJ3paKACijtRQAUUVxvxY+IU/ww+Fn/CR6focGt6reala6Vp+nzyGNZ5pnxjcAcfLuP4VpSpupLlQn5HZUV4dbfH34hQ3d9Z61+zveyTWFw1pdNo2vwXGyRVViApAJ4YdCfTqDW5of7Qvg+/8AE+m+HfFPhDxr4GvtTnFtZza/p+y1lmb7sYlUkAk8DOBW31WX2WmO0luj1WuE+OMWpz/ssfEOHRg5vTospAj+8YxzIB/wDdXeyRtFM0bjDKcGlikEbndGsiMCrxuMq6nggj0rOjL2dROQntdHk/wu+I3gDw/8Bvh7p739rp+n3WiW8dnIxAjklVAJoyTwJBIHyDyefQ1hP+0l4e8MfF7VPC/ivWdOWyupBc6Xdi4UoIyAGikYE+W4YE/NgEMOeteXfHn4JN8PtBgtPh14tltfDXjTXIdKPhG9gWeO3nnOWktnbPlgbfTIGOTxj3m28G/s0+ELMaEmn/Dq0EY8thdSWrTOQMEszksSfc10VqTu5t6PY1TpJXs3c6aP4qeC5dPF4ur25hxu8xZ4mXH+8GxVDSfGPhD4qvd6Jatb6jpUUiFpY33o08UiyqFcfKSpQEhScd65a6/Zz/Z48YW0k+leGNBcSD/W6VMCPqPLbj8K8d1jwpr/AOz7Jcv4C1ddQ8Oi5KtousS7USUnA8i4HMbN6MCpPU5xnlba66mlOlSqXUL3Ppb4t+EvDfjb4dXOj+J7GG6imISPzFBdGP8AEh6gjrkelcB+ylr+pa5+zW2laretez+GdYudEiuGbczQR7THn2AbaPZRXBeB/i//AMLL0y+h1m5svDl5GXtBZzaoHvoZM7SfLkRduO33uaf8BtMsfBv7ZviLwX4M81fD7eF0n1a3MpkWO6R1COxP/LQhsn/fNa4duUp0pK10FSjyUbN7an1DRXIfEP4laH8NrLSI77SdX17W9bmaDStD0iMPcXRQAu3JAVFBGSfX8sLw7+0B8Ntb1yPw9r0mqeBPEDnaumeKrf7L5h/6ZzcxsPT5ufSksLNxujmv1semUdqklglhxvX5WGVYHIYexqOsGnF2YJ31QUUUUhhRRRQAV5F8X1GtfH34G+DT80J1a7164Q9MWsOUJ/FjXrteJeOr0R/tsadcE/LoHw4v9QH+y7yFSfyArrwq+J+Quv3/AJGT4WnOoaPPrJyzapf3eo57kS3Dsv8A46VFcB4g+FniPwX4Q0Dw3rfim/1x/GXj3Tfs0d5nfbRq7SMeScHAGcY+gr334eaFp/hH4deG4riMajrR0u3ZIRwsX7pSWYnhR3LH8K5DxVdyeI/2svg5o0l79t8q/wBR1WYqMRIYbYBAg9AWPJ6mtKLvUSRq5722PfL9t2pTn/ax+XFRwojSfvWKRqpd2HZQMn+VNkbfM7nuxNZHi25ksvhZ4uvoWKSW+h3sqMOqkQsQf0rnglUra9WYPSOh8R/Ezx3qP7Q3iEz6pomuaV4TEE8HgtYtqQvdjKG4unGW5KkAAbc8Z655W+8FeGNXsNQ8U6p4PPhrw7pyfLpVtbAXdxIoAfLcnYHyowfmxknFQeFL22bwD8O18EeGdY8QeI7ORrrXtTsI5J2trffIi2RGNqAJtcDOCWJPPNerR3ln8Q9LbQtHvruxnnv7bT75ZIzBc2SSTIsm5G5U7C2D0714Oe4rF08TTpw+GTSutOW7s/vVrN7dNT73IaOEWHnN/FFPR63sr7fLbr10PF/Delf2jr8cui+FL/wuQw2XOkazsvIR2Zosjd7jr7Gux8V6t4v042+l/Ea9vvEegRzx3J1KywtwAjZzLEfllGM5Iw3Ocms74/3/AIb8I/HzTvBngLwWvhdfDsiw3MggjD3YJBWbzgPMdWRsneTyMjvXpPiOO31XwUbyN4rhVVZVeMhlYdGwR1GCaxzPF18tr0teanLpr+bbf4/I7csw+GzahKUo8s110/RJfh8xvwe+AGv/ABM8An4qQ/FO+8J/8JBqV5ci3t9OSZ9nnMu5JSwZSdp6egr6c+Fvwm8I/CjQbnSfC32y91DU5RJqWtai/mXV646bj2UZOAPU9SSa8g/Yw1yeT4b+M/ANxKXTw7q4ntAx5SC4BO0ewZGP/Aq+j5Wvk0y/k0pA+oraTNaK3Rpgh2D88V9Y6nNKMYaKSWvWzPz3F+0hUnTqP4W0fIPxi8d3Oo/FPx34y0eRnk0VI/APhYIeWvpSDdSp/tLnbn0rI1Dxzaw6T4h0HxnYW3ifwz4btLXTLhrmITTalqr4DLGScA+pGCDzmq/g3wrc6/8ACnwZ4i0q7W4v9Ch1C7l025G1ptckdgzzMT8pRscEdNtcjqdndeBoNPs9ftJpYPDUX9rzO6ErrGuXJygQ/wDLQR56juPetJtSkbU4JLl/r+v8z6D/AGc9R1TSvjN4v+Gul6hqV74M0/SIb9LW/lM/9jXbtxbRyHJClSx25ONv1z9E1518C/h1c/DP4NwWmtHzPFOuSf2trs7csZ5ORET6IuFx67j3r0WubFSvJR6o5G05NrYKKKK5QCiiigA7V8/fELJ/a28b84I+E82z/v4+a+ga8r+J3wb8VeNviOfGvgbx/p/h69n8OP4evra/037SksDMzMd24bfvDnHGOvNdmF15o9WK6i7sow6sZvDFlY2YeK2NtF5jM26SchBy7dx6DoK5/wAFBr/9uLRY8ZXSPB15d/7rS3Ij/kBXkfiHx74z8CXenaHY/ED4V+NZWn+xNFpUs3nW4SMkvKFJAUBMZGea0fgf8bvCVp+0Z4j8S/ErxBovh5rjQbfSbOSIyvC584u3LLlexJOAPWtqcHCpZ7nTOlJ0nOKuj7NHSvGv2kdSvZvDngn4b2uoS6daeM9Ya21W6gba5sYU8yWJW7bhgfmOhNeygxSW8NzbXENzbTxiWG4gcPHKhGQysOCCO9eF/tg+G9H1r9lu61/UL65sr/w9dLPp0luQDNJN+5MJ74O/Jxz8v1rnw8ZKco7Ss7eTMIOLnFva5wtx8T/hVpFl/wAItZeINI0rTLZTDHp9jLsigGMdV/j9WJ3E85rzvxd4l8DxXdn4m8D+Kli1XTbYwyPErXq3MC8hJ8Nk7eodmBHrVTWPBp8HeLtP8M+ALn7BqaadDda5aXI+0WKBYFDyOrcq7y5UBSM89AK5DxZb+MNY8At4g1O+s/sEBS5i0/ToPKhnCtks+SS4wDjPHevgaWVUoYpVZVpPmdm5P4rtrWPK1Z2dtbW1P0rDuUqP7uFuVX06aJ73Turq+m5678Ldd8XS6ZL4i1nTtPsL3UMXUV3bxAyTI+T+837m38A5yeGA7VveIZGuNF1GaYJueJ2bYgUE49AABTNEvrfUvDdhf2uPJmgR0A7DHSsjxdqqwaS1tC+5nZoJE9Mpn+q18/Vq1MTimrW121sj6fD4eFGCtq7b2V2an7HcxT45fE2xzgTaXaXAX12sRn/x6vry2KpcCZ5VhjiBkklY4CKvJJPpivhP9nbxXYeFf20bS0ur2BLbxNpcmksd4O2fIeMH0JKBR7sK7345fHnWfEfjW5+CPwyW3ttOvJ30fWfEspyxwpN0sPOFSNN25+eeBjqf13CwVShRm3ZJL8D8hzqhP+0K0Yrd3+Ryem+IPEXjD4m6pbfC6G0sLz4jeIp7/TTPGWjsrC3Ty5L50HeVkZsdyPcV7l4S/ZbubLxxpni74mfEC98c3ekSi5stNW0S1to5hyruu4l9p5A459a+avDGiNqmqaj8SpvFep+FfCUtuNG0jTtHmEN7d6fAQigy4zDGxjySMs5zxjmsXUNY+GcOtRW3grQ/Ekevu2LaXRNcu5tQd/UAMwJ+ooeZ4dVXSinKfWyvb9DSOT4qpR9rFqMO7aV/vd/uP0XmaR7h2mBDk5IIxUdeU/s9aj8cNS8EXtj8aPDtzarbAPpWsag8SXlwmf8AVTxKc7gMHcQM8555Pq1TiKTpy16njLRuPbsFFFFYDCjNGecUhpMBa87/AGgNXj0P9lHx3dtqy6ZNc6ebK2myQ0ksh2iJcclmBK8euegNehj1ryb9p3RJNW/Zi1HVre8htrnwvfW/iKITgmOYwk/u2x6hjj3x9a6cH/EF1SfdHzncT/Dq18H6R4Q8b/D5PC6GyhSEahpZsbjd5Y3SR3QUMzk5OSx68jtUXwysPDnhD4PvrepWdvfHXp3kmfUIElkns/MMNvAcjjcAXO3GS4PYVd17xZ4xvvB72ni3wHqN5b6raCdo7SRL6Meam4MyAkq43A8gEGvI/BWsav4i8e6B4R8RyvFp2iqgt4GjMO94wPL8wHvjBx7V8q5V6lCtaUo2d37ylZK7fK1rq7Kz2P0elh6CqUrxjJNWVk0m3ouZPyu77s+1v2Upbu5+Bus+G0klubXw94nvdL09nYtttgVdVyew3kV578afil4M8b/tD+HvhXceIbOHw14Zvo77Uy26T+1dS3BIbSNVBLBWYbj0GWyRtFcbF4R0vwf4F1a4/wCFn+PfD+nyxPea3YaTcIsN/KAS7qxIMRfoRhu30rzrUvh7Ppfg/wAE+F9Fs4rTxLLaz+MLu5ZN8ytlfstuX64UYyP72419JQzXCYii60J9LN9tP6/A+TqZNiKOK9nOOrb5UdR8RF8aaJ468VXmm6TLrVj4hMYkuYSFmhliV0wcnhDvLd+TXI6n4k8TXXgGw8DP4OvbbVobGLTmnIzbyKiBFkDdsrgkc859a9B8H/E2XWn8SnxmkOiX8cy6naWTuMC2YeXIqH+IrIoYjrh89BXGa18aGfxbZ3mmW0h8PwPJE1z5ZbzptpwAByQOenc18lCGLU1QlRU+VJ813ZtL3fJvpZbn3dGdDl9qqjhq4taaXav006O72R2un6vp/wAPfBWjaTrNwsTJbOzhjgqqLnNcfq9jJqXhSbx/8QdTu/D+gXJMlhpNsdl5qIP3WbPMcZAGAOSOeBzTvhz4euPiz8XrzxX43tnXw14biW4e2n4E8rcxROOwwpdl/uqB/FVfxPaat8brrxN4re4RbWxBttIhlbZEwVv3kme2VUqD2rvweAoYD/acU/fla76JyfT79+iVzz8bmNfG1XhMIrRj97sv69dDldU8O+I9Q0jQl8HaBY2N9qO3UtN0PSbaSfVFgQ5S6kmC4QEgEfMDyDWTeW3xA8F2Pl+I9P1nQri7hl015NR05o4xDO4MrrMwx5jHJZs5xx0r0L4f3Wg+LLtvEup/Ee/0bxBeRraLpul+THHBbxnEUJ8wEv8AdBxx2r27S5tVsLJ7K91UatbsNrx3FsEjmT+7LFuZG/T6Ct8dxBDAyVOcU7b73XpdWfa6epx4TJamJi5Qe+11o/mnda90eE+PPEltpmgWthoyrdW0UaWGlQIPMWXAADAD73TPvx61c+H2q/ED4ZaBPcaXrmg+EdUnBlvbxNMjv9RlHXEkkmUiUf8APNMe/NcxqUVr4L+KOpy3FjcWmjpJdyeGmdSUCeaVkWInqysCg7jn2NUddg8R6zCmnQwRLFHie/lnYrEx+95II5YAdcdfUU6EamEtToz5U9XN7u/a/wCPW7PRqqhj6ftK0OZR0UF387ee3krn3x+zx4t+IPjn9n+DxX8R76O9ur++lOmzfZEtne0XCq7KgA+Zg5HHTFem5rzX9nfxbrnjf9l7w34h8Qw2UNy8lxBBHZW4t4o4IpGjjVEHAAVQPwr0rtXu4xv2n3H5p1eltWFFJ9aWuUYnSig0maQAapa9oOk+LPBmr+EtdR30zV7R7O42HDKrDG5fcHke4q7Sg1dObhJSQNXR+bfxB0H4i/DT4ia38OpPG0V/Do8cAS8jQ7njlXMSsD919gyRyOOprmfAGsWnnXVlNK82pPcNNLNNj5wMAZJPPfgetfdHxg/Zt8PfF7xhH4rtfFt/4U1uWGO2vpIbdbiG8ROEYoSNrgHAbPTAxXwh478LW3w++IWtfC/xdazSTaPdOtrqtrHtkkib50kZe6srBvbJ9KvFYKlUpy9nFWk+iV/n39D6vJ84m5wVSd5RW0r2+XRep2HiPxX4v8bavpnww0nSNKnn1O5jiWKC6Je4VTu2Nu4jB28kk1674T+F2o+NfEeq+KfidF4m0+ZY47PSHGoJa38CK7u7N5OY9uXCqCDkIDXjX7LWlWMn7WOjyW14L6Kysr29EhiaMhlt3UZB7gsK9/07TtV1SbxV4pHjfxjpsieI7rT4YdNhjvraKKGOIDdbOpP3i2ShFY08JTwtL2NFJLd6PVvydzmzLHVMRiHOT1W2t7fNGT4j/Zk03xDJG7fE3VpfKOY11fSYLor9ZEZCfxHNOt/2ftdtoILZPiXpQhhPyCHw0uf/AB6XB/lV5vFPiuzcrH8WvA84H8OuaLcadKP94CTAP4VzHjP4xeOfDGgS39t4n+G+psqsRHpqXM7EgZ5ywAz0yTUOhzpQcYtLbT/gGdPG4qLbjUld+f6nA3HxA/4Rj9m/U/D9sgk1TVpLi5vdRE0aubt52iMBhX5kKRRI3oO3WrWhJbzfA/WvDUF1FZvJpPmRSO20KPLy2T74/U16p8Q/AXhu/wDDX/CUW+g2Nvq+r2pS5uIogCzSwk5z65PXvXzDBcSXthY2l/Obez1OxGmtKP8AllcREgBvryPeuXHUY4mEVH3eVp/drt5JM9rI6yj7W+rkvz8/Vo9F8HfFLTLmx0vwv4q8NWdhbG2jW1zBGY2G0YOMfeIwfU57mvZrSS0e0j+xSRtCFATyzkAV832HhG5vddlvfEZtL9mXy4YIYzsyT97B6HgAAdK920HTbHwp4YtYGhSGRykb4JJLMcBcn0z+hr5PiKjh+dSoybb6bq/ld3PrMohXhStWil6WT+aWhF8RfDdt4n+C19oqRquoaSz6xosgGWSdcyTRD2kUMcf3lWvCYtQ1rxToGlaHo6G98Q+JJRbWVpB0Te2049ABnJPuegr1/wAT+K/7O8UmK3nVkto1llTP9xtzY/A7T9a7j9iP4Z6RYfD24+L1/ZmbWb25msNKeblbW2Xh2jHZmbepPouO5z9Bw5RdfCr6z9h3Xez6fefPcQYl5ZOc6H/LxWt/e7/d/mfSPg7wnaeAfhl4e8C2LiSHRrGO1aQDAkkxmR/xYsfxrXORS5JOSaaTXu1ajqScmfnaVgySadSDilrMY09aKU9aTFNgHagcUdaXAFIAzmvmv9rn4d6rJaaP8efBcP8AxPvDG2PU40XJmtQcrIR/EFywb/Yc9lr6Up6MgDpLEk0MimOWKQblkQjBUg9QRW9Cootxns9xxk4SU47o+L/hn4w0Dxp+154b8R6HHDBDfeDLyKS1jABt51Ll42A7jHXuCD3r0T4aziOfxro8jAXFr4ou52jPUJOkUiN9CCcfQ15h8R/hNqP7MnxzsPjb4G0eTWfAomk+02UbEPp4mRo3iY84TDnY54BwrdiehEtv8Q5I/ih8GPElvDrohWC+027OxLxF5WKdeSki5IV8EEccjmorYZUIKnH4bWT+dz0lUVaTqLqezvhl/eYKj+90FeAftBa4Lzwne6fasYoYbWUBdpX7S0ihBj2BZcZ69q1D8Tvig4fTW+FviBdSX5WEVojRA+omL7CPf9Ki0f4beMvGfiS11z4lJb6ZptrOt2ukRTi4nupFOUM8g+UICAdi5zgVywg4SUpbI2ilHVs7rxbFJa+CLG1mUtAsEcRYDmKRVG0/Q4ZT+FfJvi3SrCHW9RsJ2MOianceYs+MGwvO6t/dDfeB6HJr6s8b6pd3mnNZw2skFmGDSXNwPL80joqKeTz3xXh3jVtFhtbi/wBW0Zr22tbVnujuKK65GyI9nJYgjP3evfmKesrd/wAzrwlR0fe+9d12Z5zoXjYaTfLo/iC8jhvLUjyr+N9ySAdCSOhrbv8A4inXvEdpZx6z50FqGubi6yFjRQMAA8ZJJHPtVf8A4mN1YPZ6X4R8OeH7KVcs80S3MuPpgLn65riNG8C6p42+Jb+CfA2nzeINSu5EEM6NsSEDmR32jaEBP3jwAOMkilTy7CYmq3H4rdLNK+l/L0ufQVM0xmFoqVWNo36723t/m7HW+ENG8YfGf4pXXhTwJZPKLiFbeW/kyI7K23/vJ5D2BzgDqeg5r9KPDPhnSfBHgLRfBegg/wBnaParaxMRgyEfekPuzZY+5Ncp8GvhDoXwS+Go8NaXIl5q92RNq+qBcG5lA+4vcRrkhR9T1JrvTzxXpzVOjH2NJevyPh8dj6uOqc9R6K9vmIPaig+lA6VzHIFOzTcZpe9AgNJSmkpgGcClFJQOKQB1NLRkGloAXKPby21xBFcW0yGOa3mQPHKpGCrKeCCK+W/iN+yDcQa/L4z/AGfde/4R7VCS8mgXExSFz1Ihk/hH+w+V9CvSvqOjPNdFLEOC5WrrsOMpQfNB2Z8EXPxs+K/w1v10L4q+E9V0q4Q7RcvbgpJ7qW+Vh7q5rbt/2i9I1KEbPFdraMR0ltjEw/EjFfb1y0d9YPY6lbW1/aPw1veRLKjD3DCvOtX/AGf/AID69cPPqXwo0NZX5L2O+05+kRUUOjhqmqbj/XzOuGOa+OH3Hyrf/E/wlcSG61DxhaXEmPvNKZD+AGa878ffErw74i8L3Hhvw99t1C8unRVEUDBThwxGD8xzjsK+27f9mD9ne2l81PhhbysDkCe/uXX8jJg13/hvwh4J8Fx7fB3gvQNCbGPNsrNEkP1fGT+Johh8PTalzNtGksx092P9fifD3gj9nD41fFkRXHiaH/hA/CzYLyXqFbiVPRIeGbj+/tH1r7K+Gnwu8D/B/wAKnQ/A2mmN5gPtmqXGHurxh3d8cD0UYA7DrXYySyzPulkZz7mmUe2jCPs6EeVHPisXXxcuevK4nelzRkUVznOJ3pKUmkJzQAUvQ0go60wA0UGkyPWkAuKKTIoyKAFozSZo4oAXPancUzNGRQMfRkU3NJkUBYdkUcZpKSgGOyKTNJ2oyKAA0vekzRn3oC4tHakzRmgQtFJnijNMD//Z" alt="Logo Warung Saya" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <img src="data:image/jpeg;base64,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" alt="Logo WARUNG RASA" style="width:100%; height:100%; object-fit:cover; display:block;">
+              <span class="brand-logo-ribbon">WARUNG RASA</span>
             </span>
             <div style="min-width:0;">
-              <div class="brand-title">Warung Saya</div>
+              <div class="brand-title">WARUNG RASA</div>
               <div class="brand-sub">Pesan Antar &amp; Warung</div>
-              <div id="fb-sync-status" style="font-size:11px; font-weight:600; color:var(--muted); margin-top:2px;">Menyambungkan cloud...</div>
+              <div id="sidebar-hours-text" style="font-size:11px; color:#FCE9C8; font-weight:600; margin-top:2px;">Jam Buka: 08:00 – 21:00 WIB</div>
+              <div id="fb-sync-status" style="font-size:11px; font-weight:600; color:#F2DFC9; margin-top:1px;">Menyambungkan cloud...</div>
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
             <span id="sidebar-store-badge" class="badge badge-success">
               <span class="dot"></span><span>Buka</span>
             </span>
-            <button id="kasir-logo-btn" type="button" title="Masuk Halaman Kasir (Khusus Pemilik)" aria-label="Buka Halaman Kasir" style="width:34px; height:34px; border-radius:999px; background:var(--soft); border:1px solid var(--border); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <button id="kasir-logo-btn" type="button" title="Masuk Halaman Kasir (Khusus Pemilik)" aria-label="Buka Halaman Kasir" style="width:34px; height:34px; border-radius:999px; background:rgba(255,253,249,0.16); border:1px solid rgba(242,223,201,0.45); color:#FFFDF9; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"></rect><path d="M7 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"></path><path d="M7 15h.01"></path><path d="M12 15h.01"></path><path d="M17 15h.01"></path></svg>
             </button>
           </div>
@@ -721,6 +1239,36 @@
       <!-- VIEW 1: KATALOG & KASIR -->
       <section id="view-katalog" class="app-view pos-grid">
         <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="hero-banner">
+            <div class="hero-top">
+              <div>
+                <h1 class="hero-title">Selamat Datang di WARUNG RASA</h1>
+                <p class="hero-sub">Masakan rumahan hangat &amp; hemat — cocok untuk makan sendiri, mahasiswa, hingga keluarga.</p>
+              </div>
+              <span id="hero-store-status" class="badge badge-success" style="flex-shrink:0;">
+                <span class="dot"></span><span>Sedang Buka</span>
+              </span>
+            </div>
+            <div class="hero-pills">
+              <span class="hero-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+                <span id="hero-hours-text">08:00 – 21:00 WIB</span>
+              </span>
+              <button id="hero-promo-btn" type="button" class="hero-pill hero-pill-btn">
+                <span>🔥 Paket Hemat &amp; Mahasiswa</span>
+              </button>
+              <a id="hero-map-btn" href="#" target="_blank" rel="noopener" class="hero-pill" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Lokasi Warung</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="closed-warung-banner" class="closed-banner" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span id="closed-warung-text">Warung sedang tutup sementara. Buka kembali sesuai jam operasional.</span>
+          </div>
+
           <div class="card top-bar">
             <div>
               <h2 class="h2">Katalog Menu Hari Ini</h2>
@@ -737,91 +1285,174 @@
             <button type="button" class="cat-pill" data-cat="Lauk Pauk">Lauk Pauk</button>
             <button type="button" class="cat-pill" data-cat="Minuman">Minuman</button>
             <button type="button" class="cat-pill" data-cat="Paket Hemat">Paket Hemat</button>
+            <button type="button" class="cat-pill" data-cat="Paket Keluarga">Paket Keluarga</button>
+            <button type="button" class="cat-pill" data-cat="Paket Mahasiswa">Paket Mahasiswa</button>
           </div>
 
           <div id="web-menu-grid" class="menu-grid"></div>
         </div>
 
-        <!-- Checkout Panel -->
-        <aside class="card checkout-panel">
+        <!-- Keranjang Panel (Ringkas di Katalog) -->
+        <aside id="katalog-cart-panel" class="card checkout-panel">
           <div class="panel-head">
             <div>
-              <h2 class="h3">Keranjang &amp; Bayar TF</h2>
-              <div id="cart-subtitle" class="muted">3 item dipilih • Pesanan #WSY-049</div>
+              <h2 class="h3">Keranjang Pesanan</h2>
+              <div id="katalog-cart-subtitle" class="muted">0 item dipilih</div>
             </div>
-            <span class="badge badge-warn">Menunggu TF</span>
+            <span id="katalog-cart-badge" class="badge badge-warn">Belum Ada Item</span>
           </div>
 
-          <div class="segmented">
-            <button type="button" class="seg-btn active" data-mode="antar">Pesan Antar</button>
-            <button type="button" class="seg-btn" data-mode="meja">Makan di Tempat</button>
-          </div>
-
-          <div class="dest-box" style="flex-direction:column; align-items:stretch; gap:10px;">
-            <div class="dest-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F4423" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <div style="min-width:0; flex:1;">
-                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                  <div id="checkout-dest-title" style="font-size:13px; font-weight:700;">Alamat Warung</div>
-                  <a id="store-open-map-link" href="#" target="_blank" rel="noopener" class="link-btn" hidden style="text-decoration:none;">Buka Maps Warung</a>
-                </div>
-                <div id="checkout-dest-desc" class="muted">Alamat warung belum diisi</div>
-              </div>
-            </div>
-            <div id="buyer-delivery-box" style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:8px;">
-              <div class="field">
-                <label for="buyer-address-input">Alamat Tujuan Pembeli</label>
-                <textarea id="buyer-address-input" class="input" rows="2" placeholder="Masukkan alamat lengkap / patokan rumah Anda..."></textarea>
-              </div>
-              <div id="checkout-map-status" class="muted" hidden style="font-size:12px; color:var(--primary); font-weight:600;"></div>
-              <div id="checkout-map-actions" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                <button id="buyer-gps-btn" type="button" class="btn-chip">Pakai Lokasi Terkini (Maps)</button>
-                <a id="checkout-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none;">Buka Maps</a>
-                <button id="checkout-share-map-btn" type="button" class="btn-chip" hidden>Bagikan Maps</button>
-                <button id="buyer-clear-gps-btn" type="button" class="link-btn" hidden>Hapus GPS</button>
-              </div>
-            </div>
-          </div>
-
-          <div id="web-cart-items" class="cart-list"></div>
-
-          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
-            <span id="checkout-rek-owner" class="muted" style="font-weight:600;">Rekening Tujuan (a.n. Pemilik Warung Saya)</span>
-            <div id="checkout-bank-grid" class="bank-grid"></div>
-            <div id="checkout-rek-box" class="rek-box">
-              <span id="selected-rek-number" class="mono" style="font-size:14px; font-weight:600;">7340 8821 90</span>
-              <button id="copy-rek-btn" type="button" class="link-btn">Salin Rekening</button>
-            </div>
-            <div id="checkout-ewallet-box" hidden style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:12px; background:var(--soft); border:1px solid var(--border);">
-              <div id="checkout-ewallet-hint" class="muted" style="font-size:12px; line-height:1.45;">Salin nomor di atas, lalu buka aplikasi untuk transfer sesuai total tagihan.</div>
-              <a id="checkout-ewallet-link" href="#" class="btn-secondary" style="padding:8px 12px; font-size:13px; text-decoration:none; justify-content:center;">Buka Aplikasi DANA</a>
-              <a id="checkout-gojek-link" href="#" class="btn-secondary" style="padding:8px 12px; font-size:12.5px; text-decoration:none; justify-content:center; display:none;">Atau Buka GoPay via Gojek</a>
-            </div>
-            <div id="checkout-qris-box" hidden style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px; border-radius:12px; background:#fff; border:1px solid var(--border); text-align:center;">
-              <span id="checkout-qris-dynamic-badge" hidden class="badge badge-success" style="font-size:11px;">QRIS Dinamis • Nominal Otomatis</span>
-              <canvas id="checkout-qris-canvas" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;"></canvas>
-              <img id="checkout-qris-img" src alt="QRIS Warung Saya" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;">
-              <div id="checkout-qris-empty" class="muted" style="font-size:12px; line-height:1.45;">QRIS belum diupload kasir. Silakan pilih DANA, GoPay, atau Transfer Bank.</div>
-              <div id="checkout-qris-hint" class="muted" style="font-size:12px; line-height:1.45; display:none;">Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.</div>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="web-sender-name">Nama Pengirim / Pembeli</label>
-            <input id="web-sender-name" class="input" type="text" placeholder="Contoh: Budi Santoso">
-          </div>
+          <div id="katalog-cart-items" class="cart-list" style="max-height:320px;"></div>
 
           <div class="forest-box">
             <div class="total-row">
-              <span style="font-size:13px; opacity:0.9;">Total Tagihan</span>
-              <span id="web-cart-total" class="total-val nums">Rp 47.000</span>
+              <span style="font-size:13px; opacity:0.9;">Total Sementara</span>
+              <span id="katalog-cart-total" class="total-val nums">Rp 0</span>
             </div>
-            <button id="web-confirm-tf-btn" type="button" class="btn-tonal">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
-              <span id="web-confirm-tf-label">Konfirmasi Sudah Transfer</span>
+            <button id="go-checkout-btn" type="button" class="btn-tonal" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              <span>Pesan Sekarang</span>
             </button>
           </div>
         </aside>
+      </section>
+
+      <!-- VIEW 1B: RINGKASAN PESANAN & PILIH PEMBAYARAN -->
+      <section id="view-checkout" class="app-view" hidden style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card top-bar" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button id="back-to-menu-btn" type="button" class="btn-secondary" style="width:auto; min-height:40px; padding:8px 14px; font-size:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"></path></svg>
+              <span>Kembali ke Menu</span>
+            </button>
+            <div>
+              <h2 class="h2">Ringkasan Pesanan &amp; Pembayaran</h2>
+              <div id="cart-subtitle" class="muted">0 item dipilih • Pesanan #WSY-001</div>
+            </div>
+          </div>
+          <span class="badge badge-warn">Langkah 2 dari 2</span>
+        </div>
+
+        <div class="checkout-page-grid">
+          <!-- KIRI: 1. Item yang Dipesan & Alamat -->
+          <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+              <div>
+                <h3 class="h3">1. Item yang Dipesan</h3>
+                <p class="muted" style="font-size:12px;">Periksa kembali menu, jumlah, dan alamat pengantaran Anda.</p>
+              </div>
+              <button id="checkout-edit-menu-btn" type="button" class="link-btn">+ Tambah Menu</button>
+            </div>
+
+            <div id="web-cart-items" class="cart-list" style="max-height:none;"></div>
+
+            <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:12px;">
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-mode="antar">Pesan Antar</button>
+                <button type="button" class="seg-btn" data-mode="meja">Makan di Tempat</button>
+              </div>
+
+              <div class="field">
+                <label for="web-sender-name">Nama Pengirim / Pembeli</label>
+                <input id="web-sender-name" class="input" type="text" placeholder="Contoh: Budi Santoso">
+              </div>
+
+              <div class="field">
+                <label for="buyer-order-note">Catatan Pesanan (Opsional)</label>
+                <input id="buyer-order-note" class="input" type="text" placeholder="Contoh: Tidak pedas, sambal pisah, es dikurangi...">
+              </div>
+
+              <div class="dest-box" style="flex-direction:column; align-items:stretch; gap:10px;">
+                <div class="dest-left">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6F4423" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <div style="min-width:0; flex:1;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                      <div id="checkout-dest-title" style="font-size:13px; font-weight:700;">Alamat Warung</div>
+                      <a id="store-open-map-link" href="#" target="_blank" rel="noopener" class="link-btn" hidden style="text-decoration:none;">Buka Maps Warung</a>
+                    </div>
+                    <div id="checkout-dest-desc" class="muted">Alamat warung belum diisi</div>
+                  </div>
+                </div>
+                <div id="buyer-delivery-box" style="border-top:1px solid var(--border); padding-top:10px; display:flex; flex-direction:column; gap:8px;">
+                  <div class="field">
+                    <label for="buyer-address-input">Alamat Tujuan Pembeli</label>
+                    <textarea id="buyer-address-input" class="input" rows="2" placeholder="Masukkan alamat lengkap / patokan rumah Anda..."></textarea>
+                  </div>
+                  <div id="checkout-map-status" class="muted" hidden style="font-size:12px; color:var(--primary); font-weight:600;"></div>
+                  <div id="checkout-map-actions" style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                    <button id="buyer-gps-btn" type="button" class="btn-chip">Pakai Lokasi Terkini (Maps)</button>
+                    <a id="checkout-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none;">Buka Maps</a>
+                    <button id="checkout-share-map-btn" type="button" class="btn-chip" hidden>Bagikan Maps</button>
+                    <button id="buyer-clear-gps-btn" type="button" class="link-btn" hidden>Hapus GPS</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KANAN: 2. Rincian Pembayaran & 3. Pilih Metode Bayar -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 class="h3" style="padding-bottom:8px; border-bottom:1px solid var(--border);">2. Rincian Pembayaran</h3>
+              <div class="summary-row">
+                <span class="muted">Subtotal (<span id="checkout-item-count" class="nums">0</span> item)</span>
+                <span id="checkout-subtotal" class="nums" style="font-weight:700;">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span class="muted">Biaya Layanan</span>
+                <span style="font-weight:700; color:var(--success-text);">Gratis</span>
+              </div>
+              <div class="summary-row" style="border-top:1px dashed var(--border); padding-top:10px; font-size:15px;">
+                <span style="font-weight:700;">Total Tagihan</span>
+                <span id="checkout-summary-total" class="nums" style="font-size:18px; font-weight:800; color:var(--primary);">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <h3 class="h3">3. Pilih Bayar Lewat Apa</h3>
+                <p class="muted" style="font-size:12px;">Ketuk metode pembayaran di bawah untuk melihat QRIS atau nomor transfer.</p>
+              </div>
+
+              <div id="checkout-bank-grid" class="bank-grid"></div>
+
+              <div id="checkout-pick-prompt" style="padding:12px; border-radius:12px; background:var(--soft); border:1px dashed var(--border); text-align:center; font-size:12.5px; color:var(--muted);">
+                Silakan pilih salah satu metode pembayaran di atas (QRIS, DANA, GoPay, SeaBank, atau Bank lainnya).
+              </div>
+
+              <div id="checkout-payment-detail" hidden style="display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:10px;">
+                <span id="checkout-rek-owner" class="muted" style="font-weight:600;">Rekening Tujuan (a.n. Pemilik Warung Rasa)</span>
+                <div id="checkout-rek-box" class="rek-box">
+                  <span id="selected-rek-number" class="mono" style="font-size:14px; font-weight:600;">7340 8821 90</span>
+                  <button id="copy-rek-btn" type="button" class="link-btn">Salin Rekening</button>
+                </div>
+                <div id="checkout-ewallet-box" hidden style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; border-radius:12px; background:var(--soft); border:1px solid var(--border);">
+                  <div id="checkout-ewallet-hint" class="muted" style="font-size:12px; line-height:1.45;">Salin nomor di atas, lalu buka aplikasi untuk transfer sesuai total tagihan.</div>
+                  <a id="checkout-ewallet-link" href="#" class="btn-secondary" style="padding:8px 12px; font-size:13px; text-decoration:none; justify-content:center;">Buka Aplikasi DANA</a>
+                  <a id="checkout-gojek-link" href="#" class="btn-secondary" style="padding:8px 12px; font-size:12.5px; text-decoration:none; justify-content:center; display:none;">Atau Buka GoPay via Gojek</a>
+                </div>
+                <div id="checkout-qris-box" hidden style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px; border-radius:12px; background:#fff; border:1px solid var(--border); text-align:center;">
+                  <span id="checkout-qris-dynamic-badge" hidden class="badge badge-success" style="font-size:11px;">QRIS Dinamis • Nominal Otomatis</span>
+                  <canvas id="checkout-qris-canvas" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;"></canvas>
+                  <img id="checkout-qris-img" src alt="QRIS WARUNG RASA" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;">
+                  <div id="checkout-qris-empty" class="muted" style="font-size:12px; line-height:1.45;">QRIS belum diupload kasir. Silakan pilih DANA, GoPay, atau Transfer Bank.</div>
+                  <div id="checkout-qris-hint" class="muted" style="font-size:12px; line-height:1.45; display:none;">Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.</div>
+                </div>
+              </div>
+
+              <div class="forest-box">
+                <div class="total-row">
+                  <span style="font-size:13px; opacity:0.9;">Total Tagihan</span>
+                  <span id="web-cart-total" class="total-val nums">Rp 0</span>
+                </div>
+                <button id="web-confirm-tf-btn" type="button" class="btn-tonal">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+                  <span id="web-confirm-tf-label">Pilih Metode Bayar Dulu</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 2: RIWAYAT PESANAN -->
@@ -894,6 +1525,8 @@
                 <option value="Lauk Pauk">Lauk Pauk</option>
                 <option value="Minuman">Minuman</option>
                 <option value="Paket Hemat">Paket Hemat</option>
+                <option value="Paket Keluarga">Paket Keluarga</option>
+                <option value="Paket Mahasiswa">Paket Mahasiswa</option>
               </select>
             </div>
             <div style="display:flex; gap:8px;">
@@ -919,9 +1552,36 @@
           <div class="setting-row">
             <div>
               <div style="font-weight:700; font-size:14px;">Status Warung Buka</div>
-              <div class="muted">Jam buka: 08:00 – 21:00 WIB</div>
+              <div id="store-hours-display" class="muted">Jam buka: 08:00 – 21:00 WIB</div>
             </div>
             <button id="web-store-switch" type="button" class="switch on" aria-label="Status Warung Buka"><span class="switch-knob"></span></button>
+          </div>
+          <div style="background:var(--soft); border:1px solid var(--border); border-radius:var(--r-md); padding:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="font-weight:700; font-size:13.5px;">Atur Jam Buka &amp; Tutup</div>
+                <div class="muted" style="font-size:12px;">Kasir bisa ubah jam operasional kapan saja</div>
+              </div>
+              <button id="update-hours-btn" type="button" class="btn-primary" style="width:auto; min-height:36px; padding:0 14px; font-size:13px; flex-shrink:0;">Simpan Jam</button>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="field">
+                <label for="kasir-open-time">Jam Buka (WIB)</label>
+                <input id="kasir-open-time" class="input mono" type="time" value="08:00">
+              </div>
+              <div class="field">
+                <label for="kasir-close-time">Jam Tutup (WIB)</label>
+                <input id="kasir-close-time" class="input mono" type="time" value="21:00">
+              </div>
+            </div>
+            <div class="setting-row" style="padding:8px 0 0; border-top:1px dashed var(--border);">
+              <div>
+                <div style="font-weight:600; font-size:13px;">Otomatis Buka/Tutup Sesuai Jam</div>
+                <div class="muted" style="font-size:11.5px;">Status warung ikut jam operasional secara otomatis</div>
+              </div>
+              <button id="auto-schedule-switch" type="button" class="switch" aria-label="Otomatis Buka Tutup Sesuai Jam"><span class="switch-knob"></span></button>
+            </div>
+            <div id="hours-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Jam operasional berhasil disimpan!</div>
           </div>
           <div class="setting-row">
             <div>
@@ -939,6 +1599,28 @@
               </div>
             </div>
             <div id="wa-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Nomor WA kasir berhasil disimpan!</div>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <div class="setting-row" style="padding:8px 10px;">
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">Kirim WA Otomatis Saat Lunas</div>
+                <div class="muted" style="font-size:11.5px;">Saat pesanan jadi Lunas, web langsung kirim struk ke WA Kasir di background tanpa pembeli klik manual.</div>
+              </div>
+              <button id="auto-wa-switch" type="button" class="switch" aria-label="Toggle Kirim WA Otomatis"></button>
+            </div>
+            <div class="field">
+              <label for="fonnte-token-input">Token API Fonnte (Gratis di fonnte.com)</label>
+              <input id="fonnte-token-input" class="input mono" type="password" placeholder="Tempel Token Fonnte di sini..." style="font-size:12px;">
+            </div>
+            <div class="field">
+              <label for="wa-webhook-url-input">Atau URL Webhook WA Custom (Opsional)</label>
+              <input id="wa-webhook-url-input" class="input mono" type="url" placeholder="https://... (jika tidak pakai Fonnte)" style="font-size:12px;">
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button id="save-autowa-btn" type="button" class="btn-primary" style="flex:1; min-width:150px;">Simpan WA Otomatis</button>
+              <button id="test-autowa-btn" type="button" class="btn-secondary" style="width:auto; padding:0 14px;">Tes Kirim WA</button>
+            </div>
+            <div id="autowa-save-msg" class="muted" hidden style="font-size:12px; font-weight:700;"></div>
           </div>
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
             <div class="field">
@@ -969,14 +1651,23 @@
           <div id="kasir-bank-list" style="display:flex; flex-direction:column; gap:8px;"></div>
           <form id="add-bank-form" style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:10px;" onsubmit="return false;">
             <div style="font-size:13px; font-weight:700; color:var(--text);">+ Tambah Rekening Baru</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="SeaBank" style="padding:4px 10px; font-size:12px;">SeaBank</button>
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="DANA" style="padding:4px 10px; font-size:12px;">DANA</button>
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="GoPay" style="padding:4px 10px; font-size:12px;">GoPay</button>
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="BRI" style="padding:4px 10px; font-size:12px;">BRI</button>
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="BCA" style="padding:4px 10px; font-size:12px;">BCA</button>
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="BNI" style="padding:4px 10px; font-size:12px;">BNI</button>
+              <button type="button" class="btn-chip quick-bank-pick" data-bank="Mandiri" style="padding:4px 10px; font-size:12px;">Mandiri</button>
+            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
               <div class="field">
                 <label for="new-bank-name">Bank / E-Wallet</label>
-                <input id="new-bank-name" class="input" type="text" placeholder="Contoh: BNI / DANA">
+                <input id="new-bank-name" class="input" type="text" placeholder="Contoh: SeaBank / DANA">
               </div>
               <div class="field">
                 <label for="new-bank-owner">Atas Nama</label>
-                <input id="new-bank-owner" class="input" type="text" value="Pemilik Warung Saya" placeholder="Nama pemilik">
+                <input id="new-bank-owner" class="input" type="text" value="Pemilik Warung Rasa" placeholder="Nama pemilik">
               </div>
             </div>
             <div class="field">
@@ -1084,6 +1775,18 @@
     </main>
   </div>
 
+  <!-- STICKY MOBILE CART BAR -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div style="min-width:0;">
+      <div id="mobile-cart-count" style="font-size:12px; opacity:0.9;">0 item dipilih</div>
+      <div id="mobile-cart-total" class="nums" style="font-size:16px; font-weight:800;">Rp 0</div>
+    </div>
+    <button id="mobile-pesan-btn" type="button" class="btn-tonal" style="width:auto; min-height:40px; padding:8px 18px; flex-shrink:0;">
+      <span>Pesan</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+    </button>
+  </div>
+
   <!-- MODAL: LOGIN GOOGLE PEMBELI & KASIR -->
   <div id="auth-modal" class="modal-backdrop" hidden>
     <div class="modal-card">
@@ -1131,27 +1834,39 @@
     </div>
   </div>
 
-  <!-- MODAL: STRUK DIGITAL LUNAS -->
+  <!-- MODAL: STRUK DIGITAL & TUNGGU PEMBAYARAN -->
   <div id="receipt-modal" class="modal-backdrop" hidden>
     <div class="modal-card" style="padding:0; overflow:hidden;">
-      <div id="receipt-header-box" class="forest-box" style="border-radius:0; align-items:center; text-align:center;">
-        <span id="receipt-icon-badge" style="width:48px; height:48px; border-radius:999px; background:var(--primary-container); color:var(--on-primary-container); display:flex; align-items:center; justify-content:center;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+      <div id="receipt-header-box" class="forest-box is-waiting" style="border-radius:0; align-items:center; text-align:center; gap:10px; padding:20px 18px;">
+        <span id="receipt-icon-badge" class="receipt-icon-waiting" style="width:54px; height:54px; border-radius:999px; display:flex; align-items:center; justify-content:center;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
         </span>
-        <div id="receipt-title" style="font-size:18px; font-weight:700;">Pembayaran Lunas!</div>
-        <div id="receipt-total" class="total-val nums" style="color:var(--primary-container);">Rp 47.000</div>
-        <div id="receipt-code" class="mono" style="font-size:13px; opacity:0.85;">#WSY-049 • Transfer BCA</div>
+        <div id="receipt-status-pill" class="receipt-status-pill waiting">
+          <span class="wait-dot-blink"></span><span>Cek Otomatis Aktif</span>
+        </div>
+        <div id="receipt-title" style="font-size:19px; font-weight:800; letter-spacing:0.01em;">Menunggu Pembayaran...</div>
+        <div id="receipt-total" class="total-val nums" style="color:#FCE9C8;">Rp 47.000</div>
+        <div id="receipt-code" class="mono" style="font-size:12.5px; opacity:0.9;">#WSY-049 • Transfer BCA</div>
+        <div id="receipt-wait-bar" class="receipt-wait-bar"><div class="receipt-wait-bar-fill"></div></div>
       </div>
-      <div style="padding:18px; display:flex; flex-direction:column; gap:10px; text-align:center;">
-        <p id="receipt-desc" class="muted">Pesanan tercatat ke Riwayat Transaksi. Kirim bukti &amp; detail pesanan ke WhatsApp kasir agar langsung diproses.</p>
+      <div style="padding:18px; display:flex; flex-direction:column; gap:12px; text-align:center;">
+        <p id="receipt-desc" class="muted" style="font-size:13px; line-height:1.5;">Silakan selesaikan pembayaran sesuai total tagihan. Status akan otomatis berubah jadi Lunas begitu dana masuk.</p>
+        <div id="receipt-wait-steps" class="receipt-info-card">
+          <div class="receipt-info-step"><span class="receipt-step-num">1</span><span>Transfer atau scan QRIS sesuai nominal tagihan</span></div>
+          <div class="receipt-info-step"><span class="receipt-step-num">2</span><span>Halaman ini otomatis berubah jadi <strong>Lunas</strong></span></div>
+          <div class="receipt-info-step"><span class="receipt-step-num">3</span><span>Pesanan <strong>otomatis terkirim</strong> ke WhatsApp kasir</span></div>
+        </div>
+        <div id="receipt-autowa-status" hidden style="padding:10px 12px; border-radius:12px; background:var(--success-bg); color:var(--success-text); font-size:12.5px; font-weight:700;"></div>
         <a id="send-wa-receipt-btn" href="#" target="_blank" rel="noopener" class="btn-primary" style="background:#1F7A4D; color:#fff; text-decoration:none;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <span>Kirim Pesanan ke WA Kasir</span>
+          <span id="send-wa-receipt-label">Kirim Pesanan ke WA Kasir</span>
         </a>
         <button id="close-receipt-modal" type="button" class="btn-secondary">Selesai &amp; Buat Pesanan Baru</button>
       </div>
     </div>
   </div>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     (function () {
@@ -1165,12 +1880,12 @@
       const orders = [];
 
       const defaultBankAccounts = [
-        { id: 'dana', bank: 'DANA', number: '0812 3456 7890', owner: 'Pemilik Warung Saya', active: true },
-        { id: 'gopay', bank: 'GoPay', number: '0812 3456 7890', owner: 'Pemilik Warung Saya', active: true },
-        { id: 'qris', bank: 'QRIS', number: 'Scan QRIS Warung Saya', owner: 'Pemilik Warung Saya', active: true },
-        { id: 'bca', bank: 'BCA', number: '7340 8821 90', owner: 'Pemilik Warung Saya', active: true },
-        { id: 'bri', bank: 'BRI', number: '0382 0104 8812 503', owner: 'Pemilik Warung Saya', active: true },
-        { id: 'mandiri', bank: 'Mandiri', number: '1370 0094 2188 4', owner: 'Pemilik Warung Saya', active: true }
+        { id: 'dana', bank: 'DANA', number: '0812 3456 7890', owner: 'Pemilik Warung Rasa', active: true },
+        { id: 'gopay', bank: 'GoPay', number: '0812 3456 7890', owner: 'Pemilik Warung Rasa', active: true },
+        { id: 'qris', bank: 'QRIS', number: 'Scan QRIS WARUNG RASA', owner: 'Pemilik Warung Rasa', active: true },
+        { id: 'bca', bank: 'BCA', number: '7340 8821 90', owner: 'Pemilik Warung Rasa', active: true },
+        { id: 'bri', bank: 'BRI', number: '0382 0104 8812 503', owner: 'Pemilik Warung Rasa', active: true },
+        { id: 'mandiri', bank: 'Mandiri', number: '1370 0094 2188 4', owner: 'Pemilik Warung Rasa', active: true }
       ];
       let bankAccounts = defaultBankAccounts.map((b) => ({ ...b }));
       try {
@@ -1180,11 +1895,18 @@
       let qrisImage = '';
       let qrisPayload = '';
       let autoLunasEnabled = false;
+      let fonnteToken = '';
+      let waWebhookUrl = '';
+      let autoWaEnabled = true;
       let activeReceiptOrderId = null;
       try {
         qrisImage = localStorage.getItem('wsy_qris_image') || '';
         qrisPayload = localStorage.getItem('wsy_qris_payload') || '';
         autoLunasEnabled = localStorage.getItem('wsy_auto_lunas') === 'true';
+        fonnteToken = localStorage.getItem('wsy_fonnte_token') || '';
+        waWebhookUrl = localStorage.getItem('wsy_wa_webhook_url') || '';
+        const savedAutoWa = localStorage.getItem('wsy_auto_wa');
+        autoWaEnabled = savedAutoWa === null ? true : savedAutoWa === 'true';
       } catch (e) {}
 
       function crc16Ccitt(str) {
@@ -1303,7 +2025,7 @@
       function setSyncStatus(text, state) {
         if (!syncStatusEl) return;
         syncStatusEl.textContent = text;
-        syncStatusEl.style.color = state === 'ok' ? 'var(--primary)' : state === 'err' ? 'var(--err-text)' : 'var(--muted)';
+        syncStatusEl.style.color = state === 'ok' ? '#BBF7D0' : state === 'err' ? '#FECACA' : '#FDE68A';
       }
 
       async function fbGet(path) {
@@ -1356,12 +2078,60 @@
 
       let requireBuyerLogin = true;
       let firebaseApiKey = 'AIzaSyCjQrqR-CkzRCAHPFWD9ZRFz09bfQ8hiAA';
+      let storeOpenTime = '08:00';
+      let storeCloseTime = '21:00';
+      let storeAutoSchedule = false;
+      let storeManualOpen = true;
       try {
         const savedReq = localStorage.getItem('wsy_require_buyer_login');
         if (savedReq === 'false') requireBuyerLogin = false;
         const savedKey = localStorage.getItem('wsy_firebase_apikey');
         if (savedKey) firebaseApiKey = savedKey;
+        const savedOpen = localStorage.getItem('wsy_open_time');
+        if (savedOpen) storeOpenTime = savedOpen;
+        const savedClose = localStorage.getItem('wsy_close_time');
+        if (savedClose) storeCloseTime = savedClose;
+        const savedAuto = localStorage.getItem('wsy_auto_schedule');
+        if (savedAuto === 'true') storeAutoSchedule = true;
+        const savedManual = localStorage.getItem('wsy_store_open');
+        if (savedManual === 'false') storeManualOpen = false;
       } catch (e) {}
+
+      function isWithinStoreHours(openStr, closeStr) {
+        const [oh, om] = String(openStr || '08:00').split(':').map(Number);
+        const [ch, cm] = String(closeStr || '21:00').split(':').map(Number);
+        if (Number.isNaN(oh) || Number.isNaN(om) || Number.isNaN(ch) || Number.isNaN(cm)) return true;
+        const now = new Date();
+        const curMins = now.getHours() * 60 + now.getMinutes();
+        const openMins = oh * 60 + om;
+        const closeMins = ch * 60 + cm;
+        if (openMins <= closeMins) {
+          return curMins >= openMins && curMins < closeMins;
+        }
+        return curMins >= openMins || curMins < closeMins;
+      }
+
+      function applyStoreHoursUI() {
+        const label = storeOpenTime + ' – ' + storeCloseTime + ' WIB';
+        const disp = document.getElementById('store-hours-display');
+        if (disp) disp.textContent = 'Jam buka: ' + label + (storeAutoSchedule ? ' (Otomatis)' : '');
+        const side = document.getElementById('sidebar-hours-text');
+        if (side) side.textContent = 'Jam Buka: ' + label;
+        const heroHours = document.getElementById('hero-hours-text');
+        if (heroHours) heroHours.textContent = label;
+        const closedText = document.getElementById('closed-warung-text');
+        if (closedText) closedText.textContent = 'Warung sedang tutup sementara. Buka kembali pukul ' + label + '.';
+        const openInput = document.getElementById('kasir-open-time');
+        if (openInput && document.activeElement !== openInput && openInput.dataset.dirty !== '1') {
+          openInput.value = storeOpenTime;
+        }
+        const closeInput = document.getElementById('kasir-close-time');
+        if (closeInput && document.activeElement !== closeInput && closeInput.dataset.dirty !== '1') {
+          closeInput.value = storeCloseTime;
+        }
+        const autoSw = document.getElementById('auto-schedule-switch');
+        if (autoSw) autoSw.classList.toggle('on', storeAutoSchedule);
+      }
 
       function applyRequireBuyerLoginUI(val) {
         requireBuyerLogin = val !== false;
@@ -1372,11 +2142,33 @@
       function applyStoreOpenUI(isOpen) {
         const sw = document.getElementById('web-store-switch');
         const b = document.getElementById('sidebar-store-badge');
+        const heroStatus = document.getElementById('hero-store-status');
+        const closedBanner = document.getElementById('closed-warung-banner');
         if (sw) sw.classList.toggle('on', isOpen);
         if (b) {
           b.className = 'badge ' + (isOpen ? 'badge-success' : 'badge-err');
           b.innerHTML = isOpen ? '<span class="dot"></span><span>Buka</span>' : '<span class="dot dot-err"></span><span>Tutup</span>';
         }
+        if (heroStatus) {
+          heroStatus.className = 'badge ' + (isOpen ? 'badge-success' : 'badge-err');
+          heroStatus.innerHTML = isOpen ? '<span class="dot"></span><span>Sedang Buka</span>' : '<span class="dot dot-err"></span><span>Sedang Tutup</span>';
+        }
+        if (closedBanner) closedBanner.hidden = isOpen;
+      }
+
+      let toastTimer = null;
+      function showToast(msg, type) {
+        const el = document.getElementById('app-toast');
+        if (!el || !msg) return;
+        if (toastTimer) clearTimeout(toastTimer);
+        el.textContent = msg;
+        el.className = 'app-toast' + (type === 'success' ? ' is-success' : type === 'warn' ? ' is-warn' : '');
+        el.hidden = false;
+        requestAnimationFrame(() => el.classList.add('show'));
+        toastTimer = setTimeout(() => {
+          el.classList.remove('show');
+          setTimeout(() => { el.hidden = true; }, 220);
+        }, 2300);
       }
 
       function applyRemoteData(data) {
@@ -1418,9 +2210,25 @@
           try { localStorage.setItem('wsy_bank_accounts', JSON.stringify(bankAccounts)); } catch (e) {}
         }
         if (data.settings && typeof data.settings === 'object') {
-          if (typeof data.settings.storeOpen === 'boolean') {
-            applyStoreOpenUI(data.settings.storeOpen);
+          if (typeof data.settings.storeOpenTime === 'string' && data.settings.storeOpenTime) {
+            storeOpenTime = data.settings.storeOpenTime;
+            try { localStorage.setItem('wsy_open_time', storeOpenTime); } catch (e) {}
           }
+          if (typeof data.settings.storeCloseTime === 'string' && data.settings.storeCloseTime) {
+            storeCloseTime = data.settings.storeCloseTime;
+            try { localStorage.setItem('wsy_close_time', storeCloseTime); } catch (e) {}
+          }
+          if (typeof data.settings.storeAutoSchedule === 'boolean') {
+            storeAutoSchedule = data.settings.storeAutoSchedule;
+            try { localStorage.setItem('wsy_auto_schedule', String(storeAutoSchedule)); } catch (e) {}
+          }
+          applyStoreHoursUI();
+          if (typeof data.settings.storeOpen === 'boolean') {
+            storeManualOpen = data.settings.storeOpen;
+            try { localStorage.setItem('wsy_store_open', String(storeManualOpen)); } catch (e) {}
+          }
+          const effectiveOpen = storeAutoSchedule ? isWithinStoreHours(storeOpenTime, storeCloseTime) : storeManualOpen;
+          applyStoreOpenUI(effectiveOpen);
           if (typeof data.settings.requireBuyerLogin === 'boolean') {
             applyRequireBuyerLoginUI(data.settings.requireBuyerLogin);
             try { localStorage.setItem('wsy_require_buyer_login', String(requireBuyerLogin)); } catch (e) {}
@@ -1478,6 +2286,19 @@
             try { localStorage.setItem('wsy_auto_lunas', String(autoLunasEnabled)); } catch (e) {}
             if (typeof applyAutoLunasUI === 'function') applyAutoLunasUI(autoLunasEnabled);
           }
+          if (typeof data.settings.fonnteToken === 'string') {
+            fonnteToken = data.settings.fonnteToken.trim();
+            try { localStorage.setItem('wsy_fonnte_token', fonnteToken); } catch (e) {}
+          }
+          if (typeof data.settings.waWebhookUrl === 'string') {
+            waWebhookUrl = data.settings.waWebhookUrl.trim();
+            try { localStorage.setItem('wsy_wa_webhook_url', waWebhookUrl); } catch (e) {}
+          }
+          if (typeof data.settings.autoWaEnabled === 'boolean') {
+            autoWaEnabled = data.settings.autoWaEnabled;
+            try { localStorage.setItem('wsy_auto_wa', String(autoWaEnabled)); } catch (e) {}
+          }
+          if (typeof applyAutoWaUI === 'function') applyAutoWaUI();
         }
         if (data.incomingPayments && typeof data.incomingPayments === 'object') {
           processIncomingPayments(data.incomingPayments);
@@ -1503,6 +2324,7 @@
             match.bank = 'Auto Lunas • ' + (match.payMethod || 'QRIS/Transfer');
             changedOrders = true;
             fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, matchedOrder: match.id, amount }).catch(() => {});
+            if (typeof sendOrderToWaAuto === 'function') sendOrderToWaAuto(match);
           }
         }
         const logEl = document.getElementById('autolunas-log-content');
@@ -1536,15 +2358,154 @@
         const titleEl = document.getElementById('receipt-title');
         const descEl = document.getElementById('receipt-desc');
         const headerBox = document.getElementById('receipt-header-box');
+        const iconBadge = document.getElementById('receipt-icon-badge');
+        const statusPill = document.getElementById('receipt-status-pill');
+        const waitBar = document.getElementById('receipt-wait-bar');
+        const waitSteps = document.getElementById('receipt-wait-steps');
         if (!titleEl || !descEl || !headerBox) return;
         if (ord.status === 'menunggu') {
+          headerBox.classList.add('is-waiting');
+          headerBox.classList.remove('is-paid');
+          headerBox.style.background = '';
+          if (iconBadge) {
+            iconBadge.className = 'receipt-icon-waiting';
+            iconBadge.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
+          }
+          if (statusPill) {
+            statusPill.className = 'receipt-status-pill waiting';
+            statusPill.innerHTML = '<span class="wait-dot-blink"></span><span>Cek Otomatis Aktif</span>';
+          }
+          if (waitBar) waitBar.hidden = false;
+          if (waitSteps) waitSteps.hidden = false;
+          const autoWaEl = document.getElementById('receipt-autowa-status');
+          if (autoWaEl) autoWaEl.hidden = true;
+          const waLbl = document.getElementById('send-wa-receipt-label');
+          if (waLbl) waLbl.textContent = 'Kirim Pesanan ke WA Kasir';
           titleEl.textContent = 'Menunggu Pembayaran...';
-          headerBox.style.background = '#78350F';
           descEl.textContent = 'Silakan selesaikan pembayaran sesuai total tagihan. Status akan otomatis berubah jadi Lunas begitu dana masuk.';
         } else {
-          titleEl.textContent = 'Pembayaran Lunas!';
+          headerBox.classList.remove('is-waiting');
+          headerBox.classList.add('is-paid');
           headerBox.style.background = '';
-          descEl.textContent = 'Pembayaran sudah diterima! Kirim detail pesanan ke WhatsApp kasir agar langsung diproses.';
+          if (iconBadge) {
+            iconBadge.className = 'receipt-icon-paid';
+            iconBadge.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
+          }
+          if (statusPill) {
+            statusPill.className = 'receipt-status-pill paid';
+            statusPill.innerHTML = '<span>✓ Dana Terverifikasi</span>';
+          }
+          if (waitBar) waitBar.hidden = true;
+          if (waitSteps) waitSteps.hidden = true;
+          titleEl.textContent = 'Pembayaran Lunas!';
+          const hasAutoWa = autoWaEnabled && (fonnteToken || waWebhookUrl);
+          if (hasAutoWa && ord.waSent !== true && ord.waSent !== 'sending') {
+            sendOrderToWaAuto(ord);
+          }
+          const autoWaEl = document.getElementById('receipt-autowa-status');
+          const waLbl = document.getElementById('send-wa-receipt-label');
+          if (autoWaEl) {
+            if (hasAutoWa && ord.waSent === true) {
+              autoWaEl.hidden = false;
+              autoWaEl.style.background = 'var(--success-bg)';
+              autoWaEl.style.color = 'var(--success-text)';
+              autoWaEl.textContent = '✓ Pesanan otomatis terkirim ke WhatsApp Kasir!';
+            } else if (hasAutoWa && ord.waSent === 'sending') {
+              autoWaEl.hidden = false;
+              autoWaEl.style.background = 'var(--warn-bg)';
+              autoWaEl.style.color = 'var(--warn-text)';
+              autoWaEl.textContent = '⏳ Mengirim pesanan ke WhatsApp Kasir secara otomatis...';
+            } else {
+              autoWaEl.hidden = true;
+            }
+          }
+          descEl.textContent = (hasAutoWa && ord.waSent === true)
+            ? 'Pembayaran sudah diterima dan struk pesanan sudah otomatis dikirim ke WhatsApp kasir!'
+            : 'Pembayaran sudah diterima! Pesanan siap diproses oleh kasir.';
+          const waBtn = document.getElementById('send-wa-receipt-btn');
+          if (waBtn && waBtn.href) {
+            waBtn.href = waBtn.href.replace(encodeURIComponent('⏳ Menunggu Pembayaran'), encodeURIComponent('✅ LUNAS'));
+          }
+          if (waLbl) {
+            waLbl.textContent = (hasAutoWa && ord.waSent === true) ? 'Kirim Ulang ke WA (Cadangan)' : 'Kirim Pesanan ke WA Kasir';
+          }
+        }
+      }
+
+      function buildOrderWaMessage(ord) {
+        if (!ord) return '';
+        if (ord.waMessage) {
+          return ord.status === 'lunas'
+            ? ord.waMessage.replace('⏳ Menunggu Pembayaran', '✅ LUNAS')
+            : ord.waMessage;
+        }
+        const statusLabel = ord.status === 'lunas' ? '✅ LUNAS' : '⏳ Menunggu Pembayaran';
+        const lines = [
+          '🍽️ *WARUNG RASA* — _Pesanan Baru_',
+          '━━━━━━━━━━━━━━━━━━━━',
+          '🧾 *Kode:* ' + (ord.id || '-'),
+          '👤 *Pemesan:* ' + (ord.dest || 'Pembeli'),
+          ...(ord.buyerAddress ? ['📍 *Alamat:* ' + ord.buyerAddress] : []),
+          ...(ord.note ? ['📝 *Catatan:* _' + ord.note + '_'] : []),
+          ...(ord.mapUrl ? ['🗺️ *Lokasi Maps:* ' + ord.mapUrl] : []),
+          '',
+          '🍛 *PESANAN:* ' + (ord.items || '-'),
+          '━━━━━━━━━━━━━━━━━━━━',
+          '💰 *TOTAL TAGIHAN: ' + formatRp(Number(ord.total) || 0) + '*',
+          '💳 *Pembayaran:* ' + (ord.payMethod || ord.bank || '-'),
+          '📌 *Status:* ' + statusLabel,
+          '━━━━━━━━━━━━━━━━━━━━',
+          '_Mohon diproses ya kak, terima kasih! 🙏_'
+        ];
+        return lines.join('\n');
+      }
+
+      async function sendOrderToWaAuto(ord) {
+        if (!ord || ord.status !== 'lunas' || ord.waSent === true || ord.waSent === 'sending') return;
+        if (!autoWaEnabled || (!fonnteToken && !waWebhookUrl)) return;
+        ord.waSent = 'sending';
+        updateReceiptModalStatusUI();
+        const message = buildOrderWaMessage(ord);
+        const target = normalizeWa(kasirWa);
+        try {
+          if (fonnteToken) {
+            const form = new URLSearchParams();
+            form.append('target', target);
+            form.append('message', message);
+            const res = await fetch('https://api.fonnte.com/send', {
+              method: 'POST',
+              headers: { 'Authorization': fonnteToken },
+              body: form
+            });
+            if (!res.ok) throw new Error('Fonnte HTTP ' + res.status);
+          } else if (waWebhookUrl) {
+            const res = await fetch(waWebhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ target, message, orderId: ord.id, total: ord.total, status: ord.status })
+            });
+            if (!res.ok) throw new Error('Webhook HTTP ' + res.status);
+          }
+          ord.waSent = true;
+          saveOrdersToCloud();
+          updateReceiptModalStatusUI();
+          if (typeof showToast === 'function') showToast('✓ Pesanan ' + ord.id + ' otomatis terkirim ke WA Kasir!', 'success');
+        } catch (err) {
+          ord.waSent = false;
+          updateReceiptModalStatusUI();
+        }
+      }
+
+      function applyAutoWaUI() {
+        const sw = document.getElementById('auto-wa-switch');
+        if (sw) sw.classList.toggle('on', autoWaEnabled);
+        const tokInput = document.getElementById('fonnte-token-input');
+        if (tokInput && document.activeElement !== tokInput && tokInput.dataset.dirty !== '1') {
+          tokInput.value = fonnteToken;
+        }
+        const hookInput = document.getElementById('wa-webhook-url-input');
+        if (hookInput && document.activeElement !== hookInput && hookInput.dataset.dirty !== '1') {
+          hookInput.value = waWebhookUrl;
         }
       }
 
@@ -1586,6 +2547,9 @@
         try {
           await fbPut('/warungsaya/settings', {
             storeOpen: isOpen,
+            storeOpenTime,
+            storeCloseTime,
+            storeAutoSchedule,
             requireBuyerLogin,
             firebaseApiKey,
             kasirWa,
@@ -1594,7 +2558,10 @@
             storeMapUrl,
             qrisImage,
             qrisPayload,
-            autoLunasEnabled
+            autoLunasEnabled,
+            fonnteToken,
+            waWebhookUrl,
+            autoWaEnabled
           });
           setSyncStatus('Tersinkron ke Cloud', 'ok');
         } catch (e) {
@@ -1611,7 +2578,7 @@
               menus: serializeMenus(),
               orders,
               banks: bankAccounts,
-              settings: { storeOpen: true, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress, storeMapUrl, qrisImage, qrisPayload, autoLunasEnabled }
+              settings: { storeOpen: true, storeOpenTime, storeCloseTime, storeAutoSchedule, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress, storeMapUrl, qrisImage, qrisPayload, autoLunasEnabled, fonnteToken, waWebhookUrl, autoWaEnabled }
             });
             setSyncStatus('Tersinkron ke Cloud', 'ok');
             return;
@@ -1675,7 +2642,8 @@
 
       let activeCategory = 'semua';
       let searchQuery = '';
-      let selectedBank = (bankAccounts.find((b) => b.active) || bankAccounts[0]).bank;
+      let selectedBank = '';
+      let currentView = 'katalog';
       let orderMode = 'antar';
       let historyFilter = 'semua';
       let nextOrderNum = 1;
@@ -1736,7 +2704,10 @@
           btn.addEventListener('click', () => {
             const item = menus.find((x) => x.id === btn.dataset.id);
             if (!item || !item.stock) return;
-            if (btn.dataset.act === 'inc') item.qty += 1;
+            if (btn.dataset.act === 'inc') {
+              item.qty += 1;
+              showToast('✓ ' + item.name + ' (' + item.qty + 'x) di keranjang', 'success');
+            }
             if (btn.dataset.act === 'dec' && item.qty > 0) item.qty -= 1;
             renderMenuGrid();
             renderCart();
@@ -1746,29 +2717,87 @@
 
       function renderCart() {
         const box = document.getElementById('web-cart-items');
+        const kBox = document.getElementById('katalog-cart-items');
         const activeItems = menus.filter((m) => m.qty > 0);
         let totalQty = 0, totalPrice = 0;
-        box.innerHTML = '';
+
+        const buildCartRow = (m) => {
+          const row = document.createElement('div');
+          row.className = 'cart-row';
+          row.innerHTML = `
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13px; font-weight:700;">${m.name}</div>
+              <div class="muted nums">${m.qty}x ${formatRp(m.price)}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <div class="stepper">
+                <button type="button" data-id="${m.id}" data-act="dec" class="cart-qty-btn step-btn step-dec" style="width:24px; height:24px; font-size:13px;">-</button>
+                <span class="nums" style="font-size:12.5px; font-weight:700; min-width:14px; text-align:center;">${m.qty}</span>
+                <button type="button" data-id="${m.id}" data-act="inc" class="cart-qty-btn step-btn step-inc" style="width:24px; height:24px; font-size:13px;">+</button>
+              </div>
+              <div class="nums" style="font-size:13.5px; font-weight:700; min-width:74px; text-align:right;">${formatRp(m.qty * m.price)}</div>
+            </div>
+          `;
+          return row;
+        };
+
+        if (box) box.innerHTML = '';
+        if (kBox) kBox.innerHTML = '';
+
         if (activeItems.length === 0) {
-          box.innerHTML = '<p class="muted" style="text-align:center; padding:12px;">Belum ada menu dipilih. Ketuk + pada katalog.</p>';
+          const emptyHtml = '<p class="muted" style="text-align:center; padding:12px;">Belum ada menu dipilih. Ketuk + pada katalog.</p>';
+          if (box) box.innerHTML = emptyHtml;
+          if (kBox) kBox.innerHTML = emptyHtml;
         } else {
           activeItems.forEach((m) => {
             totalQty += m.qty;
             totalPrice += m.qty * m.price;
-            const row = document.createElement('div');
-            row.className = 'cart-row';
-            row.innerHTML = `
-              <div>
-                <div style="font-size:13px; font-weight:700;">${m.qty}x ${m.name}</div>
-                <div class="muted nums">${formatRp(m.price)}</div>
-              </div>
-              <div class="nums" style="font-size:14px; font-weight:700;">${formatRp(m.qty * m.price)}</div>
-            `;
-            box.appendChild(row);
+            if (box) box.appendChild(buildCartRow(m));
+            if (kBox) kBox.appendChild(buildCartRow(m));
+          });
+          document.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const item = menus.find((x) => x.id === btn.dataset.id);
+              if (!item || !item.stock) return;
+              if (btn.dataset.act === 'inc') item.qty += 1;
+              if (btn.dataset.act === 'dec' && item.qty > 0) item.qty -= 1;
+              renderMenuGrid();
+              renderCart();
+            });
           });
         }
-        document.getElementById('cart-subtitle').textContent = totalQty + ' item dipilih • Pesanan ' + formatOrderCode(nextOrderNum);
-        document.getElementById('web-cart-total').textContent = formatRp(totalPrice);
+
+        const subText = totalQty + ' item dipilih • Pesanan ' + formatOrderCode(nextOrderNum);
+        const subEl = document.getElementById('cart-subtitle');
+        if (subEl) subEl.textContent = subText;
+        const kSubEl = document.getElementById('katalog-cart-subtitle');
+        if (kSubEl) kSubEl.textContent = totalQty + ' item dipilih';
+        const kBadge = document.getElementById('katalog-cart-badge');
+        if (kBadge) {
+          kBadge.textContent = totalQty > 0 ? (totalQty + ' Item') : 'Belum Ada Item';
+          kBadge.className = 'badge ' + (totalQty > 0 ? 'badge-success' : 'badge-warn');
+        }
+        const kTotalEl = document.getElementById('katalog-cart-total');
+        if (kTotalEl) kTotalEl.textContent = formatRp(totalPrice);
+        const goBtn = document.getElementById('go-checkout-btn');
+        if (goBtn) goBtn.disabled = totalQty === 0;
+
+        const itemCountEl = document.getElementById('checkout-item-count');
+        if (itemCountEl) itemCountEl.textContent = String(totalQty);
+        const subTotalEl = document.getElementById('checkout-subtotal');
+        if (subTotalEl) subTotalEl.textContent = formatRp(totalPrice);
+        const sumTotalEl = document.getElementById('checkout-summary-total');
+        if (sumTotalEl) sumTotalEl.textContent = formatRp(totalPrice);
+        const webTotalEl = document.getElementById('web-cart-total');
+        if (webTotalEl) webTotalEl.textContent = formatRp(totalPrice);
+
+        const mobBar = document.getElementById('mobile-cart-bar');
+        const mobCount = document.getElementById('mobile-cart-count');
+        const mobTotal = document.getElementById('mobile-cart-total');
+        if (mobCount) mobCount.textContent = totalQty + ' item dipilih';
+        if (mobTotal) mobTotal.textContent = formatRp(totalPrice);
+        if (mobBar) mobBar.hidden = !(currentView === 'katalog' && totalQty > 0);
+
         if (typeof renderCheckoutBanks === 'function' && String(selectedBank || '').toLowerCase().includes('qris')) {
           renderCheckoutBanks();
         }
@@ -1813,7 +2842,13 @@
         grid.querySelectorAll('.mark-paid-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const ord = orders.find((x) => x.id === btn.dataset.oid);
-            if (ord) { ord.status = 'lunas'; ord.bank = 'Lunas • Transfer'; renderOrders(); saveOrdersToCloud(); }
+            if (ord) {
+              ord.status = 'lunas';
+              ord.bank = 'Lunas • Transfer';
+              renderOrders();
+              saveOrdersToCloud();
+              if (typeof sendOrderToWaAuto === 'function') sendOrderToWaAuto(ord);
+            }
           });
         });
       }
@@ -1886,11 +2921,34 @@
       } catch (e) {}
 
       function switchView(v) {
+        currentView = v;
         document.querySelectorAll('.nav-btn').forEach((b) => {
-          b.classList.toggle('active', b.dataset.view === v);
+          b.classList.toggle('active', b.dataset.view === v || (v === 'checkout' && b.dataset.view === 'katalog'));
         });
         document.querySelectorAll('.app-view').forEach((el) => { el.hidden = el.id !== 'view-' + v; });
+        const mobBar = document.getElementById('mobile-cart-bar');
+        const hasItems = menus.some((m) => m.qty > 0);
+        if (mobBar) mobBar.hidden = !(v === 'katalog' && hasItems);
+        if (v === 'checkout') {
+          renderCart();
+          renderCheckoutBanks();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
+
+      function openCheckoutStep() {
+        if (!menus.some((m) => m.qty > 0)) return;
+        selectedBank = '';
+        switchView('checkout');
+      }
+      const goCheckoutBtn = document.getElementById('go-checkout-btn');
+      if (goCheckoutBtn) goCheckoutBtn.addEventListener('click', openCheckoutStep);
+      const mobPesanBtn = document.getElementById('mobile-pesan-btn');
+      if (mobPesanBtn) mobPesanBtn.addEventListener('click', openCheckoutStep);
+      const backToMenuBtn = document.getElementById('back-to-menu-btn');
+      if (backToMenuBtn) backToMenuBtn.addEventListener('click', () => switchView('katalog'));
+      const editMenuBtn = document.getElementById('checkout-edit-menu-btn');
+      if (editMenuBtn) editMenuBtn.addEventListener('click', () => switchView('katalog'));
 
       const authModal = document.getElementById('auth-modal');
       function setAuthTab(mode) {
@@ -1958,6 +3016,23 @@
         });
       });
 
+      const heroPromoBtn = document.getElementById('hero-promo-btn');
+      if (heroPromoBtn) {
+        heroPromoBtn.addEventListener('click', () => {
+          const hasMahasiswa = menus.some((m) => m.cat === 'Paket Mahasiswa');
+          const hasHemat = menus.some((m) => m.cat === 'Paket Hemat');
+          const targetCat = hasMahasiswa ? 'Paket Mahasiswa' : (hasHemat ? 'Paket Hemat' : 'semua');
+          activeCategory = targetCat;
+          document.querySelectorAll('.cat-pill').forEach((x) => {
+            x.classList.toggle('active', x.dataset.cat === targetCat);
+          });
+          renderMenuGrid();
+          const gridEl = document.getElementById('web-menu-grid');
+          if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(targetCat === 'semua' ? 'Menampilkan semua menu WARUNG RASA' : 'Menampilkan ' + targetCat, 'success');
+        });
+      }
+
       document.getElementById('web-search-menu').addEventListener('input', (e) => {
         searchQuery = (e.target.value || '').trim().toLowerCase();
         renderMenuGrid();
@@ -2007,7 +3082,7 @@
         if (key.includes('shopee')) {
           return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#EE4D2D"/><path d="M15 15c0-3 2.2-5 5-5s5 2 5 5h4l-1.5 16h-15L11 15h4zm2.5 0h5c0-1.6-1.1-2.8-2.5-2.8S17.5 13.4 17.5 15z" fill="#FFFFFF"/></svg>`;
         }
-        if (key.includes('seabank')) {
+        if (key.includes('seabank') || key.includes('sebank')) {
           return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#FF6B00"/><path d="M10 23c3-3 7-3 10 0s7 3 10 0v4c-3 3-7 3-10 0s-7-3-10 0v-4z" fill="#FFFFFF"/><circle cx="20" cy="14" r="4" fill="#FFFFFF"/></svg>`;
         }
         return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#6F4423"/><path d="M20 9L9 15v2h22v-2L20 9zm-8 10v9h3v-9h-3zm6.5 0v9h3v-9h-3zm6.5 0v9h3v-9h-3zM9 30v2h22v-2H9z" fill="#FFFFFF"/></svg>`;
@@ -2029,100 +3104,116 @@
         const qrisHint = document.getElementById('checkout-qris-hint');
         const ctaLabel = document.getElementById('web-confirm-tf-label');
 
+        const pickPrompt = document.getElementById('checkout-pick-prompt');
+        const payDetail = document.getElementById('checkout-payment-detail');
+
+        const hasQrisEntry = bankAccounts.some((b) => String(b.bank || '').toLowerCase().includes('qris'));
         const activeBanks = bankAccounts.filter((b) => b.active);
+        if (!hasQrisEntry && (qrisImage || qrisPayload)) {
+          activeBanks.unshift({ id: 'qris-auto', bank: 'QRIS', number: 'Scan QRIS', owner: 'Pemilik Warung Rasa', active: true });
+        }
         grid.innerHTML = '';
         if (activeBanks.length === 0) {
           selectedBank = 'Tunai';
+          if (pickPrompt) pickPrompt.hidden = true;
+          if (payDetail) payDetail.hidden = false;
           ownerEl.textContent = 'Metode Pembayaran';
           numEl.textContent = 'Belum ada rekening aktif';
           if (rekBox) rekBox.hidden = false;
           if (ewalletBox) ewalletBox.hidden = true;
           if (qrisBox) qrisBox.hidden = true;
+          if (ctaLabel) ctaLabel.textContent = 'Konfirmasi Pesanan Tunai';
           return;
         }
-        if (!activeBanks.some((b) => b.bank === selectedBank)) {
-          selectedBank = activeBanks[0].bank;
-        }
-        const current = activeBanks.find((b) => b.bank === selectedBank) || activeBanks[0];
-        const methodLower = String(current.bank || '').toLowerCase();
-        const isQris = methodLower.includes('qris');
-        const isDana = methodLower.includes('dana');
-        const isGopay = methodLower.includes('gopay');
-        const isEwallet = isDana || isGopay || methodLower.includes('ovo') || methodLower.includes('shopee') || methodLower.includes('linkaja');
+        const current = activeBanks.find((b) => b.bank === selectedBank) || null;
+        if (!current) {
+          selectedBank = '';
+          if (pickPrompt) pickPrompt.hidden = false;
+          if (payDetail) payDetail.hidden = true;
+          if (ctaLabel) ctaLabel.textContent = 'Pilih Metode Bayar Dulu';
+        } else {
+          if (pickPrompt) pickPrompt.hidden = true;
+          if (payDetail) payDetail.hidden = false;
+          const methodLower = String(current.bank || '').toLowerCase();
+          const isQris = methodLower.includes('qris');
+          const isDana = methodLower.includes('dana');
+          const isGopay = methodLower.includes('gopay');
+          const isEwallet = isDana || isGopay || methodLower.includes('ovo') || methodLower.includes('shopee') || methodLower.includes('linkaja');
 
-        ownerEl.textContent = (isQris ? 'Scan QRIS' : isEwallet ? 'Nomor ' + current.bank : 'Rekening Tujuan') + ' (a.n. ' + (current.owner || 'Pemilik Warung Saya') + ')';
-        numEl.textContent = current.number;
-        if (copyBtn) copyBtn.textContent = isEwallet ? 'Salin Nomor' : 'Salin Rekening';
+          ownerEl.textContent = (isQris ? 'Scan QRIS' : isEwallet ? 'Nomor ' + current.bank : 'Rekening Tujuan') + ' (a.n. ' + (current.owner || 'Pemilik Warung Rasa') + ')';
+          numEl.textContent = current.number;
+          if (copyBtn) copyBtn.textContent = isEwallet ? 'Salin Nomor' : 'Salin Rekening';
 
-        if (rekBox) rekBox.hidden = isQris;
-        if (qrisBox) {
-          qrisBox.hidden = !isQris;
-          if (isQris) {
-            const qrisCanvas = document.getElementById('checkout-qris-canvas');
-            const dynBadge = document.getElementById('checkout-qris-dynamic-badge');
-            const cartTotal = menus.reduce((a, m) => a + (m.qty || 0) * (m.price || 0), 0);
-            const dynPayload = qrisPayload && cartTotal > 0 ? buildDynamicQris(qrisPayload, cartTotal) : '';
-            const drewDynamic = dynPayload && qrisCanvas && renderQrToCanvas(qrisCanvas, dynPayload);
+          if (rekBox) rekBox.hidden = isQris;
+          if (qrisBox) {
+            qrisBox.hidden = !isQris;
+            if (isQris) {
+              const qrisCanvas = document.getElementById('checkout-qris-canvas');
+              const dynBadge = document.getElementById('checkout-qris-dynamic-badge');
+              const cartTotal = menus.reduce((a, m) => a + (m.qty || 0) * (m.price || 0), 0);
+              const dynPayload = qrisPayload && cartTotal > 0 ? buildDynamicQris(qrisPayload, cartTotal) : '';
+              const drewDynamic = dynPayload && qrisCanvas && renderQrToCanvas(qrisCanvas, dynPayload);
 
-            if (drewDynamic) {
-              qrisCanvas.style.display = 'block';
-              qrisImg.style.display = 'none';
-              if (dynBadge) {
-                dynBadge.textContent = 'QRIS Dinamis • Nominal Pas ' + formatRp(cartTotal);
-                dynBadge.hidden = false;
+              if (drewDynamic) {
+                qrisCanvas.style.display = 'block';
+                qrisImg.style.display = 'none';
+                if (dynBadge) {
+                  dynBadge.textContent = 'QRIS Dinamis • Nominal Pas ' + formatRp(cartTotal);
+                  dynBadge.hidden = false;
+                }
+                qrisEmpty.style.display = 'none';
+                qrisHint.style.display = 'block';
+                qrisHint.textContent = 'Nominal tagihan otomatis terisi saat Anda scan QRIS di atas.';
+              } else if (qrisImage) {
+                if (qrisCanvas) qrisCanvas.style.display = 'none';
+                if (dynBadge) dynBadge.hidden = true;
+                qrisImg.src = qrisImage;
+                qrisImg.style.display = 'block';
+                qrisEmpty.style.display = 'none';
+                qrisHint.style.display = 'block';
+                qrisHint.textContent = 'Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.';
+              } else {
+                if (qrisCanvas) qrisCanvas.style.display = 'none';
+                if (dynBadge) dynBadge.hidden = true;
+                qrisImg.style.display = 'none';
+                qrisEmpty.style.display = 'block';
+                qrisHint.style.display = 'none';
               }
-              qrisEmpty.style.display = 'none';
-              qrisHint.style.display = 'block';
-              qrisHint.textContent = 'Nominal tagihan otomatis terisi saat Anda scan QRIS di atas.';
-            } else if (qrisImage) {
-              if (qrisCanvas) qrisCanvas.style.display = 'none';
-              if (dynBadge) dynBadge.hidden = true;
-              qrisImg.src = qrisImage;
-              qrisImg.style.display = 'block';
-              qrisEmpty.style.display = 'none';
-              qrisHint.style.display = 'block';
-              qrisHint.textContent = 'Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.';
-            } else {
-              if (qrisCanvas) qrisCanvas.style.display = 'none';
-              if (dynBadge) dynBadge.hidden = true;
-              qrisImg.style.display = 'none';
-              qrisEmpty.style.display = 'block';
-              qrisHint.style.display = 'none';
             }
           }
-        }
-        if (ewalletBox) {
-          ewalletBox.hidden = !isEwallet;
-          if (isEwallet) {
-            const isAndroid = /Android/i.test(navigator.userAgent || '');
-            ewalletHint.textContent = 'Salin nomor ' + current.bank + ' di atas, lalu buka aplikasi ' + current.bank + ' untuk bayar sesuai total tagihan.';
-            if (isDana) {
-              ewalletLink.href = isAndroid
-                ? 'intent://#Intent;package=id.dana;S.browser_fallback_url=https%3A%2F%2Flink.dana.id%2F;end'
-                : 'https://link.dana.id/';
-              ewalletLink.textContent = 'Buka Aplikasi DANA';
-              ewalletLink.style.display = 'inline-flex';
-              if (gojekLink) gojekLink.style.display = 'none';
-            } else if (isGopay) {
-              ewalletLink.href = isAndroid
-                ? 'intent://#Intent;package=com.gojek.gopay;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.gojek.gopay;end'
-                : 'gopay://';
-              ewalletLink.textContent = 'Buka Aplikasi GoPay';
-              ewalletLink.style.display = 'inline-flex';
-              if (gojekLink) {
-                gojekLink.href = isAndroid
-                  ? 'intent://gopay#Intent;scheme=gojek;package=com.gojek.app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.gojek.app;end'
-                  : 'gojek://gopay';
-                gojekLink.style.display = 'inline-flex';
+          if (ewalletBox) {
+            ewalletBox.hidden = !isEwallet;
+            if (isEwallet) {
+              const isAndroid = /Android/i.test(navigator.userAgent || '');
+              ewalletHint.textContent = 'Salin nomor ' + current.bank + ' di atas, lalu buka aplikasi ' + current.bank + ' untuk bayar sesuai total tagihan.';
+              if (isDana) {
+                ewalletLink.href = isAndroid
+                  ? 'intent://#Intent;package=id.dana;S.browser_fallback_url=https%3A%2F%2Flink.dana.id%2F;end'
+                  : 'https://link.dana.id/';
+                ewalletLink.textContent = 'Buka Aplikasi DANA';
+                ewalletLink.style.display = 'inline-flex';
+                if (gojekLink) gojekLink.style.display = 'none';
+              } else if (isGopay) {
+                ewalletLink.href = isAndroid
+                  ? 'intent://#Intent;package=com.gojek.gopay;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.gojek.gopay;end'
+                  : 'gopay://';
+                ewalletLink.textContent = 'Buka Aplikasi GoPay';
+                ewalletLink.style.display = 'inline-flex';
+                if (gojekLink) {
+                  gojekLink.href = isAndroid
+                    ? 'intent://gopay#Intent;scheme=gojek;package=com.gojek.app;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.gojek.app;end'
+                    : 'gojek://gopay';
+                  gojekLink.style.display = 'inline-flex';
+                }
+              } else {
+                ewalletLink.style.display = 'none';
+                if (gojekLink) gojekLink.style.display = 'none';
               }
-            } else {
-              ewalletLink.style.display = 'none';
-              if (gojekLink) gojekLink.style.display = 'none';
             }
           }
-        }
-        if (ctaLabel) {
-          ctaLabel.textContent = (isEwallet || isQris) ? ('Konfirmasi Sudah Bayar ' + current.bank) : 'Konfirmasi Sudah Transfer';
+          if (ctaLabel) {
+            ctaLabel.textContent = (isEwallet || isQris) ? ('Konfirmasi Sudah Bayar ' + current.bank) : 'Konfirmasi Sudah Transfer';
+          }
         }
 
         activeBanks.forEach((b) => {
@@ -2366,13 +3457,27 @@
         });
       }
 
+      document.querySelectorAll('.quick-bank-pick').forEach((chip) => {
+        const bName = chip.dataset.bank || '';
+        chip.style.display = 'inline-flex';
+        chip.style.alignItems = 'center';
+        chip.style.gap = '6px';
+        chip.innerHTML = `<span class="bank-logo" style="width:18px; height:18px; border-radius:5px;" aria-hidden="true">${getBankLogoSvg(bName)}</span><span>${bName}</span>`;
+        chip.addEventListener('click', () => {
+          const bankInput = document.getElementById('new-bank-name');
+          const numInput = document.getElementById('new-bank-number');
+          if (bankInput) bankInput.value = bName;
+          if (numInput) numInput.focus();
+        });
+      });
+
       document.getElementById('add-bank-form').addEventListener('submit', () => {
         const bankInput = document.getElementById('new-bank-name');
         const ownerInput = document.getElementById('new-bank-owner');
         const numInput = document.getElementById('new-bank-number');
         const msg = document.getElementById('bank-add-msg');
         const bank = (bankInput.value || '').trim();
-        const owner = (ownerInput.value || '').trim() || 'Pemilik Warung Saya';
+        const owner = (ownerInput.value || '').trim() || 'Pemilik Warung Rasa';
         const number = (numInput.value || '').trim();
         if (!bank || !number) {
           msg.textContent = 'Isi nama bank/e-wallet dan nomor rekening.';
@@ -2404,6 +3509,7 @@
         const b = document.getElementById('copy-rek-btn');
         const prevLabel = b.textContent === 'Tersalin!' ? 'Salin Rekening' : b.textContent;
         b.textContent = 'Tersalin!';
+        showToast('✓ Nomor ' + rekText + ' disalin', 'success');
         setTimeout(() => { b.textContent = prevLabel; }, 1500);
       });
 
@@ -2468,6 +3574,11 @@
         if (storeOpenLink) {
           storeOpenLink.hidden = !storeMapUrl;
           if (storeMapUrl) storeOpenLink.href = storeMapUrl;
+        }
+        const heroMapBtn = document.getElementById('hero-map-btn');
+        if (heroMapBtn) {
+          heroMapBtn.hidden = !storeMapUrl;
+          if (storeMapUrl) heroMapBtn.href = storeMapUrl;
         }
 
         const deliveryBox = document.getElementById('buyer-delivery-box');
@@ -2604,6 +3715,19 @@
       document.getElementById('web-confirm-tf-btn').addEventListener('click', async () => {
         const activeItems = menus.filter((m) => m.qty > 0);
         if (activeItems.length === 0) return;
+        if (!selectedBank) {
+          const promptEl = document.getElementById('checkout-pick-prompt');
+          const bankGrid = document.getElementById('checkout-bank-grid');
+          if (promptEl) {
+            promptEl.hidden = false;
+            promptEl.style.borderColor = 'var(--primary)';
+            promptEl.style.color = 'var(--primary)';
+            promptEl.style.fontWeight = '700';
+          }
+          if (bankGrid) bankGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Pilih metode pembayaran dulu ya!', 'warn');
+          return;
+        }
         if (requireBuyerLogin && !buyerUser.loggedIn) {
           pendingCheckoutAfterLogin = true;
           setAuthTab('pembeli');
@@ -2614,45 +3738,59 @@
         const total = activeItems.reduce((a, m) => a + m.qty * m.price, 0);
         const sender = (document.getElementById('web-sender-name').value || buyerUser.name || 'Pembeli').trim();
         const buyerAddr = (document.getElementById('buyer-address-input')?.value || '').trim();
+        const orderNote = (document.getElementById('buyer-order-note')?.value || '').trim();
         const effectiveMapUrl = orderMode === 'antar' ? buyerMapUrl : '';
         const code = formatOrderCode(nextOrderNum);
         const destLabel = (orderMode === 'meja' ? 'Meja 04 • ' : 'Pesan Antar • ') + sender;
 
         const initStatus = autoLunasEnabled ? 'menunggu' : 'lunas';
         const initBankLabel = (autoLunasEnabled ? 'Menunggu • ' : 'Lunas • ') + selectedBank;
+        const nowTimeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+        const addrLine = orderMode === 'antar'
+          ? (buyerAddr || (effectiveMapUrl ? 'Sesuai titik GPS Maps' : 'Konfirmasi via WA'))
+          : 'Makan di Tempat (Meja 04)';
+        const payLower = String(selectedBank || '').toLowerCase();
+        const isWalletOrQris = payLower.includes('dana') || payLower.includes('gopay') || payLower.includes('qris') || payLower.includes('ovo') || payLower.includes('shopee');
+        const payLabel = isWalletOrQris ? selectedBank : ('Transfer ' + selectedBank);
+        const statusLabel = initStatus === 'lunas' ? '✅ LUNAS' : '⏳ Menunggu Pembayaran';
+        const waLines = [
+          '🍽️ *WARUNG RASA* — _Pesanan Baru_',
+          '━━━━━━━━━━━━━━━━━━━━',
+          '🧾 *Kode:* ' + code,
+          '🕒 *Waktu:* ' + nowTimeStr,
+          '👤 *Pemesan:* ' + destLabel,
+          (orderMode === 'antar' ? '📍 *Alamat:* ' : '🪑 *Layanan:* ') + addrLine,
+          ...(orderNote ? ['📝 *Catatan:* _' + orderNote + '_'] : []),
+          ...(effectiveMapUrl ? ['🗺️ *Lokasi Maps:* ' + effectiveMapUrl] : []),
+          '',
+          '🍛 *RINCIAN MENU:*',
+          ...activeItems.map((m) => `• ${m.qty}x ${m.name} — *${formatRp(m.qty * m.price)}*`),
+          '',
+          '━━━━━━━━━━━━━━━━━━━━',
+          '💰 *TOTAL TAGIHAN: ' + formatRp(total) + '*',
+          '💳 *Pembayaran:* ' + payLabel + ' (a.n. ' + sender + ')',
+          '📌 *Status:* ' + statusLabel,
+          '━━━━━━━━━━━━━━━━━━━━',
+          '_Mohon diproses ya kak, terima kasih! 🙏_'
+        ];
+        const waMessageText = waLines.join('\n');
+
         orders.unshift({
           id: code, time: 'Baru saja',
           dest: destLabel,
           buyerEmail: buyerUser.email || '',
           buyerAddress: orderMode === 'antar' ? buyerAddr : '',
+          note: orderNote,
           mapUrl: effectiveMapUrl,
           items: activeItems.map((m) => `${m.qty}x ${m.name}`).join(', '),
-          total, status: initStatus, bank: initBankLabel, payMethod: selectedBank
+          total, status: initStatus, bank: initBankLabel, payMethod: selectedBank,
+          waMessage: waMessageText
         });
         saveOrders();
         nextOrderNum += 1;
 
-        const addrLine = orderMode === 'antar'
-          ? ('Alamat Antar: ' + (buyerAddr || (effectiveMapUrl ? 'Sesuai titik GPS Maps' : 'Konfirmasi via WA')))
-          : 'Tipe: Makan di Tempat';
-        const payLower = String(selectedBank || '').toLowerCase();
-        const isWalletOrQris = payLower.includes('dana') || payLower.includes('gopay') || payLower.includes('qris') || payLower.includes('ovo') || payLower.includes('shopee');
-        const payLabel = isWalletOrQris ? selectedBank : ('Transfer ' + selectedBank);
-        const waLines = [
-          '*PESANAN BARU - WARUNG SAYA*',
-          'Kode: ' + code,
-          'Pemesan: ' + destLabel,
-          addrLine,
-          ...(effectiveMapUrl ? ['Lokasi Maps Pembeli: ' + effectiveMapUrl] : []),
-          '',
-          '*Daftar Menu:*',
-          ...activeItems.map((m) => `- ${m.qty}x ${m.name} (${formatRp(m.qty * m.price)})`),
-          '',
-          '*Total Tagihan:* ' + formatRp(total),
-          'Pembayaran: ' + payLabel + ' (a.n. ' + sender + ')'
-        ];
         const waBtn = document.getElementById('send-wa-receipt-btn');
-        waBtn.href = 'https://wa.me/' + normalizeWa(kasirWa) + '?text=' + encodeURIComponent(waLines.join('\n'));
+        waBtn.href = 'https://wa.me/' + normalizeWa(kasirWa) + '?text=' + encodeURIComponent(waMessageText);
 
         activeReceiptOrderId = code;
         document.getElementById('receipt-total').textContent = formatRp(total);
@@ -2666,8 +3804,12 @@
         activeReceiptOrderId = null;
         document.getElementById('receipt-modal').hidden = true;
         menus.forEach((m) => { m.qty = 0; });
+        selectedBank = '';
+        const noteEl = document.getElementById('buyer-order-note');
+        if (noteEl) noteEl.value = '';
         renderMenuGrid();
         renderCart();
+        switchView('katalog');
       });
 
       document.querySelectorAll('.history-filter').forEach((btn) => {
@@ -2890,8 +4032,56 @@
       document.getElementById('web-store-switch').addEventListener('click', function () {
         this.classList.toggle('on');
         const isOpen = this.classList.contains('on');
+        storeManualOpen = isOpen;
+        if (storeAutoSchedule) {
+          storeAutoSchedule = false;
+          try { localStorage.setItem('wsy_auto_schedule', 'false'); } catch (e) {}
+          applyStoreHoursUI();
+        }
+        try { localStorage.setItem('wsy_store_open', String(isOpen)); } catch (e) {}
         applyStoreOpenUI(isOpen);
         saveSettingsToCloud();
+      });
+
+      document.getElementById('auto-schedule-switch').addEventListener('click', function () {
+        this.classList.toggle('on');
+        storeAutoSchedule = this.classList.contains('on');
+        try { localStorage.setItem('wsy_auto_schedule', String(storeAutoSchedule)); } catch (e) {}
+        applyStoreHoursUI();
+        const effectiveOpen = storeAutoSchedule ? isWithinStoreHours(storeOpenTime, storeCloseTime) : storeManualOpen;
+        applyStoreOpenUI(effectiveOpen);
+        saveSettingsToCloud();
+      });
+
+      document.getElementById('update-hours-btn').addEventListener('click', () => {
+        const openEl = document.getElementById('kasir-open-time');
+        const closeEl = document.getElementById('kasir-close-time');
+        const msg = document.getElementById('hours-update-msg');
+        const openVal = (openEl.value || '').trim();
+        const closeVal = (closeEl.value || '').trim();
+        if (!openVal || !closeVal) {
+          msg.textContent = 'Isi jam buka dan jam tutup dengan benar.';
+          msg.style.color = 'var(--err-text)';
+          msg.hidden = false;
+          return;
+        }
+        storeOpenTime = openVal;
+        storeCloseTime = closeVal;
+        openEl.dataset.dirty = '';
+        closeEl.dataset.dirty = '';
+        try {
+          localStorage.setItem('wsy_open_time', storeOpenTime);
+          localStorage.setItem('wsy_close_time', storeCloseTime);
+        } catch (e) {}
+        applyStoreHoursUI();
+        if (storeAutoSchedule) {
+          applyStoreOpenUI(isWithinStoreHours(storeOpenTime, storeCloseTime));
+        }
+        saveSettingsToCloud();
+        msg.textContent = 'Jam operasional (' + storeOpenTime + ' – ' + storeCloseTime + ' WIB) tersimpan!';
+        msg.style.color = 'var(--primary)';
+        msg.hidden = false;
+        setTimeout(() => { msg.hidden = true; }, 3000);
       });
 
       document.getElementById('require-buyer-login-switch').addEventListener('click', function () {
@@ -2901,10 +4091,93 @@
         saveSettingsToCloud();
       });
 
-      ['kasir-wa-input', 'firebase-apikey-input', 'kasir-address-input', 'kasir-map-url-input'].forEach(id => {
+      ['kasir-wa-input', 'firebase-apikey-input', 'kasir-address-input', 'kasir-map-url-input', 'kasir-open-time', 'kasir-close-time', 'fonnte-token-input', 'wa-webhook-url-input'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('input', () => { el.dataset.dirty = '1'; });
       });
+
+      applyAutoWaUI();
+
+      const autoWaSw = document.getElementById('auto-wa-switch');
+      if (autoWaSw) {
+        autoWaSw.addEventListener('click', function () {
+          this.classList.toggle('on');
+          autoWaEnabled = this.classList.contains('on');
+          try { localStorage.setItem('wsy_auto_wa', String(autoWaEnabled)); } catch (e) {}
+          saveSettingsToCloud();
+        });
+      }
+
+      const saveAutoWaBtn = document.getElementById('save-autowa-btn');
+      if (saveAutoWaBtn) {
+        saveAutoWaBtn.addEventListener('click', () => {
+          const tokEl = document.getElementById('fonnte-token-input');
+          const hookEl = document.getElementById('wa-webhook-url-input');
+          const msg = document.getElementById('autowa-save-msg');
+          fonnteToken = (tokEl?.value || '').trim();
+          waWebhookUrl = (hookEl?.value || '').trim();
+          if (tokEl) tokEl.dataset.dirty = '';
+          if (hookEl) hookEl.dataset.dirty = '';
+          try {
+            localStorage.setItem('wsy_fonnte_token', fonnteToken);
+            localStorage.setItem('wsy_wa_webhook_url', waWebhookUrl);
+          } catch (e) {}
+          saveSettingsToCloud();
+          if (msg) {
+            msg.textContent = (fonnteToken || waWebhookUrl)
+              ? 'Pengaturan WA Otomatis disimpan! Pesanan lunas akan otomatis dikirim ke WA Kasir.'
+              : 'Token/Webhook dikosongkan.';
+            msg.style.color = 'var(--primary)';
+            msg.hidden = false;
+            setTimeout(() => { msg.hidden = true; }, 3500);
+          }
+          if (typeof showToast === 'function') showToast('✓ Pengaturan WA Otomatis disimpan', 'success');
+        });
+      }
+
+      const testAutoWaBtn = document.getElementById('test-autowa-btn');
+      if (testAutoWaBtn) {
+        testAutoWaBtn.addEventListener('click', async () => {
+          const msg = document.getElementById('autowa-save-msg');
+          const tokVal = (document.getElementById('fonnte-token-input')?.value || fonnteToken || '').trim();
+          const hookVal = (document.getElementById('wa-webhook-url-input')?.value || waWebhookUrl || '').trim();
+          if (!tokVal && !hookVal) {
+            if (msg) {
+              msg.textContent = 'Isi Token API Fonnte atau URL Webhook WA dulu sebelum tes.';
+              msg.style.color = 'var(--err-text)';
+              msg.hidden = false;
+            }
+            return;
+          }
+          fonnteToken = tokVal;
+          waWebhookUrl = hookVal;
+          if (msg) {
+            msg.textContent = 'Mengirim pesan tes ke WA Kasir...';
+            msg.style.color = 'var(--muted)';
+            msg.hidden = false;
+          }
+          const testOrd = {
+            id: '#WSY-TES',
+            dest: 'Tes Otomatis • WARUNG RASA',
+            items: '1x Ayam Bakar Madu',
+            total: 25000,
+            status: 'lunas',
+            payMethod: 'QRIS',
+            waSent: false
+          };
+          await sendOrderToWaAuto(testOrd);
+          if (msg) {
+            if (testOrd.waSent === true) {
+              msg.textContent = '✓ Berhasil! Pesan tes sudah dikirim ke WA Kasir (' + kasirWa + ').';
+              msg.style.color = 'var(--success-text)';
+            } else {
+              msg.textContent = 'Gagal mengirim. Periksa kembali Token Fonnte / URL Webhook dan koneksi.';
+              msg.style.color = 'var(--err-text)';
+            }
+            msg.hidden = false;
+          }
+        });
+      }
 
       document.getElementById('update-wa-btn').addEventListener('click', () => {
         const waInput = document.getElementById('kasir-wa-input');
@@ -3025,7 +4298,7 @@
 
       document.getElementById('kasir-share-map-btn').addEventListener('click', () => {
         const msg = document.getElementById('address-update-msg');
-        shareMapsLink('Lokasi Warung Saya', storeAddress, storeMapUrl, (feedback) => {
+        shareMapsLink('Lokasi WARUNG RASA', storeAddress, storeMapUrl, (feedback) => {
           msg.textContent = feedback;
           msg.style.color = 'var(--primary)';
           msg.hidden = false;
@@ -3248,6 +4521,8 @@
         applyBuyerUserUI();
       });
 
+      applyStoreHoursUI();
+      applyStoreOpenUI(storeAutoSchedule ? isWithinStoreHours(storeOpenTime, storeCloseTime) : storeManualOpen);
       renderMenuGrid();
       renderCart();
       renderOrders();
@@ -3259,6 +4534,9 @@
       setInterval(() => {
         if (document.hidden) return;
         pollTick += 1;
+        if (storeAutoSchedule) {
+          applyStoreOpenUI(isWithinStoreHours(storeOpenTime, storeCloseTime));
+        }
         const receiptOpen = !document.getElementById('receipt-modal').hidden;
         const hasPending = orders.some((o) => o.status === 'menunggu');
         if (receiptOpen || hasPending || pollTick % 2 === 0) {
