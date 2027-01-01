@@ -3,6 +3,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Warung Saya — Web Kasir &amp; Transfer Bank</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
   <style data-stitch-css-vh="03fb93da2b3c553d===
     :root {
       --bg: #FAF6F1;
@@ -788,14 +790,11 @@
               <a id="checkout-gojek-link" href="#" class="btn-secondary" style="padding:8px 12px; font-size:12.5px; text-decoration:none; justify-content:center; display:none;">Atau Buka GoPay via Gojek</a>
             </div>
             <div id="checkout-qris-box" hidden style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px; border-radius:12px; background:#fff; border:1px solid var(--border); text-align:center;">
+              <span id="checkout-qris-dynamic-badge" hidden class="badge badge-success" style="font-size:11px;">QRIS Dinamis • Nominal Otomatis</span>
+              <canvas id="checkout-qris-canvas" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;"></canvas>
               <img id="checkout-qris-img" src alt="QRIS Warung Saya" style="max-width:210px; width:100%; border-radius:10px; border:1px solid var(--border); display:none;">
               <div id="checkout-qris-empty" class="muted" style="font-size:12px; line-height:1.45;">QRIS belum diupload kasir. Silakan pilih DANA, GoPay, atau Transfer Bank.</div>
               <div id="checkout-qris-hint" class="muted" style="font-size:12px; line-height:1.45; display:none;">Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.</div>
-            </div>
-            <div id="checkout-midtrans-box" hidden style="display:flex; flex-direction:column; gap:6px; padding:10px 12px; border-radius:12px; background:var(--primary-container); color:var(--on-primary-container); border:1px solid var(--border);">
-              <div style="font-size:12.5px; font-weight:700;">Pembayaran Otomatis Midtrans</div>
-              <div id="checkout-midtrans-hint" style="font-size:12px; line-height:1.45;">Bayar instan pakai QRIS, GoPay, DANA, ShopeePay, atau Virtual Account. Status pesanan otomatis menjadi <strong>Lunas</strong> setelah dibayar.</div>
-              <div id="checkout-midtrans-err" hidden style="font-size:12px; font-weight:700; color:var(--err-text);"></div>
             </div>
           </div>
 
@@ -979,41 +978,67 @@
             <div id="bank-add-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Rekening berhasil ditambahkan!</div>
           </form>
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:13px; font-weight:700; color:var(--text);">Gambar QRIS Warung (Opsional)</div>
-            <p class="muted" style="font-size:12px;">Upload foto/screenshot QRIS agar pembeli bisa langsung scan saat memilih metode QRIS.</p>
+            <div style="font-size:13px; font-weight:700; color:var(--text);">Gambar &amp; QRIS Dinamis Warung</div>
+            <p class="muted" style="font-size:12px;">Upload foto/screenshot QRIS. Jika terbaca otomatis, nominal tagihan pembeli langsung masuk ke QRIS saat checkout!</p>
             <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
               <input id="qris-image-input" type="file" accept="image/*" style="font-size:12px; max-width:100%;">
               <button id="clear-qris-btn" type="button" class="btn-chip" hidden style="color:var(--err-text);">Hapus QRIS</button>
             </div>
+            <div id="qris-dynamic-status" class="muted" hidden style="font-size:12px; font-weight:700;"></div>
             <div id="qris-preview-box" hidden style="padding:10px; border-radius:12px; background:var(--soft); border:1px solid var(--border); text-align:center;">
               <img id="qris-preview-img" src alt="Preview QRIS" style="max-width:160px; border-radius:8px; border:1px solid var(--border);">
+            </div>
+            <div class="field" style="margin-top:4px;">
+              <label for="qris-payload-input">Data Teks QRIS (Otomatis dari gambar, atau tempel manual)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="qris-payload-input" class="input mono" type="text" placeholder="00020101021126..." style="font-size:12px;">
+                <button id="save-qris-payload-btn" type="button" class="btn-secondary" style="width:auto; padding:0 14px; font-size:12px; flex-shrink:0;">Simpan</button>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
-              <h2 class="h2">Pembayaran Otomatis (Midtrans)</h2>
-              <p class="muted">Cocok untuk usaha perorangan (KTP). Aktifkan agar pembeli bisa bayar QRIS, GoPay, DANA, ShopeePay, atau Virtual Account dan status otomatis menjadi <strong>Lunas</strong>.</p>
+              <h2 class="h2">Bayar Otomatis (Notif HP via MacroDroid)</h2>
+              <p class="muted">Tanpa Midtrans &amp; tanpa Cloudflare Worker. Notifikasi uang masuk di HP kasir otomatis mengubah status pesanan jadi <strong>Lunas</strong>.</p>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span id="midtrans-switch-label" class="muted" style="font-weight:700;">Nonaktif</span>
-              <button id="midtrans-enabled-switch" type="button" class="switch" aria-label="Aktifkan Pembayaran Otomatis Midtrans"></button>
+            <span id="autolunas-badge" class="badge badge-warn">Nonaktif</span>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div style="font-size:14px; font-weight:700;">Aktifkan Auto-Lunas via Notif HP</div>
+              <div class="muted">Pesanan baru masuk sebagai <em>Menunggu</em>, lalu otomatis jadi <em>Lunas</em> saat ada notif transfer/QRIS masuk.</div>
+            </div>
+            <button id="auto-lunas-switch" type="button" class="switch" aria-label="Toggle Auto Lunas"></button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px;">
+            <div style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:6px;">
+              <div style="font-size:12px; font-weight:700;">1. Link Webhook (Tempel di MacroDroid)</div>
+              <div id="macrodroid-url-text" class="mono muted" style="font-size:11px; word-break:break-all;">https://warung-saya-a9168-default-rtdb.asia-southeast1.firebasedatabase.app/warungsaya/incomingPayments.json</div>
+              <button id="copy-macrodroid-url-btn" type="button" class="btn-chip" style="align-self:flex-start;">Salin Link Webhook</button>
+            </div>
+            <div style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:12px; display:flex; flex-direction:column; gap:6px;">
+              <div style="font-size:12px; font-weight:700;">2. Isi JSON Body (POST • application/json)</div>
+              <div id="macrodroid-json-text" class="mono muted" style="font-size:11px; word-break:break-all;">{&#34;text&#34;:&#34;{not_title} {notification}&#34;}</div>
+              <button id="copy-macrodroid-json-btn" type="button" class="btn-chip" style="align-self:flex-start;">Salin Isi JSON</button>
             </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
-            <div class="field" style="flex:1; min-width:220px;">
-              <label for="midtrans-backend-url-input">URL Backend Midtrans (Cloudflare Worker / Vercel)</label>
-              <input id="midtrans-backend-url-input" class="input mono" type="url" placeholder="https://warung-midtrans.username.workers.dev">
-            </div>
-            <button id="update-midtrans-btn" type="button" class="btn-primary" style="width:auto; padding:0 18px;">Simpan Midtrans</button>
+
+          <div style="background:var(--primary-container); color:var(--on-primary-container); border-radius:14px; padding:12px; font-size:12px; line-height:1.55;">
+            <strong>Cara Pasang di HP Kasir (Cuma 3 Langkah):</strong><br>
+            1. Buka aplikasi <strong>MacroDroid</strong> → Tambah Macro.<br>
+            2. <strong>Trigger:</strong> <em>Device Events → Notification → Notification Received</em> → pilih aplikasi <strong>DANA / GoPay / QRIS / M-Banking</strong>.<br>
+            3. <strong>Action:</strong> <em>Web Interactions → HTTP Request</em> → Method <strong>POST</strong>, tempel <strong>Link Webhook</strong> di atas, pilih <em>Content-Type: application/json</em>, lalu tempel <strong>Isi JSON</strong> di atas.
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button id="copy-midtrans-worker-btn" type="button" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:12.5px;">Salin Kode Worker Midtrans</button>
-            <button id="test-midtrans-btn" type="button" class="btn-chip">Tes Koneksi Backend</button>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <button id="test-autolunas-btn" type="button" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:13px;">Tes Simulasi Notif Masuk</button>
+            <span id="test-autolunas-msg" class="muted" hidden style="font-size:12px; font-weight:700;"></span>
           </div>
-          <div id="midtrans-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;"></div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
@@ -1095,16 +1120,16 @@
   <!-- MODAL: STRUK DIGITAL LUNAS -->
   <div id="receipt-modal" class="modal-backdrop" hidden>
     <div class="modal-card" style="padding:0; overflow:hidden;">
-      <div class="forest-box" style="border-radius:0; align-items:center; text-align:center;">
-        <span style="width:48px; height:48px; border-radius:999px; background:var(--primary-container); color:var(--on-primary-container); display:flex; align-items:center; justify-content:center;">
+      <div id="receipt-header-box" class="forest-box" style="border-radius:0; align-items:center; text-align:center;">
+        <span id="receipt-icon-badge" style="width:48px; height:48px; border-radius:999px; background:var(--primary-container); color:var(--on-primary-container); display:flex; align-items:center; justify-content:center;">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
         </span>
-        <div style="font-size:18px; font-weight:700;">Pembayaran Lunas!</div>
+        <div id="receipt-title" style="font-size:18px; font-weight:700;">Pembayaran Lunas!</div>
         <div id="receipt-total" class="total-val nums" style="color:var(--primary-container);">Rp 47.000</div>
         <div id="receipt-code" class="mono" style="font-size:13px; opacity:0.85;">#WSY-049 • Transfer BCA</div>
       </div>
       <div style="padding:18px; display:flex; flex-direction:column; gap:10px; text-align:center;">
-        <p class="muted">Pesanan tercatat ke Riwayat Transaksi. Kirim bukti &amp; detail pesanan ke WhatsApp kasir agar langsung diproses.</p>
+        <p id="receipt-desc" class="muted">Pesanan tercatat ke Riwayat Transaksi. Kirim bukti &amp; detail pesanan ke WhatsApp kasir agar langsung diproses.</p>
         <a id="send-wa-receipt-btn" href="#" target="_blank" rel="noopener" class="btn-primary" style="background:#1F7A4D; color:#fff; text-decoration:none;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
           <span>Kirim Pesanan ke WA Kasir</span>
@@ -1139,7 +1164,110 @@
         if (Array.isArray(savedBanks) && savedBanks.length > 0) bankAccounts = savedBanks;
       } catch (e) {}
       let qrisImage = '';
-      try { qrisImage = localStorage.getItem('wsy_qris_image') || ''; } catch (e) {}
+      let qrisPayload = '';
+      let autoLunasEnabled = false;
+      let activeReceiptOrderId = null;
+      try {
+        qrisImage = localStorage.getItem('wsy_qris_image') || '';
+        qrisPayload = localStorage.getItem('wsy_qris_payload') || '';
+        autoLunasEnabled = localStorage.getItem('wsy_auto_lunas') === 'true';
+      } catch (e) {}
+
+      function crc16Ccitt(str) {
+        let crc = 0xFFFF;
+        for (let i = 0; i < str.length; i++) {
+          crc ^= str.charCodeAt(i) << 8;
+          for (let j = 0; j < 8; j++) {
+            crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+            crc &= 0xFFFF;
+          }
+        }
+        return crc.toString(16).toUpperCase().padStart(4, '0');
+      }
+
+      function buildDynamicQris(basePayload, amount) {
+        const raw = String(basePayload || '').trim();
+        if (!raw.startsWith('0002') || !amount || amount <= 0) return '';
+        try {
+          const tags = [];
+          let i = 0;
+          while (i + 4 <= raw.length) {
+            const tag = raw.slice(i, i + 2);
+            const len = parseInt(raw.slice(i + 2, i + 4), 10);
+            if (isNaN(len) || i + 4 + len > raw.length) return '';
+            const val = raw.slice(i + 4, i + 4 + len);
+            if (tag !== '54' && tag !== '63') {
+              tags.push({ tag, val: tag === '01' ? '12' : val });
+            }
+            i += 4 + len;
+          }
+          const amtStr = String(Math.round(amount));
+          const outParts = [];
+          let inserted54 = false;
+          for (const t of tags) {
+            if (!inserted54 && Number(t.tag) > 54) {
+              outParts.push('54' + String(amtStr.length).padStart(2, '0') + amtStr);
+              inserted54 = true;
+            }
+            outParts.push(t.tag + String(t.val.length).padStart(2, '0') + t.val);
+          }
+          if (!inserted54) {
+            outParts.push('54' + String(amtStr.length).padStart(2, '0') + amtStr);
+          }
+          const withoutCrc = outParts.join('') + '6304';
+          return withoutCrc + crc16Ccitt(withoutCrc);
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function renderQrToCanvas(canvas, text) {
+        if (!canvas || !text || typeof qrcode !== 'function') return false;
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(text);
+          qr.make();
+          const count = qr.getModuleCount();
+          const cell = Math.max(4, Math.floor(200 / count));
+          const margin = cell * 2;
+          const size = count * cell + margin * 2;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = '#1E140D';
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect(margin + c * cell, margin + r * cell, cell, cell);
+              }
+            }
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function parseAmountFromNotif(text) {
+        const str = String(text || '');
+        const rpMatch = str.match(/(?:rp\.?|idr)\s*([\d.,]+)/i);
+        if (rpMatch && rpMatch[1]) {
+          const clean = rpMatch[1].replace(/[.,](\d{2})$/, '').replace(/[^\d]/g, '');
+          const val = parseInt(clean, 10);
+          if (val >= 500) return val;
+        }
+        const grouped = str.match(/\b\d{1,3}(?:[.,]\d{3})+\b/g);
+        if (grouped) {
+          for (const g of grouped) {
+            const val = parseInt(g.replace(/[^\d]/g, ''), 10);
+            if (val >= 500) return val;
+          }
+        }
+        return 0;
+      }
+
       function ensureDefaultEwalletsOnce() {
         try {
           if (localStorage.getItem('wsy_ewallet_seeded_v1')) return;
@@ -1178,6 +1306,26 @@
         return res.json();
       }
 
+      async function fbPatch(path, data) {
+        const res = await fetch(FIREBASE_DB_URL + path + '.json', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }
+
+      async function fbPost(path, data) {
+        const res = await fetch(FIREBASE_DB_URL + path + '.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      }
+
       function serializeMenus() {
         return menus.map((m) => ({
           id: m.id,
@@ -1192,25 +1340,12 @@
 
       let requireBuyerLogin = true;
       let firebaseApiKey = 'AIzaSyCjQrqR-CkzRCAHPFWD9ZRFz09bfQ8hiAA';
-      let midtransEnabled = false;
-      let midtransBackendUrl = '';
       try {
         const savedReq = localStorage.getItem('wsy_require_buyer_login');
         if (savedReq === 'false') requireBuyerLogin = false;
         const savedKey = localStorage.getItem('wsy_firebase_apikey');
         if (savedKey) firebaseApiKey = savedKey;
-        if (localStorage.getItem('wsy_midtrans_enabled') === 'true') midtransEnabled = true;
-        const savedMidtransUrl = localStorage.getItem('wsy_midtrans_url');
-        if (savedMidtransUrl) midtransBackendUrl = savedMidtransUrl;
       } catch (e) {}
-
-      function applyMidtransUI(enabled) {
-        midtransEnabled = !!enabled;
-        const sw = document.getElementById('midtrans-enabled-switch');
-        const lbl = document.getElementById('midtrans-switch-label');
-        if (sw) sw.classList.toggle('on', midtransEnabled);
-        if (lbl) lbl.textContent = midtransEnabled ? 'Aktif' : 'Nonaktif';
-      }
 
       function applyRequireBuyerLoginUI(val) {
         requireBuyerLogin = val !== false;
@@ -1317,18 +1452,67 @@
             try { localStorage.setItem('wsy_qris_image', qrisImage); } catch (e) {}
             if (typeof renderQrisSettingsUI === 'function') renderQrisSettingsUI();
           }
-          if (typeof data.settings.midtransEnabled === 'boolean') {
-            applyMidtransUI(data.settings.midtransEnabled);
-            try { localStorage.setItem('wsy_midtrans_enabled', String(midtransEnabled)); } catch (e) {}
+          if (typeof data.settings.qrisPayload === 'string') {
+            qrisPayload = data.settings.qrisPayload;
+            try { localStorage.setItem('wsy_qris_payload', qrisPayload); } catch (e) {}
+            if (typeof renderQrisSettingsUI === 'function') renderQrisSettingsUI();
           }
-          if (typeof data.settings.midtransBackendUrl === 'string') {
-            midtransBackendUrl = data.settings.midtransBackendUrl.trim();
-            const mInput = document.getElementById('midtrans-backend-url-input');
-            if (mInput && document.activeElement !== mInput && mInput.dataset.dirty !== '1') {
-              mInput.value = midtransBackendUrl;
-            }
-            try { localStorage.setItem('wsy_midtrans_url', midtransBackendUrl); } catch (e) {}
+          if (typeof data.settings.autoLunasEnabled === 'boolean') {
+            autoLunasEnabled = data.settings.autoLunasEnabled;
+            try { localStorage.setItem('wsy_auto_lunas', String(autoLunasEnabled)); } catch (e) {}
+            if (typeof applyAutoLunasUI === 'function') applyAutoLunasUI(autoLunasEnabled);
           }
+        }
+        if (data.incomingPayments && typeof data.incomingPayments === 'object') {
+          processIncomingPayments(data.incomingPayments);
+        }
+        if (typeof updateReceiptModalStatusUI === 'function') {
+          updateReceiptModalStatusUI();
+        }
+      }
+
+      async function processIncomingPayments(incomingObj) {
+        let changedOrders = false;
+        const entries = Object.entries(incomingObj || {});
+        for (const [key, item] of entries) {
+          if (!item || item.processed) continue;
+          const amount = Number(item.amount) || parseAmountFromNotif(item.text || '');
+          if (!amount) {
+            fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, note: 'nominal_tidak_terbaca' }).catch(() => {});
+            continue;
+          }
+          const match = orders.find((o) => o.status === 'menunggu' && Number(o.total) === amount);
+          if (match) {
+            match.status = 'lunas';
+            match.bank = 'Auto Lunas • ' + (match.payMethod || 'QRIS/Transfer');
+            changedOrders = true;
+            fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, matchedOrder: match.id, amount }).catch(() => {});
+          }
+        }
+        if (changedOrders) {
+          renderOrders();
+          saveOrdersToCloud();
+          if (typeof updateReceiptModalStatusUI === 'function') updateReceiptModalStatusUI();
+        }
+      }
+
+      function updateReceiptModalStatusUI() {
+        const modal = document.getElementById('receipt-modal');
+        if (!modal || modal.hidden || !activeReceiptOrderId) return;
+        const ord = orders.find((o) => o.id === activeReceiptOrderId);
+        if (!ord) return;
+        const titleEl = document.getElementById('receipt-title');
+        const descEl = document.getElementById('receipt-desc');
+        const headerBox = document.getElementById('receipt-header-box');
+        if (!titleEl || !descEl || !headerBox) return;
+        if (ord.status === 'menunggu') {
+          titleEl.textContent = 'Menunggu Pembayaran...';
+          headerBox.style.background = '#78350F';
+          descEl.textContent = 'Silakan selesaikan pembayaran sesuai total tagihan. Status akan otomatis berubah jadi Lunas begitu dana masuk.';
+        } else {
+          titleEl.textContent = 'Pembayaran Lunas!';
+          headerBox.style.background = '';
+          descEl.textContent = 'Pembayaran sudah diterima! Kirim detail pesanan ke WhatsApp kasir agar langsung diproses.';
         }
       }
 
@@ -1377,8 +1561,8 @@
             storeAddress,
             storeMapUrl,
             qrisImage,
-            midtransEnabled,
-            midtransBackendUrl
+            qrisPayload,
+            autoLunasEnabled
           });
           setSyncStatus('Tersinkron ke Cloud', 'ok');
         } catch (e) {
@@ -1395,7 +1579,7 @@
               menus: serializeMenus(),
               orders,
               banks: bankAccounts,
-              settings: { storeOpen: true, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress, storeMapUrl, qrisImage, midtransEnabled, midtransBackendUrl }
+              settings: { storeOpen: true, requireBuyerLogin, firebaseApiKey, kasirWa, kasirPin, storeAddress, storeMapUrl, qrisImage, qrisPayload, autoLunasEnabled }
             });
             setSyncStatus('Tersinkron ke Cloud', 'ok');
             return;
@@ -1511,6 +1695,9 @@
         }
         document.getElementById('cart-subtitle').textContent = totalQty + ' item dipilih • Pesanan ' + formatOrderCode(nextOrderNum);
         document.getElementById('web-cart-total').textContent = formatRp(totalPrice);
+        if (typeof renderCheckoutBanks === 'function' && String(selectedBank || '').toLowerCase().includes('qris')) {
+          renderCheckoutBanks();
+        }
       }
 
       function renderOrders() {
@@ -1719,9 +1906,6 @@
 
       function getBankLogoSvg(name) {
         const key = String(name || '').toLowerCase();
-        if (key.includes('midtrans')) {
-          return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#002855"/><path d="M22 8L12 22h7l-1 10 10-14h-7l1-10z" fill="#38BDF8"/></svg>`;
-        }
         if (key.includes('dana')) {
           return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" fill="#118EEA"/><path d="M9 17.5c3.5-2.6 7-2.6 11 0s7.5 2.6 11 0v5c-3.5 2.6-7 2.6-11 0s-7.5-2.6-11 0v-5z" fill="#FFFFFF"/></svg>`;
         }
@@ -1769,14 +1953,9 @@
         const qrisImg = document.getElementById('checkout-qris-img');
         const qrisEmpty = document.getElementById('checkout-qris-empty');
         const qrisHint = document.getElementById('checkout-qris-hint');
-        const midtransBox = document.getElementById('checkout-midtrans-box');
-        const midtransErr = document.getElementById('checkout-midtrans-err');
         const ctaLabel = document.getElementById('web-confirm-tf-label');
 
-        const activeBanks = [
-          ...(midtransEnabled ? [{ bank: 'Midtrans Otomatis', number: '', owner: 'Otomatis', active: true }] : []),
-          ...bankAccounts.filter((b) => b.active)
-        ];
+        const activeBanks = bankAccounts.filter((b) => b.active);
         grid.innerHTML = '';
         if (activeBanks.length === 0) {
           selectedBank = 'Tunai';
@@ -1785,7 +1964,6 @@
           if (rekBox) rekBox.hidden = false;
           if (ewalletBox) ewalletBox.hidden = true;
           if (qrisBox) qrisBox.hidden = true;
-          if (midtransBox) midtransBox.hidden = true;
           return;
         }
         if (!activeBanks.some((b) => b.bank === selectedBank)) {
@@ -1793,30 +1971,46 @@
         }
         const current = activeBanks.find((b) => b.bank === selectedBank) || activeBanks[0];
         const methodLower = String(current.bank || '').toLowerCase();
-        const isMidtrans = current.bank === 'Midtrans Otomatis';
         const isQris = methodLower.includes('qris');
         const isDana = methodLower.includes('dana');
         const isGopay = methodLower.includes('gopay');
-        const isEwallet = !isMidtrans && (isDana || isGopay || methodLower.includes('ovo') || methodLower.includes('shopee') || methodLower.includes('linkaja'));
+        const isEwallet = isDana || isGopay || methodLower.includes('ovo') || methodLower.includes('shopee') || methodLower.includes('linkaja');
 
-        ownerEl.textContent = isMidtrans
-          ? 'Pembayaran Otomatis (QRIS / E-Wallet / VA)'
-          : (isQris ? 'Scan QRIS' : isEwallet ? 'Nomor ' + current.bank : 'Rekening Tujuan') + ' (a.n. ' + (current.owner || 'Pemilik Warung Saya') + ')';
+        ownerEl.textContent = (isQris ? 'Scan QRIS' : isEwallet ? 'Nomor ' + current.bank : 'Rekening Tujuan') + ' (a.n. ' + (current.owner || 'Pemilik Warung Saya') + ')';
         numEl.textContent = current.number;
         if (copyBtn) copyBtn.textContent = isEwallet ? 'Salin Nomor' : 'Salin Rekening';
 
-        if (rekBox) rekBox.hidden = isQris || isMidtrans;
-        if (midtransBox) midtransBox.hidden = !isMidtrans;
-        if (midtransErr) midtransErr.hidden = true;
+        if (rekBox) rekBox.hidden = isQris;
         if (qrisBox) {
           qrisBox.hidden = !isQris;
           if (isQris) {
-            if (qrisImage) {
+            const qrisCanvas = document.getElementById('checkout-qris-canvas');
+            const dynBadge = document.getElementById('checkout-qris-dynamic-badge');
+            const cartTotal = menus.reduce((a, m) => a + (m.qty || 0) * (m.price || 0), 0);
+            const dynPayload = qrisPayload && cartTotal > 0 ? buildDynamicQris(qrisPayload, cartTotal) : '';
+            const drewDynamic = dynPayload && qrisCanvas && renderQrToCanvas(qrisCanvas, dynPayload);
+
+            if (drewDynamic) {
+              qrisCanvas.style.display = 'block';
+              qrisImg.style.display = 'none';
+              if (dynBadge) {
+                dynBadge.textContent = 'QRIS Dinamis • Nominal Pas ' + formatRp(cartTotal);
+                dynBadge.hidden = false;
+              }
+              qrisEmpty.style.display = 'none';
+              qrisHint.style.display = 'block';
+              qrisHint.textContent = 'Nominal tagihan otomatis terisi saat Anda scan QRIS di atas.';
+            } else if (qrisImage) {
+              if (qrisCanvas) qrisCanvas.style.display = 'none';
+              if (dynBadge) dynBadge.hidden = true;
               qrisImg.src = qrisImage;
               qrisImg.style.display = 'block';
               qrisEmpty.style.display = 'none';
               qrisHint.style.display = 'block';
+              qrisHint.textContent = 'Scan QRIS di atas pakai DANA, GoPay, OVO, atau Mobile Banking.';
             } else {
+              if (qrisCanvas) qrisCanvas.style.display = 'none';
+              if (dynBadge) dynBadge.hidden = true;
               qrisImg.style.display = 'none';
               qrisEmpty.style.display = 'block';
               qrisHint.style.display = 'none';
@@ -1854,9 +2048,7 @@
           }
         }
         if (ctaLabel) {
-          ctaLabel.textContent = isMidtrans
-            ? 'Bayar Otomatis (Midtrans)'
-            : (isEwallet || isQris) ? ('Konfirmasi Sudah Bayar ' + current.bank) : 'Konfirmasi Sudah Transfer';
+          ctaLabel.textContent = (isEwallet || isQris) ? ('Konfirmasi Sudah Bayar ' + current.bank) : 'Konfirmasi Sudah Transfer';
         }
 
         activeBanks.forEach((b) => {
@@ -1876,6 +2068,24 @@
         const previewBox = document.getElementById('qris-preview-box');
         const previewImg = document.getElementById('qris-preview-img');
         const clearBtn = document.getElementById('clear-qris-btn');
+        const payloadInput = document.getElementById('qris-payload-input');
+        const dynStatus = document.getElementById('qris-dynamic-status');
+        if (payloadInput && document.activeElement !== payloadInput) {
+          payloadInput.value = qrisPayload || '';
+        }
+        if (dynStatus) {
+          if (qrisPayload && qrisPayload.startsWith('0002')) {
+            dynStatus.textContent = 'QRIS Dinamis aktif! Nominal tagihan otomatis terisi saat pembeli scan.';
+            dynStatus.style.color = 'var(--success-text)';
+            dynStatus.hidden = false;
+          } else if (qrisImage) {
+            dynStatus.textContent = 'Mode QRIS Statis. Tempel Data Teks QRIS di bawah jika ingin nominal terisi otomatis.';
+            dynStatus.style.color = 'var(--warn-text)';
+            dynStatus.hidden = false;
+          } else {
+            dynStatus.hidden = true;
+          }
+        }
         if (!previewBox || !previewImg || !clearBtn) return;
         if (qrisImage) {
           previewImg.src = qrisImage;
@@ -1888,6 +2098,96 @@
         }
       }
       renderQrisSettingsUI();
+
+      function applyAutoLunasUI(val) {
+        autoLunasEnabled = !!val;
+        const sw = document.getElementById('auto-lunas-switch');
+        const badge = document.getElementById('autolunas-badge');
+        if (sw) sw.classList.toggle('on', autoLunasEnabled);
+        if (badge) {
+          badge.className = 'badge ' + (autoLunasEnabled ? 'badge-success' : 'badge-warn');
+          badge.textContent = autoLunasEnabled ? 'Aktif (Otomatis)' : 'Nonaktif';
+        }
+      }
+      applyAutoLunasUI(autoLunasEnabled);
+
+      const autoLunasSwitch = document.getElementById('auto-lunas-switch');
+      if (autoLunasSwitch) {
+        autoLunasSwitch.addEventListener('click', () => {
+          applyAutoLunasUI(!autoLunasEnabled);
+          try { localStorage.setItem('wsy_auto_lunas', String(autoLunasEnabled)); } catch (e) {}
+          saveSettingsToCloud();
+        });
+      }
+
+      const copyWebhookBtn = document.getElementById('copy-macrodroid-url-btn');
+      if (copyWebhookBtn) {
+        copyWebhookBtn.addEventListener('click', () => {
+          const url = document.getElementById('macrodroid-url-text').textContent.trim();
+          if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+          copyWebhookBtn.textContent = 'Tersalin!';
+          setTimeout(() => { copyWebhookBtn.textContent = 'Salin Link Webhook'; }, 1600);
+        });
+      }
+
+      const copyJsonBtn = document.getElementById('copy-macrodroid-json-btn');
+      if (copyJsonBtn) {
+        copyJsonBtn.addEventListener('click', () => {
+          const jsonText = document.getElementById('macrodroid-json-text').textContent.trim();
+          if (navigator.clipboard) navigator.clipboard.writeText(jsonText).catch(() => {});
+          copyJsonBtn.textContent = 'Tersalin!';
+          setTimeout(() => { copyJsonBtn.textContent = 'Salin Isi JSON'; }, 1600);
+        });
+      }
+
+      const testAutoLunasBtn = document.getElementById('test-autolunas-btn');
+      if (testAutoLunasBtn) {
+        testAutoLunasBtn.addEventListener('click', async () => {
+          const msgEl = document.getElementById('test-autolunas-msg');
+          const pendingOrd = orders.find((o) => o.status === 'menunggu');
+          if (!pendingOrd) {
+            if (msgEl) {
+              msgEl.textContent = 'Belum ada pesanan berstatus Menunggu untuk dites.';
+              msgEl.style.color = 'var(--warn-text)';
+              msgEl.hidden = false;
+            }
+            return;
+          }
+          if (msgEl) {
+            msgEl.textContent = 'Mengirim simulasi notif Rp ' + Number(pendingOrd.total).toLocaleString('id-ID') + '...';
+            msgEl.style.color = 'var(--muted)';
+            msgEl.hidden = false;
+          }
+          try {
+            await fbPost('/warungsaya/incomingPayments', {
+              text: 'Pembayaran diterima Rp ' + Number(pendingOrd.total).toLocaleString('id-ID') + ' (Simulasi Tes)',
+              time: Date.now()
+            });
+            await loadFromFirebase(false);
+            if (msgEl) {
+              msgEl.textContent = 'Berhasil! Pesanan ' + pendingOrd.id + ' otomatis jadi Lunas.';
+              msgEl.style.color = 'var(--success-text)';
+            }
+          } catch (e) {
+            if (msgEl) {
+              msgEl.textContent = 'Gagal terhubung ke cloud.';
+              msgEl.style.color = 'var(--err-text)';
+            }
+          }
+        });
+      }
+
+      const savePayloadBtn = document.getElementById('save-qris-payload-btn');
+      if (savePayloadBtn) {
+        savePayloadBtn.addEventListener('click', () => {
+          const val = (document.getElementById('qris-payload-input')?.value || '').trim();
+          qrisPayload = val;
+          try { localStorage.setItem('wsy_qris_payload', qrisPayload); } catch (e) {}
+          renderQrisSettingsUI();
+          renderCheckoutBanks();
+          saveSettingsToCloud();
+        });
+      }
 
       const qrisInputEl = document.getElementById('qris-image-input');
       if (qrisInputEl) {
@@ -1911,6 +2211,18 @@
               ctx.drawImage(img, 0, 0, w, h);
               qrisImage = canvas.toDataURL('image/jpeg', 0.85);
               try { localStorage.setItem('wsy_qris_image', qrisImage); } catch (err) {}
+
+              if (typeof jsQR === 'function') {
+                try {
+                  const imgData = ctx.getImageData(0, 0, w, h);
+                  const decoded = jsQR(imgData.data, w, h);
+                  if (decoded && decoded.data && decoded.data.startsWith('0002')) {
+                    qrisPayload = decoded.data.trim();
+                    try { localStorage.setItem('wsy_qris_payload', qrisPayload); } catch (err) {}
+                  }
+                } catch (err) {}
+              }
+
               renderQrisSettingsUI();
               renderCheckoutBanks();
               saveSettingsToCloud();
@@ -1924,8 +2236,12 @@
       if (clearQrisBtn) {
         clearQrisBtn.addEventListener('click', () => {
           qrisImage = '';
+          qrisPayload = '';
           if (qrisInputEl) qrisInputEl.value = '';
-          try { localStorage.removeItem('wsy_qris_image'); } catch (err) {}
+          try {
+            localStorage.removeItem('wsy_qris_image');
+            localStorage.removeItem('wsy_qris_payload');
+          } catch (err) {}
           renderQrisSettingsUI();
           renderCheckoutBanks();
           saveSettingsToCloud();
@@ -2227,90 +2543,27 @@
         const effectiveMapUrl = orderMode === 'antar' ? buyerMapUrl : '';
         const code = formatOrderCode(nextOrderNum);
         const destLabel = (orderMode === 'meja' ? 'Meja 04 • ' : 'Pesan Antar • ') + sender;
-        const isMidtrans = selectedBank === 'Midtrans Otomatis';
-        const midtransErr = document.getElementById('checkout-midtrans-err');
-        if (midtransErr) midtransErr.hidden = true;
 
-        if (isMidtrans) {
-          const baseUrl = (midtransBackendUrl || '').trim().replace(/\/+$/, '');
-          if (!baseUrl) {
-            if (midtransErr) {
-              midtransErr.textContent = 'URL Backend Midtrans belum diisi di Pengaturan Toko.';
-              midtransErr.hidden = false;
-            }
-            return;
-          }
-          const btn = document.getElementById('web-confirm-tf-btn');
-          const lbl = document.getElementById('web-confirm-tf-label');
-          const prevLabel = lbl ? lbl.textContent : '';
-          if (btn) btn.disabled = true;
-          if (lbl) lbl.textContent = 'Membuat tagihan Midtrans...';
-          try {
-            const resp = await fetch(baseUrl + '/create-snap', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                order_id: code,
-                amount: Math.round(total),
-                payer_email: buyerUser.email || 'pembeli@warungsaya.id',
-                customer_name: sender,
-                items: activeItems.map((m) => ({
-                  id: String(m.id || m.name).slice(0, 40),
-                  price: Math.round(m.price),
-                  quantity: Math.round(m.qty),
-                  name: String(m.name).slice(0, 50)
-                }))
-              })
-            });
-            const data = await resp.json();
-            if (!resp.ok || !data || !data.redirect_url) {
-              throw new Error((data && (data.error_messages?.[0] || data.message)) || 'Gagal membuat transaksi Midtrans');
-            }
-            orders.unshift({
-              id: code, time: 'Baru saja',
-              dest: destLabel,
-              buyerEmail: buyerUser.email || '',
-              buyerAddress: orderMode === 'antar' ? buyerAddr : '',
-              mapUrl: effectiveMapUrl,
-              items: activeItems.map((m) => `${m.qty}x ${m.name}`).join(', '),
-              total, status: 'menunggu', bank: 'Menunggu Bayar • Midtrans',
-              midtransSnapUrl: data.redirect_url
-            });
-            saveOrders();
-            nextOrderNum += 1;
-            const opened = window.open(data.redirect_url, '_blank');
-            if (!opened) window.location.href = data.redirect_url;
-          } catch (err) {
-            if (midtransErr) {
-              midtransErr.textContent = 'Gagal terhubung ke Backend Midtrans: ' + (err && err.message ? err.message : 'Coba lagi');
-              midtransErr.hidden = false;
-            }
-            if (btn) btn.disabled = false;
-            if (lbl) lbl.textContent = prevLabel;
-            return;
-          }
-          if (btn) btn.disabled = false;
-          if (lbl) lbl.textContent = prevLabel;
-        } else {
-          orders.unshift({
-            id: code, time: 'Baru saja',
-            dest: destLabel,
-            buyerEmail: buyerUser.email || '',
-            buyerAddress: orderMode === 'antar' ? buyerAddr : '',
-            mapUrl: effectiveMapUrl,
-            items: activeItems.map((m) => `${m.qty}x ${m.name}`).join(', '),
-            total, status: 'lunas', bank: 'Lunas • ' + selectedBank
-          });
-          saveOrders();
-          nextOrderNum += 1;
-        }
+        const initStatus = autoLunasEnabled ? 'menunggu' : 'lunas';
+        const initBankLabel = (autoLunasEnabled ? 'Menunggu • ' : 'Lunas • ') + selectedBank;
+        orders.unshift({
+          id: code, time: 'Baru saja',
+          dest: destLabel,
+          buyerEmail: buyerUser.email || '',
+          buyerAddress: orderMode === 'antar' ? buyerAddr : '',
+          mapUrl: effectiveMapUrl,
+          items: activeItems.map((m) => `${m.qty}x ${m.name}`).join(', '),
+          total, status: initStatus, bank: initBankLabel, payMethod: selectedBank
+        });
+        saveOrders();
+        nextOrderNum += 1;
 
         const addrLine = orderMode === 'antar'
           ? ('Alamat Antar: ' + (buyerAddr || (effectiveMapUrl ? 'Sesuai titik GPS Maps' : 'Konfirmasi via WA')))
           : 'Tipe: Makan di Tempat';
         const payLower = String(selectedBank || '').toLowerCase();
         const isWalletOrQris = payLower.includes('dana') || payLower.includes('gopay') || payLower.includes('qris') || payLower.includes('ovo') || payLower.includes('shopee');
-        const payLabel = isMidtrans ? 'Midtrans Otomatis' : (isWalletOrQris ? selectedBank : ('Transfer ' + selectedBank));
+        const payLabel = isWalletOrQris ? selectedBank : ('Transfer ' + selectedBank);
         const waLines = [
           '*PESANAN BARU - WARUNG SAYA*',
           'Kode: ' + code,
@@ -2327,13 +2580,16 @@
         const waBtn = document.getElementById('send-wa-receipt-btn');
         waBtn.href = 'https://wa.me/' + normalizeWa(kasirWa) + '?text=' + encodeURIComponent(waLines.join('\n'));
 
+        activeReceiptOrderId = code;
         document.getElementById('receipt-total').textContent = formatRp(total);
         document.getElementById('receipt-code').textContent = `${code} • ${payLabel}`;
         document.getElementById('receipt-modal').hidden = false;
+        updateReceiptModalStatusUI();
         renderOrders();
       });
 
       document.getElementById('close-receipt-modal').addEventListener('click', () => {
+        activeReceiptOrderId = null;
         document.getElementById('receipt-modal').hidden = true;
         menus.forEach((m) => { m.qty = 0; });
         renderMenuGrid();
@@ -2578,169 +2834,6 @@
         msg.hidden = false;
         setTimeout(() => { msg.hidden = true; }, 3000);
       });
-
-      const midtransUrlInput = document.getElementById('midtrans-backend-url-input');
-      if (midtransUrlInput) {
-        midtransUrlInput.value = midtransBackendUrl || '';
-        midtransUrlInput.addEventListener('input', () => { midtransUrlInput.dataset.dirty = '1'; });
-      }
-      applyMidtransUI(midtransEnabled);
-
-      const midtransSwitchEl = document.getElementById('midtrans-enabled-switch');
-      if (midtransSwitchEl) {
-        midtransSwitchEl.addEventListener('click', () => {
-          applyMidtransUI(!midtransEnabled);
-          try { localStorage.setItem('wsy_midtrans_enabled', String(midtransEnabled)); } catch (e) {}
-          renderCheckoutBanks();
-          saveSettingsToCloud();
-        });
-      }
-
-      const updateMidtransBtn = document.getElementById('update-midtrans-btn');
-      if (updateMidtransBtn) {
-        updateMidtransBtn.addEventListener('click', () => {
-          const val = (midtransUrlInput ? midtransUrlInput.value : '').trim().replace(/\/+$/, '');
-          const msg = document.getElementById('midtrans-update-msg');
-          midtransBackendUrl = val;
-          if (midtransUrlInput) midtransUrlInput.dataset.dirty = '';
-          try { localStorage.setItem('wsy_midtrans_url', midtransBackendUrl); } catch (e) {}
-          saveSettingsToCloud();
-          if (msg) {
-            msg.textContent = val ? 'URL Backend Midtrans berhasil disimpan!' : 'URL Backend Midtrans dikosongkan.';
-            msg.style.color = 'var(--primary)';
-            msg.hidden = false;
-            setTimeout(() => { msg.hidden = true; }, 3000);
-          }
-        });
-      }
-
-      const testMidtransBtn = document.getElementById('test-midtrans-btn');
-      if (testMidtransBtn) {
-        testMidtransBtn.addEventListener('click', async () => {
-          const msg = document.getElementById('midtrans-update-msg');
-          const url = ((midtransUrlInput ? midtransUrlInput.value : '') || midtransBackendUrl || '').trim().replace(/\/+$/, '');
-          if (!url) {
-            if (msg) {
-              msg.textContent = 'Isi URL Backend Midtrans terlebih dahulu.';
-              msg.style.color = 'var(--err-text)';
-              msg.hidden = false;
-            }
-            return;
-          }
-          if (msg) {
-            msg.textContent = 'Mengetes koneksi backend...';
-            msg.style.color = 'var(--muted)';
-            msg.hidden = false;
-          }
-          try {
-            const res = await fetch(url + '/health');
-            const data = await res.json();
-            if (!res.ok || !data || !data.ok) throw new Error('Respon tidak valid');
-            if (msg) {
-              msg.textContent = 'Backend Midtrans aktif dan siap digunakan!';
-              msg.style.color = 'var(--primary)';
-            }
-          } catch (err) {
-            if (msg) {
-              msg.textContent = 'Gagal terhubung ke Backend Midtrans. Pastikan Worker sudah dideploy.';
-              msg.style.color = 'var(--err-text)';
-            }
-          }
-        });
-      }
-
-      const copyMidtransWorkerBtn = document.getElementById('copy-midtrans-worker-btn');
-      if (copyMidtransWorkerBtn) {
-        copyMidtransWorkerBtn.addEventListener('click', async () => {
-          const msg = document.getElementById('midtrans-update-msg');
-          const workerCode = [
-            'export default {',
-            '  async fetch(request, env) {',
-            '    const cors = {',
-            '      "Access-Control-Allow-Origin": "*",',
-            '      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",',
-            '      "Access-Control-Allow-Headers": "Content-Type"',
-            '    };',
-            '    if (request.method === "OPTIONS") return new Response(null, { headers: cors });',
-            '    const url = new URL(request.url);',
-            '    if (url.pathname === "/health") {',
-            '      return Response.json({ ok: true, service: "warungsaya-midtrans" }, { headers: cors });',
-            '    }',
-            '    if (url.pathname === "/create-snap" && request.method === "POST") {',
-            '      const body = await request.json();',
-            '      const isProd = String(env.MIDTRANS_IS_PRODUCTION || "").toLowerCase() === "true";',
-            '      const snapUrl = isProd',
-            '        ? "https://app.midtrans.com/snap/v1/transactions"',
-            '        : "https://app.sandbox.midtrans.com/snap/v1/transactions";',
-            '      const auth = btoa(env.MIDTRANS_SERVER_KEY + ":");',
-            '      const res = await fetch(snapUrl, {',
-            '        method: "POST",',
-            '        headers: {',
-            '          "Authorization": "Basic " + auth,',
-            '          "Content-Type": "application/json",',
-            '          "Accept": "application/json"',
-            '        },',
-            '        body: JSON.stringify({',
-            '          transaction_details: {',
-            '            order_id: body.order_id,',
-            '            gross_amount: Math.round(Number(body.gross_amount || 0))',
-            '          },',
-            '          customer_details: {',
-            '            first_name: body.customer_name || "Pembeli Warung Saya",',
-            '            phone: body.customer_phone || ""',
-            '          }',
-            '        })',
-            '      });',
-            '      const data = await res.json();',
-            '      return Response.json(data, { status: res.status, headers: cors });',
-            '    }',
-            '    if (url.pathname === "/webhook" && request.method === "POST") {',
-            '      const payload = await request.json();',
-            '      const st = payload.transaction_status;',
-            '      const ok = st === "settlement" || (st === "capture" && payload.fraud_status === "accept");',
-            '      if (ok && payload.order_id) {',
-            '        const fbBase = (env.FIREBASE_DB_URL || "https://warung-saya-a9168-default-rtdb.asia-southeast1.firebasedatabase.app").replace(/\\/$/, "");',
-            '        const ordersRes = await fetch(fbBase + "/warungsaya/orders.json");',
-            '        const orders = await ordersRes.json();',
-            '        if (Array.isArray(orders)) {',
-            '          const idx = orders.findIndex((o) => o && o.id === payload.order_id);',
-            '          if (idx !== -1) {',
-            '            await fetch(fbBase + "/warungsaya/orders/" + idx + ".json", {',
-            '              method: "PATCH",',
-            '              headers: { "Content-Type": "application/json" },',
-            '              body: JSON.stringify({',
-            '                status: "lunas",',
-            '                bank: "Lunas • Midtrans (" + (payload.payment_type || "Otomatis") + ")"',
-            '              })',
-            '            });',
-            '          }',
-            '        }',
-            '      }',
-            '      return Response.json({ ok: true }, { headers: cors });',
-            '    }',
-            '    return new Response("Not Found", { status: 404, headers: cors });',
-            '  }',
-            '};'
-          ].join('\n');
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(workerCode);
-            } else {
-              const ta = document.createElement('textarea');
-              ta.value = workerCode;
-              document.body.appendChild(ta);
-              ta.select();
-              document.execCommand('copy');
-              document.body.removeChild(ta);
-            }
-            if (msg) {
-              msg.textContent = 'Kode Worker Midtrans berhasil disalin! Paste di Cloudflare Workers & isi MIDTRANS_SERVER_KEY.';
-              msg.style.color = 'var(--primary)';
-              msg.hidden = false;
-            }
-          } catch (err) {}
-        });
-      }
 
       document.getElementById('update-address-btn').addEventListener('click', () => {
         const addrInput = document.getElementById('kasir-address-input');
@@ -3037,9 +3130,15 @@
       renderCheckoutBanks();
       renderBankSettings();
       loadFromFirebase(true);
+      let pollTick = 0;
       setInterval(() => {
-        if (!document.hidden) loadFromFirebase(false);
-      }, 8000);
+        if (document.hidden) return;
+        pollTick += 1;
+        const receiptOpen = !document.getElementById('receipt-modal').hidden;
+        if (receiptOpen || pollTick % 2 === 0) {
+          loadFromFirebase(false);
+        }
+      }, 4000);
     })();
   </script>
 
