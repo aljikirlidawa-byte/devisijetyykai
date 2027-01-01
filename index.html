@@ -1048,6 +1048,11 @@
             <button id="test-autolunas-btn" type="button" class="btn-secondary" style="width:auto; padding:8px 14px; font-size:13px;">Tes Simulasi Notif Masuk</button>
             <span id="test-autolunas-msg" class="muted" hidden style="font-size:12px; font-weight:700;"></span>
           </div>
+
+          <div id="autolunas-log-box" style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:10px 12px; font-size:12px; display:flex; flex-direction:column; gap:4px;">
+            <div style="font-weight:700; color:var(--text);">Log Notif Masuk Terakhir (MacroDroid)</div>
+            <div id="autolunas-log-content" class="muted">Belum ada notifikasi masuk dari MacroDroid.</div>
+          </div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
@@ -1261,11 +1266,13 @@
 
       function parseAmountFromNotif(text) {
         const str = String(text || '');
-        const rpMatch = str.match(/(?:rp\.?|idr)\s*([\d.,]+)/i);
-        if (rpMatch && rpMatch[1]) {
-          const clean = rpMatch[1].replace(/[.,](\d{2})$/, '').replace(/[^\d]/g, '');
-          const val = parseInt(clean, 10);
-          if (val >= 500) return val;
+        const rpMatches = [...str.matchAll(/(?:rp\.?|idr)\s*([\d.,]+)/gi)];
+        for (const m of rpMatches) {
+          if (m && m[1]) {
+            const clean = m[1].replace(/[.,](\d{2})$/, '').replace(/[^\d]/g, '');
+            const val = parseInt(clean, 10);
+            if (val >= 500) return val;
+          }
         }
         const grouped = str.match(/\b\d{1,3}(?:[.,]\d{3})+\b/g);
         if (grouped) {
@@ -1498,6 +1505,22 @@
             fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, matchedOrder: match.id, amount }).catch(() => {});
           }
         }
+        const logEl = document.getElementById('autolunas-log-content');
+        if (logEl) {
+          if (entries.length === 0) {
+            logEl.textContent = 'Belum ada notifikasi masuk dari MacroDroid.';
+          } else {
+            const recent = entries.slice(-3).reverse();
+            logEl.innerHTML = recent.map(([, item]) => {
+              const txt = String((item && item.text) || '-').replace(/</g, '&lt;').slice(0, 90);
+              const amt = Number(item && item.amount) || parseAmountFromNotif((item && item.text) || '');
+              const st = item && item.matchedOrder
+                ? '<span style="color:var(--success-text); font-weight:700;">Cocok (' + item.matchedOrder + ')</span>'
+                : (amt ? '<span style="color:var(--warn-text); font-weight:700;">Terbaca ' + formatRp(amt) + ' (belum cocok tagihan)</span>' : '<span style="color:var(--err-text); font-weight:700;">Nominal tidak terbaca</span>');
+              return '<div style="padding:4px 0; border-bottom:1px dashed var(--border);">' + st + '<br><span class="muted">' + txt + '</span></div>';
+            }).join('');
+          }
+        }
         if (changedOrders) {
           renderOrders();
           saveOrdersToCloud();
@@ -1605,6 +1628,48 @@
           setSyncStatus('Tersinkron ke Cloud', 'ok');
         } catch (e) {
           setSyncStatus('Mode Lokal (Offline)', 'err');
+        }
+      }
+
+      let fastPollInFlight = false;
+      async function pollPaymentsFast() {
+        if (fastPollInFlight) return;
+        fastPollInFlight = true;
+        try {
+          const [remoteOrders, remoteIncoming] = await Promise.all([
+            fbGet('/warungsaya/orders').catch(() => undefined),
+            fbGet('/warungsaya/incomingPayments').catch(() => undefined)
+          ]);
+          let ordersChanged = false;
+          if (Array.isArray(remoteOrders)) {
+            const prevJson = JSON.stringify(orders);
+            const nextJson = JSON.stringify(remoteOrders);
+            if (prevJson !== nextJson) {
+              orders.splice(0, orders.length, ...remoteOrders);
+              try { localStorage.setItem('wsy_orders', nextJson); } catch (e) {}
+              let maxNum = 0;
+              orders.forEach((o) => {
+                const match = String(o.id || '').match(/(\d+)$/);
+                if (match) maxNum = Math.max(maxNum, parseInt(match[1], 10));
+              });
+              nextOrderNum = maxNum + 1;
+              ordersChanged = true;
+            }
+          }
+          if (remoteIncoming && typeof remoteIncoming === 'object') {
+            await processIncomingPayments(remoteIncoming);
+          }
+          if (ordersChanged) {
+            renderOrders();
+            if (typeof updateReceiptModalStatusUI === 'function') {
+              updateReceiptModalStatusUI();
+            }
+          }
+          setSyncStatus('Tersinkron ke Cloud', 'ok');
+        } catch (e) {
+          // ignore transient poll errors
+        } finally {
+          fastPollInFlight = false;
         }
       }
 
@@ -3195,10 +3260,19 @@
         if (document.hidden) return;
         pollTick += 1;
         const receiptOpen = !document.getElementById('receipt-modal').hidden;
-        if (receiptOpen || pollTick % 2 === 0) {
+        const hasPending = orders.some((o) => o.status === 'menunggu');
+        if (receiptOpen || hasPending || pollTick % 2 === 0) {
+          pollPaymentsFast();
+        }
+        if (pollTick % 24 === 0) {
           loadFromFirebase(false);
         }
-      }, 4000);
+      }, 2500);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          pollPaymentsFast();
+        }
+      });
     })();
   </script>
 
