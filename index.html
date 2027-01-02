@@ -2098,14 +2098,22 @@
           if (m && m[1]) {
             const clean = m[1].replace(/[.,](\d{2})$/, '').replace(/[^\d]/g, '');
             const val = parseInt(clean, 10);
-            if (val >= 500) return val;
+            if (val >= 1) return val;
           }
         }
         const grouped = str.match(/\b\d{1,3}(?:[.,]\d{3})+\b/g);
         if (grouped) {
           for (const g of grouped) {
             const val = parseInt(g.replace(/[^\d]/g, ''), 10);
-            if (val >= 500) return val;
+            if (val >= 1) return val;
+          }
+        }
+        const kwMatches = [...str.matchAll(/(?:sebesar|nominal|jumlah|senilai|transfer|terima|masuk|bayar)\s*(?:rp\.?|idr)?\s*([\d.,]+)/gi)];
+        for (const m of kwMatches) {
+          if (m && m[1]) {
+            const clean = m[1].replace(/[.,](\d{2})$/, '').replace(/[^\d]/g, '');
+            const val = parseInt(clean, 10);
+            if (val >= 1) return val;
           }
         }
         return 0;
@@ -2431,10 +2439,14 @@
         let changedOrders = false;
         const entries = Object.entries(incomingObj || {});
         for (const [key, item] of entries) {
-          if (!item || item.processed) continue;
+          if (!item) continue;
+          const retryUnread = item.processed && item.note === 'nominal_tidak_terbaca' && !item.matchedOrder;
+          if (item.processed && !retryUnread) continue;
           const amount = Number(item.amount) || parseAmountFromNotif(item.text || '');
           if (!amount) {
-            fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, note: 'nominal_tidak_terbaca' }).catch(() => {});
+            if (!retryUnread) {
+              fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, note: 'nominal_tidak_terbaca' }).catch(() => {});
+            }
             continue;
           }
           const match = orders.find((o) => o.status === 'menunggu' && Number(o.total) === amount);
@@ -2442,7 +2454,7 @@
             match.status = 'lunas';
             match.bank = 'Auto Lunas • ' + (match.payMethod || 'QRIS/Transfer');
             changedOrders = true;
-            fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, matchedOrder: match.id, amount }).catch(() => {});
+            fbPatch('/warungsaya/incomingPayments/' + key, { processed: true, matchedOrder: match.id, amount, note: '' }).catch(() => {});
             if (typeof sendOrderToWaAuto === 'function') sendOrderToWaAuto(match);
           }
         }
