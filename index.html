@@ -1191,6 +1191,14 @@
             </span>
           </button>
 
+          <button type="button" class="nav-btn" data-view="keranjang" style="grid-column: 1 / -1;">
+            <span class="nav-btn-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span>Keranjang</span>
+            </span>
+            <span id="nav-cart-count-pill" class="count-pill nums" hidden>0</span>
+          </button>
+
           <div id="kasir-nav-group" hidden style="grid-column: 1 / -1; display:flex; flex-direction:column; gap:8px; margin-top:4px; padding-top:10px; border-top:1px solid var(--border);">
             <div class="nav-group-label" style="padding:2px 6px;">
               <span>Halaman Kasir</span>
@@ -1213,6 +1221,12 @@
               <span class="nav-btn-left">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path></svg>
                 <span>Pengaturan Toko</span>
+              </span>
+            </button>
+            <button type="button" class="nav-btn" data-view="integrasi" data-kasir-only="true">
+              <span class="nav-btn-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <span>Link &amp; Integrasi</span>
               </span>
             </button>
           </div>
@@ -1309,12 +1323,51 @@
               <span style="font-size:13px; opacity:0.9;">Total Sementara</span>
               <span id="katalog-cart-total" class="total-val nums">Rp 0</span>
             </div>
-            <button id="go-checkout-btn" type="button" class="btn-tonal" disabled>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              <span>Pesan Sekarang</span>
-            </button>
+            <div style="font-size:11.5px; opacity:0.85; line-height:1.4;">Buka menu <strong>Keranjang</strong> di atas untuk menyimpan pesanan atau lanjut bayar.</div>
           </div>
         </aside>
+      </section>
+
+      <!-- VIEW 1C: KERANJANG & SIMPAN PESANAN -->
+      <section id="view-keranjang" class="app-view" hidden style="display:flex; flex-direction:column; gap:18px;">
+        <div class="card top-bar" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button id="keranjang-back-menu-btn" type="button" class="btn-secondary" style="width:auto; min-height:40px; padding:8px 14px; font-size:13px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+              <span>Tambah Menu</span>
+            </button>
+            <div>
+              <h2 class="h2">Keranjang Belanja</h2>
+              <div id="keranjang-subtitle" class="muted">0 item tersimpan</div>
+            </div>
+          </div>
+          <button id="keranjang-clear-btn" type="button" class="btn-chip" hidden style="color:var(--err-text); border-color:var(--err-bg);">Kosongkan</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+          <div id="keranjang-items-list" class="cart-list"></div>
+
+          <div id="keranjang-save-msg" class="muted" hidden style="color:var(--success-text); background:var(--success-bg); padding:10px 12px; border-radius:12px; font-size:12.5px; font-weight:700;">
+            ✓ Pesanan berhasil disimpan di Keranjang. Anda bisa kembali kapan saja.
+          </div>
+
+          <div class="forest-box">
+            <div class="total-row">
+              <span style="font-size:13px; opacity:0.9;">Total Keranjang</span>
+              <span id="keranjang-total" class="total-val nums">Rp 0</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="keranjang-save-btn" type="button" class="btn-secondary" style="flex:1; min-width:150px; background:rgba(255,255,255,0.14); color:#FFFFFF; border-color:rgba(255,255,255,0.28);" disabled>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                <span>Simpan Pesanan</span>
+              </button>
+              <button id="keranjang-checkout-btn" type="button" class="btn-tonal" style="flex:1.2; min-width:170px;" disabled>
+                <span>Lanjut ke Pembayaran</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 1B: RINGKASAN PESANAN & PILIH PEMBAYARAN -->
@@ -1603,32 +1656,30 @@
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
             <div class="setting-row" style="padding:8px 10px;">
               <div>
-                <div style="font-size:13.5px; font-weight:700;">Kirim WA Otomatis Saat Lunas</div>
-                <div class="muted" style="font-size:11.5px;">Saat pesanan jadi Lunas, web langsung kirim struk ke WA Kasir di background tanpa pembeli klik manual.</div>
-              </div>
-              <button id="auto-wa-switch" type="button" class="switch" aria-label="Toggle Kirim WA Otomatis"></button>
-            </div>
-            <div class="field">
-              <label for="fonnte-token-input">Token API Fonnte (Gratis di fonnte.com)</label>
-              <input id="fonnte-token-input" class="input mono" type="password" placeholder="Tempel Token Fonnte di sini..." style="font-size:12px;">
-            </div>
-            <div class="field">
-              <label for="wa-webhook-url-input">Atau URL Webhook WA Custom (Opsional)</label>
-              <input id="wa-webhook-url-input" class="input mono" type="url" placeholder="https://... (jika tidak pakai Fonnte)" style="font-size:12px;">
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button id="save-autowa-btn" type="button" class="btn-primary" style="flex:1; min-width:150px;">Simpan WA Otomatis</button>
-              <button id="test-autowa-btn" type="button" class="btn-secondary" style="width:auto; padding:0 14px;">Tes Kirim WA</button>
-            </div>
-            <div id="autowa-save-msg" class="muted" hidden style="font-size:12px; font-weight:700;"></div>
-          </div>
-          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
-            <div class="setting-row" style="padding:8px 10px;">
-              <div>
                 <div style="font-size:13.5px; font-weight:700;">Notifikasi Suara Kasir</div>
                 <div class="muted" style="font-size:11.5px;">Bunyikan bel otomatis saat ada pesanan baru atau pembayaran berubah jadi Lunas.</div>
               </div>
               <button id="sound-notif-switch" type="button" class="switch on" aria-label="Toggle Notifikasi Suara"></button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px; padding:8px 12px; background:var(--soft); border:1px solid var(--border); border-radius:12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <label for="sound-volume-range" style="font-size:12.5px; font-weight:700; color:var(--text);">Volume Suara Notifikasi</label>
+                <span id="sound-volume-label" class="nums" style="font-size:12.5px; font-weight:700; color:var(--primary);">80%</span>
+              </div>
+              <input id="sound-volume-range" type="range" min="0" max="100" step="5" value="80" style="width:100%; accent-color:var(--primary); cursor:pointer;">
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; padding:10px 12px; background:var(--soft); border:1px solid var(--border); border-radius:12px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:12.5px; font-weight:700; color:var(--text);">Suara Notifikasi Sendiri</div>
+                  <div id="custom-sound-status" class="muted" style="font-size:11.5px;">Menggunakan suara bawaan</div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <button id="pick-custom-sound-btn" type="button" class="btn-chip" style="padding:6px 12px; font-size:12px; font-weight:700;">🎵 Pilih Audio</button>
+                  <button id="reset-custom-sound-btn" type="button" class="btn-chip" hidden style="padding:6px 10px; font-size:12px; color:var(--err-text); border-color:var(--err-bg);">Reset</button>
+                </div>
+              </div>
+              <input id="custom-sound-file-input" type="file" accept="audio/*" hidden>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button id="test-sound-new-btn" type="button" class="btn-secondary" style="flex:1; min-width:140px; padding:8px 12px; font-size:12.5px;">🔔 Tes Pesanan Baru</button>
@@ -1640,17 +1691,8 @@
               <label for="kasir-address-input">Alamat Warung</label>
               <textarea id="kasir-address-input" class="input" rows="2" placeholder="Masukkan alamat lengkap warung Anda..."></textarea>
             </div>
-            <div class="field">
-              <label for="kasir-map-url-input">Link Google Maps Warung (opsional)</label>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input id="kasir-map-url-input" class="input" type="url" style="flex:1; min-width:180px;" placeholder="https://maps.google.com/?q=...">
-                <button id="use-kasir-gps-btn" type="button" class="btn-secondary" style="width:auto; padding:0 12px; flex-shrink:0;">Pakai Lokasi Terkini</button>
-              </div>
-            </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button id="update-address-btn" type="button" class="btn-primary" style="flex:1; min-width:160px;">Simpan Alamat Warung</button>
-              <a id="kasir-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none; padding:10px 14px;">Buka di Maps</a>
-              <button id="kasir-share-map-btn" type="button" class="btn-chip" hidden style="padding:10px 14px;">Bagikan Lokasi</button>
             </div>
             <div id="address-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Alamat warung berhasil disimpan!</div>
           </div>
@@ -1712,6 +1754,82 @@
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
+          <h2 class="h2">Keamanan &amp; Sandi Kasir</h2>
+          <p class="muted">Ubah sandi pemilik agar hanya Anda yang bisa membuka Menu Kasir, Riwayat Omzet, Kelola Menu, Pengaturan Toko, dan Link &amp; Integrasi.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+            <div class="field" style="flex:1; min-width:200px;">
+              <label for="new-kasir-pin">Sandi Kasir Baru (minimal 4 karakter)</label>
+              <input id="new-kasir-pin" class="input" type="password" placeholder="Masukkan sandi baru...">
+            </div>
+            <button id="update-pin-btn" type="button" class="btn-primary" style="width:auto; padding:0 20px;">Simpan Sandi Baru</button>
+          </div>
+          <div id="pin-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Sandi kasir berhasil diperbarui!</div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: LINK & INTEGRASI (KHUSUS KASIR) -->
+      <section id="view-integrasi" class="app-view grid-2" hidden>
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <h2 class="h2">Kirim WA Otomatis &amp; Token API</h2>
+            <p class="muted">Atur pengiriman struk otomatis ke WhatsApp Kasir saat pesanan berstatus Lunas.</p>
+          </div>
+          <div class="setting-row" style="padding:8px 10px;">
+            <div>
+              <div style="font-size:13.5px; font-weight:700;">Kirim WA Otomatis Saat Lunas</div>
+              <div class="muted" style="font-size:11.5px;">Saat pesanan jadi Lunas, web langsung kirim struk ke WA Kasir di background tanpa pembeli klik manual.</div>
+            </div>
+            <button id="auto-wa-switch" type="button" class="switch" aria-label="Toggle Kirim WA Otomatis"></button>
+          </div>
+          <div class="field">
+            <label for="fonnte-token-input">Token API Fonnte (Gratis di fonnte.com)</label>
+            <input id="fonnte-token-input" class="input mono" type="password" placeholder="Tempel Token Fonnte di sini..." style="font-size:12px;">
+          </div>
+          <div class="field">
+            <label for="wa-webhook-url-input">Atau URL Webhook WA Custom (Opsional)</label>
+            <input id="wa-webhook-url-input" class="input mono" type="url" placeholder="https://... (jika tidak pakai Fonnte)" style="font-size:12px;">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="save-autowa-btn" type="button" class="btn-primary" style="flex:1; min-width:150px;">Simpan WA Otomatis</button>
+            <button id="test-autowa-btn" type="button" class="btn-secondary" style="width:auto; padding:0 14px;">Tes Kirim WA</button>
+          </div>
+          <div id="autowa-save-msg" class="muted" hidden style="font-size:12px; font-weight:700;"></div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <h2 class="h2">Link Google Maps &amp; Login Google</h2>
+            <p class="muted">Simpan tautan lokasi warung di Maps serta kunci Firebase Auth untuk login Google pembeli.</p>
+          </div>
+          <div class="field">
+            <label for="kasir-map-url-input">Link Google Maps Warung (opsional)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="kasir-map-url-input" class="input" type="url" style="flex:1; min-width:180px;" placeholder="https://maps.google.com/?q=...">
+              <button id="use-kasir-gps-btn" type="button" class="btn-secondary" style="width:auto; padding:0 12px; flex-shrink:0;">Pakai Lokasi Terkini</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="save-map-link-btn" type="button" class="btn-primary" style="flex:1; min-width:150px;">Simpan Link Maps</button>
+            <a id="kasir-open-map-link" href="#" target="_blank" rel="noopener" class="btn-chip" hidden style="text-decoration:none; padding:10px 14px;">Buka di Maps</a>
+            <button id="kasir-share-map-btn" type="button" class="btn-chip" hidden style="padding:10px 14px;">Bagikan Lokasi</button>
+          </div>
+          <div id="map-link-save-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Link Google Maps berhasil disimpan!</div>
+
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:14px; font-weight:700; color:var(--text);">Login Google Pembeli (Firebase Auth)</div>
+            <p class="muted">Tempel Web API Key dari Firebase Console → Project Settings agar tombol “Lanjutkan dengan Google” membuka popup Google asli di web hosting Anda.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+              <div class="field" style="flex:1; min-width:200px;">
+                <label for="firebase-apikey-input">Firebase Web API Key</label>
+                <input id="firebase-apikey-input" class="input mono" type="text" placeholder="Contoh: AIzaSy...">
+              </div>
+              <button id="update-apikey-btn" type="button" class="btn-primary" style="width:auto; padding:0 20px;">Simpan API Key</button>
+            </div>
+            <div id="apikey-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Firebase Web API Key berhasil disimpan!</div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
               <h2 class="h2">Bayar Otomatis (Notif HP via MacroDroid)</h2>
@@ -1758,32 +1876,6 @@
             <div id="autolunas-log-content" class="muted">Belum ada notifikasi masuk dari MacroDroid.</div>
           </div>
         </div>
-
-        <div class="card" style="display:flex; flex-direction:column; gap:12px; grid-column: 1 / -1;">
-          <h2 class="h2">Keamanan &amp; Sandi Kasir</h2>
-          <p class="muted">Ubah sandi pemilik agar hanya Anda yang bisa membuka Menu Kasir, Riwayat Omzet, Kelola Menu, dan Pengaturan Toko.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
-            <div class="field" style="flex:1; min-width:200px;">
-              <label for="new-kasir-pin">Sandi Kasir Baru (minimal 4 karakter)</label>
-              <input id="new-kasir-pin" class="input" type="password" placeholder="Masukkan sandi baru...">
-            </div>
-            <button id="update-pin-btn" type="button" class="btn-primary" style="width:auto; padding:0 20px;">Simpan Sandi Baru</button>
-          </div>
-          <div id="pin-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Sandi kasir berhasil diperbarui!</div>
-
-          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:14px; font-weight:700; color:var(--text);">Login Google Pembeli (Firebase Auth)</div>
-            <p class="muted">Tempel Web API Key dari Firebase Console → Project Settings agar tombol “Lanjutkan dengan Google” membuka popup Google asli di web hosting Anda.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
-              <div class="field" style="flex:1; min-width:200px;">
-                <label for="firebase-apikey-input">Firebase Web API Key</label>
-                <input id="firebase-apikey-input" class="input mono" type="text" placeholder="Contoh: AIzaSy...">
-              </div>
-              <button id="update-apikey-btn" type="button" class="btn-primary" style="width:auto; padding:0 20px;">Simpan API Key</button>
-            </div>
-            <div id="apikey-update-msg" class="muted" hidden style="color:var(--primary); font-weight:700;">Firebase Web API Key berhasil disimpan!</div>
-          </div>
-        </div>
       </section>
     </main>
   </div>
@@ -1795,7 +1887,7 @@
       <div id="mobile-cart-total" class="nums" style="font-size:16px; font-weight:800;">Rp 0</div>
     </div>
     <button id="mobile-pesan-btn" type="button" class="btn-tonal" style="width:auto; min-height:40px; padding:8px 18px; flex-shrink:0;">
-      <span>Pesan</span>
+      <span>Lihat Keranjang</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
     </button>
   </div>
@@ -2188,6 +2280,20 @@
         if (!data || typeof data !== 'object') return;
         if (Array.isArray(data.menus)) {
           const qtyMap = {};
+          if (menus.length === 0) {
+            try {
+              const savedCartRaw = localStorage.getItem('wsy_saved_cart');
+              if (savedCartRaw) {
+                const parsed = JSON.parse(savedCartRaw);
+                if (parsed && typeof parsed === 'object') {
+                  Object.keys(parsed).forEach((k) => {
+                    const q = parseInt(parsed[k], 10);
+                    if (q > 0) qtyMap[k] = q;
+                  });
+                }
+              }
+            } catch (e) {}
+          }
           menus.forEach((m) => { qtyMap[m.id] = m.qty || 0; });
           const mapped = data.menus.map((m) => ({
             id: m.id,
@@ -2528,8 +2634,19 @@
       }
 
       let soundNotifEnabled = true;
+      let soundNotifVolume = 80;
+      let customSoundData = '';
+      let customSoundName = '';
+      let _customAudioEl = null;
       try {
         soundNotifEnabled = localStorage.getItem('wsy_sound_notif') !== 'false';
+        const savedVol = localStorage.getItem('wsy_sound_volume');
+        if (savedVol !== null && savedVol !== '') {
+          const parsedVol = parseInt(savedVol, 10);
+          if (!Number.isNaN(parsedVol)) soundNotifVolume = Math.max(0, Math.min(100, parsedVol));
+        }
+        customSoundData = localStorage.getItem('wsy_custom_sound_data') || '';
+        customSoundName = localStorage.getItem('wsy_custom_sound_name') || '';
       } catch (e) {}
 
       let _wsyAudioCtx = null;
@@ -2546,13 +2663,7 @@
         document.addEventListener(evt, () => { getWsyAudioCtx(); }, { once: true, passive: true });
       });
 
-      function playNotifSound(kind, force) {
-        if (!force && !soundNotifEnabled) return;
-        try {
-          if (navigator.vibrate) {
-            navigator.vibrate(kind === 'lunas' ? [110, 60, 140] : [130, 70, 100]);
-          }
-        } catch (e) {}
+      function playBuiltInTone(kind, volScale) {
         const ctx = getWsyAudioCtx();
         if (!ctx) return;
         try {
@@ -2571,10 +2682,11 @@
           notes.forEach((n) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
+            const targetGain = Math.max(0.002, n.gain * volScale * 1.4);
             osc.type = n.type;
             osc.frequency.setValueAtTime(n.freq, now + n.start);
             gain.gain.setValueAtTime(0.001, now + n.start);
-            gain.gain.exponentialRampToValueAtTime(n.gain, now + n.start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(targetGain, now + n.start + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -2582,6 +2694,32 @@
             osc.stop(now + n.start + n.dur + 0.02);
           });
         } catch (e) {}
+      }
+
+      function playNotifSound(kind, force) {
+        if (!force && !soundNotifEnabled) return;
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(kind === 'lunas' ? [110, 60, 140] : [130, 70, 100]);
+          }
+        } catch (e) {}
+        const volScale = Math.max(0, Math.min(1, soundNotifVolume / 100));
+        if (volScale <= 0) return;
+        if (customSoundData) {
+          try {
+            if (!_customAudioEl || _customAudioEl.src !== customSoundData) {
+              _customAudioEl = new Audio(customSoundData);
+            }
+            _customAudioEl.volume = volScale;
+            _customAudioEl.currentTime = 0;
+            const p = _customAudioEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => playBuiltInTone(kind, volScale));
+            }
+            return;
+          } catch (e) {}
+        }
+        playBuiltInTone(kind, volScale);
       }
 
       async function saveMenusToCloud() {
@@ -2806,8 +2944,19 @@
       function renderCart() {
         const box = document.getElementById('web-cart-items');
         const kBox = document.getElementById('katalog-cart-items');
+        const keranjangBox = document.getElementById('keranjang-items-list');
         const activeItems = menus.filter((m) => m.qty > 0);
         let totalQty = 0, totalPrice = 0;
+
+        const savedCartMap = {};
+        activeItems.forEach((m) => { savedCartMap[m.id] = m.qty; });
+        try {
+          if (activeItems.length > 0) {
+            localStorage.setItem('wsy_saved_cart', JSON.stringify(savedCartMap));
+          } else {
+            localStorage.removeItem('wsy_saved_cart');
+          }
+        } catch (e) {}
 
         const buildCartRow = (m) => {
           const row = document.createElement('div');
@@ -2831,17 +2980,20 @@
 
         if (box) box.innerHTML = '';
         if (kBox) kBox.innerHTML = '';
+        if (keranjangBox) keranjangBox.innerHTML = '';
 
         if (activeItems.length === 0) {
           const emptyHtml = '<p class="muted" style="text-align:center; padding:12px;">Belum ada menu dipilih. Ketuk + pada katalog.</p>';
           if (box) box.innerHTML = emptyHtml;
           if (kBox) kBox.innerHTML = emptyHtml;
+          if (keranjangBox) keranjangBox.innerHTML = '<p class="muted" style="text-align:center; padding:24px 12px;">Keranjang masih kosong. Pilih menu di Katalog untuk disimpan di sini.</p>';
         } else {
           activeItems.forEach((m) => {
             totalQty += m.qty;
             totalPrice += m.qty * m.price;
             if (box) box.appendChild(buildCartRow(m));
             if (kBox) kBox.appendChild(buildCartRow(m));
+            if (keranjangBox) keranjangBox.appendChild(buildCartRow(m));
           });
           document.querySelectorAll('.cart-qty-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -2867,8 +3019,22 @@
         }
         const kTotalEl = document.getElementById('katalog-cart-total');
         if (kTotalEl) kTotalEl.textContent = formatRp(totalPrice);
-        const goBtn = document.getElementById('go-checkout-btn');
-        if (goBtn) goBtn.disabled = totalQty === 0;
+
+        const navCartPill = document.getElementById('nav-cart-count-pill');
+        if (navCartPill) {
+          navCartPill.textContent = String(totalQty);
+          navCartPill.hidden = totalQty === 0;
+        }
+        const keranjangSubEl = document.getElementById('keranjang-subtitle');
+        if (keranjangSubEl) keranjangSubEl.textContent = totalQty + ' item tersimpan • Pesanan ' + formatOrderCode(nextOrderNum);
+        const keranjangTotalEl = document.getElementById('keranjang-total');
+        if (keranjangTotalEl) keranjangTotalEl.textContent = formatRp(totalPrice);
+        const keranjangSaveBtn = document.getElementById('keranjang-save-btn');
+        if (keranjangSaveBtn) keranjangSaveBtn.disabled = totalQty === 0;
+        const keranjangCheckoutBtn = document.getElementById('keranjang-checkout-btn');
+        if (keranjangCheckoutBtn) keranjangCheckoutBtn.disabled = totalQty === 0;
+        const keranjangClearBtn = document.getElementById('keranjang-clear-btn');
+        if (keranjangClearBtn) keranjangClearBtn.hidden = totalQty === 0;
 
         const itemCountEl = document.getElementById('checkout-item-count');
         if (itemCountEl) itemCountEl.textContent = String(totalQty);
@@ -3029,10 +3195,36 @@
         selectedBank = '';
         switchView('checkout');
       }
-      const goCheckoutBtn = document.getElementById('go-checkout-btn');
-      if (goCheckoutBtn) goCheckoutBtn.addEventListener('click', openCheckoutStep);
       const mobPesanBtn = document.getElementById('mobile-pesan-btn');
-      if (mobPesanBtn) mobPesanBtn.addEventListener('click', openCheckoutStep);
+      if (mobPesanBtn) mobPesanBtn.addEventListener('click', () => switchView('keranjang'));
+      const keranjangBackBtn = document.getElementById('keranjang-back-menu-btn');
+      if (keranjangBackBtn) keranjangBackBtn.addEventListener('click', () => switchView('katalog'));
+      const keranjangCheckoutBtn = document.getElementById('keranjang-checkout-btn');
+      if (keranjangCheckoutBtn) keranjangCheckoutBtn.addEventListener('click', openCheckoutStep);
+      const keranjangSaveBtn = document.getElementById('keranjang-save-btn');
+      if (keranjangSaveBtn) {
+        keranjangSaveBtn.addEventListener('click', () => {
+          const savedMap = {};
+          menus.filter((m) => m.qty > 0).forEach((m) => { savedMap[m.id] = m.qty; });
+          try { localStorage.setItem('wsy_saved_cart', JSON.stringify(savedMap)); } catch (e) {}
+          const msgEl = document.getElementById('keranjang-save-msg');
+          if (msgEl) {
+            msgEl.hidden = false;
+            setTimeout(() => { msgEl.hidden = true; }, 3500);
+          }
+          if (typeof showToast === 'function') showToast('✓ Pesanan disimpan di Keranjang', 'success');
+        });
+      }
+      const keranjangClearBtn = document.getElementById('keranjang-clear-btn');
+      if (keranjangClearBtn) {
+        keranjangClearBtn.addEventListener('click', () => {
+          menus.forEach((m) => { m.qty = 0; });
+          try { localStorage.removeItem('wsy_saved_cart'); } catch (e) {}
+          renderMenuGrid();
+          renderCart();
+          if (typeof showToast === 'function') showToast('Keranjang dikosongkan', 'info');
+        });
+      }
       const backToMenuBtn = document.getElementById('back-to-menu-btn');
       if (backToMenuBtn) backToMenuBtn.addEventListener('click', () => switchView('katalog'));
       const editMenuBtn = document.getElementById('checkout-edit-menu-btn');
@@ -4267,6 +4459,89 @@
         });
       }
 
+      const soundVolRange = document.getElementById('sound-volume-range');
+      const soundVolLabel = document.getElementById('sound-volume-label');
+      if (soundVolRange) {
+        soundVolRange.value = String(soundNotifVolume);
+        if (soundVolLabel) soundVolLabel.textContent = soundNotifVolume + '%';
+        soundVolRange.addEventListener('input', function () {
+          soundNotifVolume = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0));
+          if (soundVolLabel) soundVolLabel.textContent = soundNotifVolume + '%';
+          try { localStorage.setItem('wsy_sound_volume', String(soundNotifVolume)); } catch (e) {}
+        });
+        soundVolRange.addEventListener('change', function () {
+          if (soundNotifVolume > 0) playNotifSound('new_order', true);
+        });
+      }
+
+      const customSoundStatus = document.getElementById('custom-sound-status');
+      const pickCustomSoundBtn = document.getElementById('pick-custom-sound-btn');
+      const resetCustomSoundBtn = document.getElementById('reset-custom-sound-btn');
+      const customSoundFileInput = document.getElementById('custom-sound-file-input');
+
+      function updateCustomSoundUI() {
+        if (customSoundStatus) {
+          customSoundStatus.textContent = customSoundData
+            ? ('Kustom: ' + (customSoundName || 'Audio pilihan'))
+            : 'Menggunakan suara bawaan';
+          customSoundStatus.style.color = customSoundData ? 'var(--primary)' : '';
+          customSoundStatus.style.fontWeight = customSoundData ? '700' : '';
+        }
+        if (resetCustomSoundBtn) resetCustomSoundBtn.hidden = !customSoundData;
+      }
+      updateCustomSoundUI();
+
+      if (pickCustomSoundBtn && customSoundFileInput) {
+        pickCustomSoundBtn.addEventListener('click', () => customSoundFileInput.click());
+        customSoundFileInput.addEventListener('change', function () {
+          const file = this.files && this.files[0];
+          if (!file) return;
+          if (file.size > 3 * 1024 * 1024) {
+            if (typeof showToast === 'function') {
+              showToast('Ukuran audio terlalu besar (maks 3 MB). Pilih suara yang lebih pendek.', 'err');
+            }
+            this.value = '';
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            if (!dataUrl) return;
+            customSoundData = dataUrl;
+            customSoundName = file.name || 'Audio pilihan';
+            _customAudioEl = new Audio(customSoundData);
+            try {
+              localStorage.setItem('wsy_custom_sound_data', customSoundData);
+              localStorage.setItem('wsy_custom_sound_name', customSoundName);
+            } catch (err) {
+              if (typeof showToast === 'function') {
+                showToast('Audio aktif untuk sesi ini, tapi memori penyimpanan penuh (pilih file lebih kecil agar tersimpan permanen).', 'info');
+              }
+            }
+            updateCustomSoundUI();
+            playNotifSound('new_order', true);
+            if (typeof showToast === 'function') showToast('🎵 Suara notifikasi diganti ke: ' + customSoundName, 'success');
+          };
+          reader.readAsDataURL(file);
+          this.value = '';
+        });
+      }
+
+      if (resetCustomSoundBtn) {
+        resetCustomSoundBtn.addEventListener('click', () => {
+          customSoundData = '';
+          customSoundName = '';
+          _customAudioEl = null;
+          try {
+            localStorage.removeItem('wsy_custom_sound_data');
+            localStorage.removeItem('wsy_custom_sound_name');
+          } catch (e) {}
+          updateCustomSoundUI();
+          playNotifSound('new_order', true);
+          if (typeof showToast === 'function') showToast('🔔 Kembali ke suara notifikasi bawaan', 'info');
+        });
+      }
+
       const soundNotifSw = document.getElementById('sound-notif-switch');
       if (soundNotifSw) {
         soundNotifSw.classList.toggle('on', soundNotifEnabled);
@@ -4376,16 +4651,36 @@
         document.getElementById('checkout-dest-desc').textContent = storeAddress;
         updateMapLinksUI();
         saveSettingsToCloud();
-        msg.textContent = 'Alamat warung & Maps berhasil disimpan!';
+        msg.textContent = 'Alamat warung berhasil disimpan!';
         msg.style.color = 'var(--primary)';
         msg.hidden = false;
         setTimeout(() => { msg.hidden = true; }, 3000);
       });
 
+      const saveMapLinkBtn = document.getElementById('save-map-link-btn');
+      if (saveMapLinkBtn) {
+        saveMapLinkBtn.addEventListener('click', () => {
+          const mapInput = document.getElementById('kasir-map-url-input');
+          const mapVal = (mapInput ? mapInput.value : '').trim();
+          const msg = document.getElementById('map-link-save-msg');
+          storeMapUrl = mapVal;
+          if (mapInput) mapInput.dataset.dirty = '';
+          try { localStorage.setItem('wsy_store_map_url', storeMapUrl); } catch (e) {}
+          updateMapLinksUI();
+          saveSettingsToCloud();
+          if (msg) {
+            msg.textContent = mapVal ? 'Link Google Maps berhasil disimpan!' : 'Link Google Maps dikosongkan.';
+            msg.style.color = 'var(--primary)';
+            msg.hidden = false;
+            setTimeout(() => { msg.hidden = true; }, 3000);
+          }
+        });
+      }
+
       document.getElementById('use-kasir-gps-btn').addEventListener('click', () => {
         const btn = document.getElementById('use-kasir-gps-btn');
         const mapInput = document.getElementById('kasir-map-url-input');
-        const msg = document.getElementById('address-update-msg');
+        const msg = document.getElementById('map-link-save-msg') || document.getElementById('address-update-msg');
         const origText = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Mencari GPS...';
