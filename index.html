@@ -1623,6 +1623,19 @@
             <div id="autowa-save-msg" class="muted" hidden style="font-size:12px; font-weight:700;"></div>
           </div>
           <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
+            <div class="setting-row" style="padding:8px 10px;">
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">Notifikasi Suara Kasir</div>
+                <div class="muted" style="font-size:11.5px;">Bunyikan bel otomatis saat ada pesanan baru atau pembayaran berubah jadi Lunas.</div>
+              </div>
+              <button id="sound-notif-switch" type="button" class="switch on" aria-label="Toggle Notifikasi Suara"></button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button id="test-sound-new-btn" type="button" class="btn-secondary" style="flex:1; min-width:140px; padding:8px 12px; font-size:12.5px;">🔔 Tes Pesanan Baru</button>
+              <button id="test-sound-paid-btn" type="button" class="btn-secondary" style="flex:1; min-width:140px; padding:8px 12px; font-size:12.5px;">💰 Tes Suara Lunas</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:8px;">
             <div class="field">
               <label for="kasir-address-input">Alamat Warung</label>
               <textarea id="kasir-address-input" class="input" rows="2" placeholder="Masukkan alamat lengkap warung Anda..."></textarea>
@@ -2346,6 +2359,7 @@
         if (changedOrders) {
           renderOrders();
           saveOrdersToCloud();
+          if (typeof playNotifSound === 'function') playNotifSound('lunas');
           if (typeof updateReceiptModalStatusUI === 'function') updateReceiptModalStatusUI();
         }
       }
@@ -2398,6 +2412,10 @@
           if (waitBar) waitBar.hidden = true;
           if (waitSteps) waitSteps.hidden = true;
           titleEl.textContent = 'Pembayaran Lunas!';
+          if (window._wsyLastPaidSoundId !== ord.id) {
+            window._wsyLastPaidSoundId = ord.id;
+            if (typeof playNotifSound === 'function') playNotifSound('lunas');
+          }
           const hasAutoWa = autoWaEnabled && (fonnteToken || waWebhookUrl);
           if (hasAutoWa && ord.waSent !== true && ord.waSent !== 'sending') {
             sendOrderToWaAuto(ord);
@@ -2509,6 +2527,63 @@
         }
       }
 
+      let soundNotifEnabled = true;
+      try {
+        soundNotifEnabled = localStorage.getItem('wsy_sound_notif') !== 'false';
+      } catch (e) {}
+
+      let _wsyAudioCtx = null;
+      function getWsyAudioCtx() {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!_wsyAudioCtx) _wsyAudioCtx = new Ctx();
+        if (_wsyAudioCtx.state === 'suspended') {
+          _wsyAudioCtx.resume().catch(() => {});
+        }
+        return _wsyAudioCtx;
+      }
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+        document.addEventListener(evt, () => { getWsyAudioCtx(); }, { once: true, passive: true });
+      });
+
+      function playNotifSound(kind, force) {
+        if (!force && !soundNotifEnabled) return;
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(kind === 'lunas' ? [110, 60, 140] : [130, 70, 100]);
+          }
+        } catch (e) {}
+        const ctx = getWsyAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const notes = kind === 'lunas'
+            ? [
+                { freq: 523.25, start: 0, dur: 0.14, type: 'triangle', gain: 0.22 },
+                { freq: 659.25, start: 0.11, dur: 0.14, type: 'triangle', gain: 0.22 },
+                { freq: 783.99, start: 0.22, dur: 0.16, type: 'triangle', gain: 0.24 },
+                { freq: 1046.5, start: 0.34, dur: 0.36, type: 'sine', gain: 0.26 }
+              ]
+            : [
+                { freq: 659.25, start: 0, dur: 0.18, type: 'sine', gain: 0.22 },
+                { freq: 523.25, start: 0.17, dur: 0.32, type: 'triangle', gain: 0.24 }
+              ];
+          notes.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = n.type;
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+            gain.gain.setValueAtTime(0.001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(n.gain, now + n.start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (e) {}
+      }
+
       async function saveMenusToCloud() {
         setSyncStatus('Menyimpan menu...', 'sync');
         try {
@@ -2612,6 +2687,9 @@
             const prevJson = JSON.stringify(orders);
             const nextJson = JSON.stringify(remoteOrders);
             if (prevJson !== nextJson) {
+              const prevStatusMap = new Map(orders.map((o) => [o.id, o.status]));
+              const newOrders = remoteOrders.filter((o) => o && o.id && !prevStatusMap.has(o.id));
+              const newlyPaid = remoteOrders.filter((o) => o && o.id && prevStatusMap.get(o.id) === 'menunggu' && o.status === 'lunas');
               orders.splice(0, orders.length, ...remoteOrders);
               try { localStorage.setItem('wsy_orders', nextJson); } catch (e) {}
               let maxNum = 0;
@@ -2621,6 +2699,16 @@
               });
               nextOrderNum = maxNum + 1;
               ordersChanged = true;
+              const isKasirActive = !document.getElementById('kasir-nav-group')?.hidden;
+              if (isKasirActive) {
+                if (newlyPaid.length > 0) {
+                  if (typeof playNotifSound === 'function') playNotifSound('lunas');
+                  if (typeof showToast === 'function') showToast('💰 Pembayaran Lunas: ' + newlyPaid[0].id, 'success');
+                } else if (newOrders.length > 0) {
+                  if (typeof playNotifSound === 'function') playNotifSound('new_order');
+                  if (typeof showToast === 'function') showToast('🔔 Pesanan baru masuk: ' + newOrders[0].id, 'info');
+                }
+              }
             }
           }
           if (remoteIncoming && typeof remoteIncoming === 'object') {
@@ -4176,6 +4264,38 @@
             }
             msg.hidden = false;
           }
+        });
+      }
+
+      const soundNotifSw = document.getElementById('sound-notif-switch');
+      if (soundNotifSw) {
+        soundNotifSw.classList.toggle('on', soundNotifEnabled);
+        soundNotifSw.addEventListener('click', function () {
+          this.classList.toggle('on');
+          soundNotifEnabled = this.classList.contains('on');
+          try { localStorage.setItem('wsy_sound_notif', String(soundNotifEnabled)); } catch (e) {}
+          if (soundNotifEnabled) {
+            playNotifSound('new_order', true);
+            if (typeof showToast === 'function') showToast('🔔 Notifikasi suara diaktifkan', 'success');
+          } else {
+            if (typeof showToast === 'function') showToast('🔕 Notifikasi suara dimatikan', 'info');
+          }
+        });
+      }
+
+      const testSoundNewBtn = document.getElementById('test-sound-new-btn');
+      if (testSoundNewBtn) {
+        testSoundNewBtn.addEventListener('click', () => {
+          playNotifSound('new_order', true);
+          if (typeof showToast === 'function') showToast('🔔 Tes suara pesanan baru', 'info');
+        });
+      }
+
+      const testSoundPaidBtn = document.getElementById('test-sound-paid-btn');
+      if (testSoundPaidBtn) {
+        testSoundPaidBtn.addEventListener('click', () => {
+          playNotifSound('lunas', true);
+          if (typeof showToast === 'function') showToast('💰 Tes suara pembayaran Lunas', 'success');
         });
       }
 
